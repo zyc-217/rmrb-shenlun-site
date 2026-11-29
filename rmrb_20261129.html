@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>人民日报评论精读 | 企业利润“晴雨表”，一幅动能转换“透视图”</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: #f5f6f7;
+    color: #333;
+    line-height: 1.8;
+    padding: 10px;
+  }
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    overflow: hidden;
+  }
+  .header {
+    background: linear-gradient(135deg, #c41e3a 0%, #8b0000 100%);
+    color: #fff;
+    padding: 20px 24px;
+    text-align: center;
+  }
+  .header .tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    margin-bottom: 10px;
+  }
+  .header h1 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    line-height: 1.45;
+  }
+  .header .meta {
+    font-size: 13px;
+    opacity: 0.9;
+    margin-top: 6px;
+  }
+  .content {
+    padding: 18px 22px;
+  }
+  .section-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #c41e3a;
+    margin: 18px 0 9px 0;
+    padding-left: 12px;
+    border-left: 4px solid #c41e3a;
+  }
+  .article-body {
+    font-size: 14.5px;
+    line-height: 1.78;
+    text-align: justify;
+  }
+  .article-body p {
+    margin-bottom: 9px;
+    text-indent: 2em;
+  }
+  /* 总论点 */
+  .thesis {
+    background: #fff5f5;
+    border: 1px solid #ffcdd2;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 11px 0;
+    font-weight: 700;
+    color: #8b0000;
+    text-indent: 0 !important;
+  }
+  /* 分论点 */
+  .sub-thesis {
+    background: #f0f7ff;
+    border-left: 4px solid #1976d2;
+    padding: 11px 15px;
+    margin: 11px 0;
+    font-weight: 700;
+    color: #0d47a1;
+    text-indent: 0 !important;
+  }
+  /* 亮点标注 */
+  .highlight-gold {
+    background: linear-gradient(transparent 60%, #ffe082 60%);
+    font-weight: 600;
+  }
+  .highlight-blue {
+    background: linear-gradient(transparent 60%, #90caf9 60%);
+    color: #1565c0;
+    font-weight: 600;
+  }
+  .highlight-green {
+    background: linear-gradient(transparent 60%, #a5d6a7 60%);
+    color: #2e7d32;
+    font-weight: 600;
+  }
+  .highlight-purple {
+    background: linear-gradient(transparent 60%, #ce93d8 60%);
+    color: #6a1b9a;
+    font-weight: 600;
+  }
+  /* 分析模块 */
+  .analysis-box {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 12px;
+  }
+  .analysis-box h3 {
+    font-size: 15px;
+    color: #333;
+    margin-bottom: 10px;
+  }
+  .analysis-item {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 8px;
+    align-items: flex-start;
+  }
+  .analysis-item .label {
+    background: #c41e3a;
+    color: #fff;
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+    margin-top: 3px;
+  }
+  .analysis-item .label.blue { background: #1976d2; }
+  .analysis-item .text {
+    flex: 1;
+    font-size: 13.5px;
+    color: #555;
+    line-height: 1.72;
+  }
+  /* 考点标签 */
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0;
+  }
+  .tag-item {
+    background: #e8f5e9;
+    color: #2e7d32;
+    font-size: 13px;
+    padding: 4px 12px;
+    border-radius: 16px;
+    border: 1px solid #a5d6a7;
+  }
+  /* 图例 */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 10px 0;
+    padding: 11px;
+    background: #fafafa;
+    border-radius: 8px;
+    font-size: 13px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .legend-color {
+    width: 24px;
+    height: 12px;
+    border-radius: 2px;
+  }
+  .gold { background: #ffe082; }
+  .blue { background: #90caf9; }
+  .green { background: #a5d6a7; }
+  .purple { background: #ce93d8; }
+  .legend-box { background: #fff5f5; border: 1px solid #ffcdd2; }
+  .legend-sub { background: #f0f7ff; border-left: 3px solid #1976d2; }
+  /* 素材卡片 */
+  .material-card {
+    background: #fff8e1;
+    border: 1px solid #ffcc80;
+    border-radius: 8px;
+    padding: 11px 15px;
+    margin: 8px 0;
+  }
+  .material-card .tag-shenlun {
+    display: inline-block;
+    background: #ff9800;
+    color: #fff;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+  .material-card p {
+    font-size: 14.5px;
+    color: #5d4037;
+    margin: 0;
+    text-indent: 0 !important;
+    line-height: 1.72;
+  }
+  /* 写作迁移 */
+  .migration-card {
+    background: #e3f2fd;
+    border-left: 4px solid #1976d2;
+    border-radius: 8px;
+    padding: 11px 15px;
+    margin: 8px 0;
+  }
+  .migration-card .tag-mig {
+    display: inline-block;
+    background: #1976d2;
+    color: #fff;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+  .migration-card p {
+    font-size: 13.5px;
+    color: #0d47a1;
+    margin: 0;
+    text-indent: 0 !important;
+    line-height: 1.72;
+  }
+  .footer {
+    text-align: center;
+    padding: 14px;
+    font-size: 12px;
+    color: #999;
+    border-top: 1px solid #eee;
+  }
+  .speaker { color: #8b0000; font-weight: 600; }
+  .byline { text-align: right; font-size: 13px; color: #888; text-indent: 0 !important; margin-top: 4px; }
+
+  /* 真题自测：答案隐藏 + 展开按钮 */
+  .fx-toggle{display:inline-block;margin:10px 0 4px;padding:7px 15px;background:#c41e3a;color:#fff;border:none;border-radius:9px;font-size:13px;cursor:pointer;}
+  .fx-toggle:hover{background:#a01830;}
+  .fx-answer{display:none;}
+  .fx-answer.show{display:block;}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="tag">📰 人民日报评论精读</div>
+    <h1>企业利润“晴雨表”，一幅动能转换“透视图”</h1>
+    <div class="meta">人民日报·经济时评 | 经济高质量发展·科技创新引领·新动能·产业优化升级·行业分化·辩证思维·整治内卷式竞争·坚定信心 | 2026年11月28日 | 第05版</div>
+    <div class="meta" style="margin-top:4px;">主题：经济高质量发展／新质生产力／科技创新引领／新动能与旧动能更新／高技术制造业／六大新兴支柱产业／行业分化／辩证思维／问题导向／整治内卷式竞争／坚定信心／向新向优向好</div>
+  </div>
+
+  <div class="content">
+    <!-- ①申论考点标签 -->
+    <div class="section-title">① 申论考点标签</div>
+    <div class="tag-list">
+      <span class="tag-item">经济高质量发展</span>
+      <span class="tag-item">新质生产力</span>
+      <span class="tag-item">科技创新引领</span>
+      <span class="tag-item">新动能</span>
+      <span class="tag-item">旧动能更新</span>
+      <span class="tag-item">高技术制造业</span>
+      <span class="tag-item">新兴产业</span>
+      <span class="tag-item">产业优化升级</span>
+      <span class="tag-item">行业分化</span>
+      <span class="tag-item">辩证思维</span>
+      <span class="tag-item">问题导向</span>
+      <span class="tag-item">系统观念</span>
+      <span class="tag-item">稳中求进</span>
+      <span class="tag-item">实体经济</span>
+      <span class="tag-item">供需关系</span>
+      <span class="tag-item">内卷式竞争</span>
+      <span class="tag-item">产能格局重塑</span>
+      <span class="tag-item">转型阵痛</span>
+      <span class="tag-item">坚定信心</span>
+      <span class="tag-item">向新向优向好</span>
+      <span class="tag-item">经济数据</span>
+      <span class="tag-item">发展信心</span>
+      <span class="tag-item">结构调整</span>
+      <span class="tag-item">方法论</span>
+    </div>
+    <div class="analysis-box" style="margin-top:10px;">
+      <h3>🎯 高频命题角度提示</h3>
+        <div class="analysis-item"><span class="label">议论文</span><span class="text">适配“<b>经济高质量发展／新质生产力／辩证思维／科技创新</b>”等主题；本文以企业利润“晴雨表”切入，用“产业优化升级—行业分化明显—高度重视并坚定信心”三层递进，末段以“透视图”呼应总论点收束，是写“动能转换／辩证看经济形势”类文章的高分结构。</span></div>
+        <div class="analysis-item"><span class="label blue">综合分析题</span><span class="text">可提炼观点内涵：<b>“一张企业利润‘晴雨表’，也是一幅动能转换‘透视图’”</b>——表层看利润数据涨跌，深层揭示新动能快速成长与行业分化并存的经济发展态势，要求既看到成绩、也正视分化、更坚定转型信心。</span></div>
+        <div class="analysis-item"><span class="label blue">归纳概括题</span><span class="text">可要求概括“从企业利润数据中读出的经济信息”：规上工业利润同比增长16.0%、10月当月增长20.1%；高技术制造业利润增长50.9%、六大新兴支柱产业提速放量；半导体等行情看好、黑色金属冶炼和汽车制造等行业利润降幅较大；钢铁业进入减量发展存量优化调整期、造船业依靠深耕实业创新迎来上行期。</span></div>
+        <div class="analysis-item"><span class="label blue">对策题</span><span class="text">可直接提炼以下对策：<b>坚持以科技创新为引领，培育壮大新动能</b>／<b>稳妥有序更新旧动能，深入整治“内卷式”竞争，以产能格局重塑扭转行业亏损困局</b>／<b>对利润不佳行业加强引导、坚定信心，依靠深耕实业、不懈创新跨越转型阵痛</b>。</span></div>
+        <div class="analysis-item"><span class="label blue">公文写作</span><span class="text">（情况通报／经济形势分析报告）可作“当前工业经济运行情况及下一步工作建议”的情况通报，或“辩证看待行业分化、坚定转型发展信心”主题的发言稿。</span></div>
+    </div>
+
+    <!-- ②文章结构拆解 -->
+    <div class="section-title">② 文章结构拆解</div>
+    <div class="analysis-box">
+      <h3>🧩 文章骨架（总—分三：产业升级／行业分化／重视并坚定信心—总）</h3>
+        <div class="analysis-item"><span class="label">总领</span><span class="text">开篇以“个子越长越高、体格越发健硕”喻高技术制造业成长，点出“为经济发展注入源源不断新动能”的总基调（第1段）。</span></div>
+        <div class="analysis-item"><span class="label">引入</span><span class="text">以国家统计局数据破题——1至10月规上工业企业利润同比增长16.0%、10月当月增长20.1%，工业总体平稳、新动能快速成长（第2段）。</span></div>
+        <div class="analysis-item"><span class="label blue">分论一</span><span class="text"><b>细读利润“晴雨表”，能看到产业持续优化升级的强劲势头——高技术制造业利润增长50.9%、六大新兴支柱产业提速放量，在工业大盘中“一马当先”</b>（第3—5段、前接分论点色块）。</span></div>
+        <div class="analysis-item"><span class="label blue">分论二</span><span class="text"><b>也要看到，不同行业间利润分化明显——半导体等行情看好，黑色金属冶炼、汽车制造等利润降幅较大，供求关系仍待改善</b>（第6—8段、前接分论点色块）。</span></div>
+        <div class="analysis-item"><span class="label blue">分论三</span><span class="text"><b>对行业分化要高度重视、更要坚定信心——整治“内卷式”竞争、重塑产能格局扭转亏损，深耕实业不懈创新、跨越转型阵痛</b>（第9—10段、前接分论点色块，钢铁业／造船业案例）。</span></div>
+        <div class="analysis-item"><span class="label blue">收束</span><span class="text">末段回扣总论点：一张利润“晴雨表”也是一幅动能转换“透视图”，坚持以科技创新为引领、培育新动能、稳妥更新旧动能，中国经济持续向新向优向好（第11段）。</span></div>
+        <div class="analysis-item"><span class="label blue">写作技法</span><span class="text">全文“总—分三—总”：以比喻破题、以数据支撑、以“也要看到”转向辩证、以案例佐证、以“晴雨表—透视图”圆合；成绩—问题—信心三段式，体现辩证思维与问题导向。</span></div>
+    </div>
+
+    <!-- ③原文精读 -->
+    <div class="section-title">③ 原文精读</div>
+    <div class="legend">
+      <div class="legend-item"><span class="legend-color legend-box"></span>总论点色块</div>
+      <div class="legend-item"><span class="legend-color legend-sub"></span>分论点色块</div>
+      <div class="legend-item"><span class="legend-color gold"></span>金色=金句/名言</div>
+      <div class="legend-item"><span class="legend-color blue"></span>蓝色=规范表述/政策术语</div>
+      <div class="legend-item"><span class="legend-color green"></span>绿色=数据/事实论据</div>
+      <div class="legend-item"><span class="legend-color purple"></span>紫色=辩证关系/哲理</div>
+    </div>
+
+    <div class="article-body">
+      <div class="thesis">【总论点】一张企业利润“<span class="highlight-gold">晴雨表</span>”，也是一幅动能转换“<span class="highlight-gold">透视图</span>”——<span class="highlight-blue">坚持以科技创新为引领，培育壮大新动能，稳妥有序更新旧动能</span>，中国经济将持续<span class="highlight-gold">向新向优向好</span>；<span class="highlight-green">高技术制造业利润增长50.9%</span>印证产业升级强劲势头，<span class="highlight-purple">行业分化明显</span>更需高度重视、坚定信心。</div>
+
+      <p><span class="highlight-gold">随着“个子”越长越高、“体格”越发健硕，高技术制造业必将为经济发展注入更多源源不断的新动能。</span></p>
+
+      <p><span class="highlight-green">1至10月份，全国规模以上工业企业利润同比增长16.0%，较1至9月份加快0.5个百分点；其中10月当月同比增长20.1%，较9月份加快5.7个百分点</span>……27日国家统计局发布的数据显示，当前我国工业生产总体平稳，<span class="highlight-blue">新动能正快速成长</span>。</p>
+
+      <div class="sub-thesis">【分论点一】细读利润“晴雨表”，能看到产业持续优化升级的强劲势头——高技术制造业“一马当先”，六大新兴支柱产业茁壮成长。</div>
+
+      <p><span class="highlight-gold">细读利润“晴雨表”，能看到产业持续优化升级的强劲势头。</span></p>
+
+      <p>商业航天新赛道<span class="highlight-purple">“百舸争流”</span>，为航天器及运载火箭制造带来<span class="highlight-gold">“红利”</span>；乘着<span class="highlight-blue">算力建设</span>的东风，光纤制造、光缆制造行业利润快速增长……<span class="highlight-green">1至10月份，规模以上高技术制造业利润同比增长50.9%，保持高速增长</span>。</p>
+
+      <p>今年以来，<span class="highlight-blue">集成电路、航空航天、生物医药等六大新兴支柱产业</span>茁壮成长，新技术新产品不断涌现，产业规模正提速放量。无论是投资、增加值，还是收入、利润等指标，高技术制造业都在工业大盘中<span class="highlight-gold">“一马当先”</span>。随着“个子”越长越高、“体格”越发健硕，高技术制造业必将为经济发展注入更多源源不断的新动能。</p>
+
+      <div class="sub-thesis">【分论点二】也要看到，不同行业间利润分化明显——有的行情看好、有的较为困难，供求关系仍待改善。</div>
+
+      <p><span class="highlight-purple">也要看到，不同行业间利润分化明显。</span></p>
+
+      <p>有些行业行情看好。今年以来，得益于旺盛的<span class="highlight-blue">人工智能算力需求</span>，存储、封测、设备等半导体上下游企业业绩普遍上涨，电子专用材料制造、电子电路制造等行业利润持续走高。</p>
+
+      <p>也有些行业较为困难。从数据上看，<span class="highlight-green">1至10月份，黑色金属冶炼和压延加工业、汽车制造业等行业利润降幅较大</span>，表明这些行业的<span class="highlight-blue">供求关系仍待进一步改善</span>。</p>
+
+      <div class="sub-thesis">【分论点三】对行业分化要高度重视、更要坚定信心——整治“内卷式”竞争、重塑产能格局扭转亏损，深耕实业不懈创新、跨越转型阵痛。</div>
+
+      <p>对于行业分化，我们要<span class="highlight-gold">高度重视</span>。例如钢铁业，随着我国新型工业化、新型城镇化进程的推进，全行业已进入<span class="highlight-blue">减量发展、存量优化</span>的调整期。下一步，还要深入整治<span class="highlight-blue">“内卷式”竞争</span>，以<span class="highlight-blue">产能格局的重塑</span>扭转行业亏损困局。</p>
+
+      <p>当前利润不佳的行业也需<span class="highlight-gold">坚定信心</span>。比如造船业，<span class="highlight-green">10年前</span>还曾深陷全球市场周期性低迷，这些年依靠<span class="highlight-blue">深耕实业、不懈创新</span>，迎来订单饱和的<span class="highlight-purple">“上行期”</span>。今年以来，不仅国际市场份额持续领先，头部企业的利润也大幅走高。<span class="highlight-purple">经过努力，发展中的问题、转型中的阵痛可以被克服和解决。</span></p>
+
+      <p>一张企业利润“<span class="highlight-gold">晴雨表</span>”，也是一幅动能转换“<span class="highlight-gold">透视图</span>”。<span class="highlight-blue">坚持以科技创新为引领，培育壮大新动能，稳妥有序更新旧动能</span>，中国经济将持续<span class="highlight-gold">向新向优向好</span>。</p>
+
+      <p class="byline">（人民日报2026年11月28日 第05版 · 经济时评）</p>
+    </div>
+
+    <!-- ④申论金句素材 -->
+    <div class="section-title">④ 申论金句素材</div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·总领</span>
+      <p><b>一张企业利润“晴雨表”，也是一幅动能转换“透视图”。</b>——写‘经济形势／高质量发展’的总领金句，比喻精妙，可作开头钩子与结尾升华。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·引领</span>
+      <p><b>坚持以科技创新为引领，培育壮大新动能，稳妥有序更新旧动能。</b>——写‘新旧动能转换／科技创新’的对策金句，规范表述，适合作分论点收束。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·向新</span>
+      <p><b>中国经济将持续向新向优向好。</b>——写‘发展信心／经济走势’的判断金句，短促有力，适合结尾升华。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·升级</span>
+      <p><b>细读利润“晴雨表”，能看到产业持续优化升级的强劲势头。</b>——写‘产业升级／高技术制造业’的过渡金句，承上启下。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·成长</span>
+      <p><b>随着“个子”越长越高、“体格”越发健硕，高技术制造业必将为经济发展注入更多源源不断的新动能。</b>——写‘新兴产业培育’的形象金句，拟人化表达。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·分化</span>
+      <p><b>也要看到，不同行业间利润分化明显。</b>——写‘辩证思维／问题导向’的转折金句，由成绩转向问题。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·重视</span>
+      <p><b>对于行业分化，我们要高度重视。</b>——写‘风险意识／底线思维’的态度金句，适合作对策段段首。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·破局</span>
+      <p><b>深入整治“内卷式”竞争，以产能格局的重塑扭转行业亏损困局。</b>——写‘供给侧改革／无序竞争治理’的对策金句。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·信心</span>
+      <p><b>当前利润不佳的行业也需坚定信心。</b>——写‘发展信心／转型阵痛’的引导金句。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·哲理</span>
+      <p><b>经过努力，发展中的问题、转型中的阵痛可以被克服和解决。</b>——写‘辩证看困难／发展信心’的哲理金句，适合作结尾。</p>
+    </div>
+
+    <!-- ⑤写作迁移应用 -->
+    <div class="section-title">⑤ 写作迁移应用</div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移一·议论文结构</span>
+      <p>学“总—分三—总”框架：以“晴雨表／透视图”比喻破题，用“看到升级势头—正视行业分化—高度重视并坚定信心”三层递进，末段以“向新向优向好”呼应收束，适用于“经济形势／辩证看发展”类作文。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移二·分论点设计</span>
+      <p>套用“成绩—问题—对策”递进式分论点：产业优化升级（成绩层）、行业分化明显（问题层）、整治内卷与坚定信心（对策层），构成“怎么看—怎么办”的论证链。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移三·综合分析</span>
+      <p>学“表层—深层”提炼法：表层看利润数据16.0%、50.9%的涨跌，深层读出新动能成长与行业分化并存的经济态势，把数据事实升华为发展判断。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移四·辩证段落</span>
+      <p>学“也要看到”“有的看好、有的困难”“既要高度重视、也要坚定信心”的辩证写法，把成绩与问题、困难与信心写成对立统一，避免单向度论述。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移五·金句迁移</span>
+      <p>“一张晴雨表，也是一幅透视图”可作比喻式标题或首尾；“整治‘内卷式’竞争、重塑产能格局”可作对策段总括；“转型中的阵痛可以被克服和解决”可作结尾升华。</p>
+    </div>
+
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 归纳概括题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">给定资料介绍了「企业利润“晴雨表”，一幅动能转换“透视图”」的相关实践。请概括其在工作中的主要做法与成效。（要求：全面、准确、有条理，不超过250字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">一是细读利润“晴雨表”，能看到产业持续优化升级的强劲势头。高技术制造业“一马当先”，六大新兴支柱产业茁壮成长。<br>二是也要看到，不同行业间利润分化明显。有的行情看好、有的较为困难，供求关系仍待改善。<br>三是对行业分化要高度重视、更要坚定信心。整治“内卷式”竞争、重塑产能格局扭转亏损，深耕实业不懈创新、跨越转型阵痛。</span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 综合分析题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">给定资料中强调「一张企业利润“晴雨表”，也是一幅动能转换“透视图”——坚持以科技创新为引领，培育壮大新动能，稳妥有序更新旧动能，中国经济将持续向新向优向好；高技术制造业利润增长50.9%印证产业升级强劲势头，行业分化明显更需高度重视、坚定信心。」。请谈谈你对这一观点的理解。（要求：观点明确，分析透彻，不超过300字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">一是细读利润“晴雨表”，能看到产业持续优化升级的强劲势头——高技术制造业“一马当先”，六大新兴支柱产业茁壮成长。<br>二是也要看到，不同行业间利润分化明显——有的行情看好、有的较为困难，供求关系仍待改善。<br>三是对行业分化要高度重视、更要坚定信心——整治“内卷式”竞争、重塑产能格局扭转亏损，深耕实业不懈创新、跨越转型阵痛。<br>综上，唯有统筹兼顾、系统施策，方能行稳致远。<br>可迁移金句：一张企业利润“晴雨表”，也是一幅动能转换“透视图”</span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 对策建议题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">针对「企业利润“晴雨表”，一幅动能转换“透视图”」推进中的难点，请提出切实可行的解决措施。（要求：对策具体、条理清晰，不超过300字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">一是坚持以科技创新为引领，培育壮大新动能。<br>二是稳妥有序更新旧动能，深入整治“内卷式”竞争，以产能格局重塑扭转行业亏损困局。<br>三是对利润不佳行业加强引导、坚定信心，依靠深耕实业、不懈创新跨越转型阵痛。<br>通过系统施策、久久为功，推动各项工作落地见效。<br>可迁移金句：一张企业利润“晴雨表”，也是一幅动能转换“透视图”</span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 公文写作题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">假如你是相关单位工作人员，请根据给定资料，撰写一份《关于企业利润“晴雨表”，一幅动能转换“透视图”的倡议书》（要求：格式规范、内容完整，不超过400字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text"><span style="display:block;text-align:center;font-weight:bold;font-size:1.1em;margin-bottom:14px;">关于企业利润“晴雨表”，一幅动能转换“透视图”的倡议书</span><span style="display:block;margin-bottom:8px;">各相关单位（或广大市民朋友）：</span><span style="display:block;text-indent:2em;margin-bottom:6px;">为扎实推进企业利润“晴雨表”，一幅动能转换“透视图”，现就有关事项告知如下：</span><span style="display:block;text-indent:2em;margin-bottom:6px;">一、细读利润“晴雨表”，能看到产业持续优化升级的强劲势头——高技术制造业“一马当先”，六大新兴支柱产业茁壮成长。</span><span style="display:block;text-indent:2em;margin-bottom:6px;">二、也要看到，不同行业间利润分化明显——有的行情看好、有的较为困难，供求关系仍待改善。</span><span style="display:block;text-indent:2em;margin-bottom:6px;">三、对行业分化要高度重视、更要坚定信心——整治“内卷式”竞争、重塑产能格局扭转亏损，深耕实业不懈创新、跨越转型阵痛。</span><span style="display:block;text-indent:2em;margin-bottom:6px;">请各单位高度重视、抓好落实，共同推动工作取得实效。</span><span style="display:block;text-align:right;margin-top:18px;">XX单位<br>2026年X月X日</span><span style="display:block;margin-top:14px;color:#5b6b7a;font-size:.92em;">可迁移金句：一张企业利润“晴雨表”，也是一幅动能转换“透视图”</span></span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 大作文论证题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">请结合给定资料，以「企业利润“晴雨表”，一幅动能转换“透视图”」为主题，写一篇议论文。（要求：观点鲜明，论据充实，1000字左右）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">标题：企业利润“晴雨表”，一幅动能转换“透视图”<br><br>时代之问，呼唤破题之策。企业利润“晴雨表”，一幅动能转换“透视图”，是发展所需，也是民心所向。可从三个维度展开：细读利润“晴雨表”，能看到产业持续优化升级的强劲势头、也要看到，不同行业间利润分化明显、对行业分化要高度重视、更要坚定信心。<br><br>分论点一：细读利润“晴雨表”，能看到产业持续优化升级的强劲势头——高技术制造业“一马当先”，六大新兴支柱产业茁壮成长。方向对了，路再远也能抵达。一张企业利润“晴雨表”，也是一幅动能转换“透视图”。<br><br>分论点二：也要看到，不同行业间利润分化明显——有的行情看好、有的较为困难，供求关系仍待改善。方法对了，事再难也能办成。坚持以科技创新为引领，培育壮大新动能，稳妥有序更新旧动能。<br><br>分论点三：对行业分化要高度重视、更要坚定信心——整治“内卷式”竞争、重塑产能格局扭转亏损，深耕实业不懈创新、跨越转型阵痛。行百里者半九十。中国经济将持续向新向优向好。保持定力、持续用力，方能把蓝图变为现实。<br><br>行而不辍，未来可期。企业利润“晴雨表”，一幅动能转换“透视图”是一场接力跑，每一棒都要跑出好成绩。让我们干在实处、走在前列，交出无愧于时代的答卷。</span></div>
+      </div>
+
+    <div class="footer">📌 本文精读由人民日报评论原文整理，仅供申论备考积累使用 · 2026-11-29</div>
+  </div>
+</div>
+
+<script>
+(function(){
+  function bindFx(){
+    var btns = document.querySelectorAll('.fx-toggle');
+    for(var i=0;i<btns.length;i++){
+      var btn = btns[i];
+      if(btn.getAttribute('data-fxbound')) continue;
+      btn.setAttribute('data-fxbound','1');
+      btn.addEventListener('click', function(){
+        var ans = this.nextElementSibling;
+        if(ans && ans.className && ans.className.indexOf('fx-answer')>-1){
+          var on = ans.classList.toggle('show');
+          this.textContent = on ? '🙈 收起参考答案' : '👀 显示参考答案（先自己写一遍）';
+        }
+      });
+    }
+  }
+  if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', bindFx); }
+  else { bindFx(); }
+})();
+</script>
+
+</body>
+</html>
