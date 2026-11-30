@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>人民日报评论精读 | “想要一个深圳”背后的创新之道</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: #f5f6f7;
+    color: #333;
+    line-height: 1.8;
+    padding: 10px;
+  }
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    overflow: hidden;
+  }
+  .header {
+    background: linear-gradient(135deg, #c41e3a 0%, #8b0000 100%);
+    color: #fff;
+    padding: 20px 24px;
+    text-align: center;
+  }
+  .header .tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    margin-bottom: 10px;
+  }
+  .header h1 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    line-height: 1.45;
+  }
+  .header .meta {
+    font-size: 13px;
+    opacity: 0.9;
+    margin-top: 6px;
+  }
+  .content {
+    padding: 18px 22px;
+  }
+  .section-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #c41e3a;
+    margin: 18px 0 9px 0;
+    padding-left: 12px;
+    border-left: 4px solid #c41e3a;
+  }
+  .article-body {
+    font-size: 14.5px;
+    line-height: 1.78;
+    text-align: justify;
+  }
+  .article-body p {
+    margin-bottom: 9px;
+    text-indent: 2em;
+  }
+  /* 总论点 */
+  .thesis {
+    background: #fff5f5;
+    border: 1px solid #ffcdd2;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 11px 0;
+    font-weight: 700;
+    color: #8b0000;
+    text-indent: 0 !important;
+  }
+  /* 分论点 */
+  .sub-thesis {
+    background: #f0f7ff;
+    border-left: 4px solid #1976d2;
+    padding: 11px 15px;
+    margin: 11px 0;
+    font-weight: 700;
+    color: #0d47a1;
+    text-indent: 0 !important;
+  }
+  /* 亮点标注 */
+  .highlight-gold {
+    background: linear-gradient(transparent 60%, #ffe082 60%);
+    font-weight: 600;
+  }
+  .highlight-blue {
+    background: linear-gradient(transparent 60%, #90caf9 60%);
+    color: #1565c0;
+    font-weight: 600;
+  }
+  .highlight-green {
+    background: linear-gradient(transparent 60%, #a5d6a7 60%);
+    color: #2e7d32;
+    font-weight: 600;
+  }
+  .highlight-purple {
+    background: linear-gradient(transparent 60%, #ce93d8 60%);
+    color: #6a1b9a;
+    font-weight: 600;
+  }
+  /* 分析模块 */
+  .analysis-box {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 12px;
+  }
+  .analysis-box h3 {
+    font-size: 15px;
+    color: #333;
+    margin-bottom: 10px;
+  }
+  .analysis-item {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 8px;
+    align-items: flex-start;
+  }
+  .analysis-item .label {
+    background: #c41e3a;
+    color: #fff;
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+    margin-top: 3px;
+  }
+  .analysis-item .label.blue { background: #1976d2; }
+  .analysis-item .text {
+    flex: 1;
+    font-size: 13.5px;
+    color: #555;
+    line-height: 1.72;
+  }
+  /* 考点标签 */
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0;
+  }
+  .tag-item {
+    background: #e8f5e9;
+    color: #2e7d32;
+    font-size: 13px;
+    padding: 4px 12px;
+    border-radius: 16px;
+    border: 1px solid #a5d6a7;
+  }
+  /* 图例 */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 10px 0;
+    padding: 11px;
+    background: #fafafa;
+    border-radius: 8px;
+    font-size: 13px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .legend-color {
+    width: 24px;
+    height: 12px;
+    border-radius: 2px;
+  }
+  .gold { background: #ffe082; }
+  .blue { background: #90caf9; }
+  .green { background: #a5d6a7; }
+  .purple { background: #ce93d8; }
+  .legend-box { background: #fff5f5; border: 1px solid #ffcdd2; }
+  .legend-sub { background: #f0f7ff; border-left: 3px solid #1976d2; }
+  /* 素材卡片 */
+  .material-card {
+    background: #fff8e1;
+    border: 1px solid #ffcc80;
+    border-radius: 8px;
+    padding: 11px 15px;
+    margin: 8px 0;
+  }
+  .material-card .tag-shenlun {
+    display: inline-block;
+    background: #ff9800;
+    color: #fff;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+  .material-card p {
+    font-size: 14.5px;
+    color: #5d4037;
+    margin: 0;
+    text-indent: 0 !important;
+    line-height: 1.72;
+  }
+  /* 写作迁移 */
+  .migration-card {
+    background: #e3f2fd;
+    border-left: 4px solid #1976d2;
+    border-radius: 8px;
+    padding: 11px 15px;
+    margin: 8px 0;
+  }
+  .migration-card .tag-mig {
+    display: inline-block;
+    background: #1976d2;
+    color: #fff;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+  .migration-card p {
+    font-size: 13.5px;
+    color: #0d47a1;
+    margin: 0;
+    text-indent: 0 !important;
+    line-height: 1.72;
+  }
+  .footer {
+    text-align: center;
+    padding: 14px;
+    font-size: 12px;
+    color: #999;
+    border-top: 1px solid #eee;
+  }
+  .speaker { color: #8b0000; font-weight: 600; }
+  .byline { text-align: right; font-size: 13px; color: #888; text-indent: 0 !important; margin-top: 4px; }
+
+  /* 真题自测：答案隐藏 + 展开按钮 */
+  .fx-toggle{display:inline-block;margin:10px 0 4px;padding:7px 15px;background:#c41e3a;color:#fff;border:none;border-radius:9px;font-size:13px;cursor:pointer;}
+  .fx-toggle:hover{background:#a01830;}
+  .fx-answer{display:none;}
+  .fx-answer.show{display:block;}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="tag">📰 人民日报评论精读</div>
+    <h1>“想要一个深圳”背后的创新之道</h1>
+    <div class="meta">人民日报·人民时评 | 科技创新·新质生产力·自主创新·场景牵引·应用场景·超大规模市场·创新生态·产业协同 | 2026年11月30日 | 第05版</div>
+    <div class="meta" style="margin-top:4px;">主题：科技创新／新质生产力／自主创新／原始创新／关键核心技术／场景牵引／应用场景／超大规模市场／创新生态／产业协同／创新链产业链融合／科技自立自强／创新驱动发展战略</div>
+  </div>
+
+  <div class="content">
+    <!-- ①申论考点标签 -->
+    <div class="section-title">① 申论考点标签</div>
+    <div class="tag-list">
+      <span class="tag-item">科技创新</span>
+      <span class="tag-item">新质生产力</span>
+      <span class="tag-item">自主创新</span>
+      <span class="tag-item">原始创新</span>
+      <span class="tag-item">关键核心技术</span>
+      <span class="tag-item">场景牵引</span>
+      <span class="tag-item">应用场景</span>
+      <span class="tag-item">超大规模市场</span>
+      <span class="tag-item">创新生态</span>
+      <span class="tag-item">产业协同</span>
+      <span class="tag-item">创新链产业链融合</span>
+      <span class="tag-item">协同创新</span>
+      <span class="tag-item">机器人产业</span>
+      <span class="tag-item">高技术制造</span>
+      <span class="tag-item">创新驱动发展战略</span>
+      <span class="tag-item">科技自立自强</span>
+      <span class="tag-item">世界创新指数</span>
+      <span class="tag-item">千帆竞发</span>
+      <span class="tag-item">集群创新势能</span>
+      <span class="tag-item">未来之城</span>
+      <span class="tag-item">技术扩散</span>
+      <span class="tag-item">试错迭代</span>
+    </div>
+    <div class="analysis-box" style="margin-top:10px;">
+      <h3>🎯 高频命题角度提示</h3>
+        <div class="analysis-item"><span class="label">议论文</span><span class="text">适配“<b>科技创新／新质生产力／自主创新／场景牵引／产业协同</b>”等主题；本文以“想要一个深圳”的海外热议切入，用“一个报告—一个情景—一个链条”三层并进拆解中国创新之道，末段以“原始创新驱动、应用场景牵引、产业协同加速”三短语收束，是写“创新驱动发展／科技自立自强”类作文的高分结构。</span></div>
+        <div class="analysis-item"><span class="label blue">综合分析题</span><span class="text">可提炼观点内涵：<b>“想要一个深圳”，是中国人把未来过成日常、把日常变成风景的一道缩影，也是中国科技创新不断令世界刮目相看的时代注脚</b>——表层是科技场景的“反差感”，深层揭示原始创新、场景牵引、产业协同三者叠加的创新体系优势。</span></div>
+        <div class="analysis-item"><span class="label blue">归纳概括题</span><span class="text">可要求概括“中国科技创新何以‘新’潮澎湃”：坚持把创新摆在国家发展全局突出位置、聚力自主创新攻坚关键核心技术；依托超大规模市场与真实应用场景推动技术扩散与再创新；龙头企业、配套厂商、科研院所、上下游供应商聚力协同，创新链与产业链深度融合。</span></div>
+        <div class="analysis-item"><span class="label blue">对策题</span><span class="text">可直接提炼以下对策：<b>坚持自主创新，攻坚关键核心技术</b>／<b>依托超大规模市场与丰富场景，把用户需求转化为攻关目标，在试错迭代中加速技术迭代</b>／<b>推动创新链与产业链深度融合，营造良好创新生态、降低创新成本、加快攻关速度</b>。</span></div>
+        <div class="analysis-item"><span class="label blue">公文写作</span><span class="text">（发言稿／倡议书）可作“让更多‘深圳’涌现——关于加快培育新质生产力的倡议书”，或“创新驱动发展”主题的经验交流发言稿，介绍原始创新、场景牵引、产业协同三方面做法。</span></div>
+    </div>
+
+    <!-- ②文章结构拆解 -->
+    <div class="section-title">② 文章结构拆解</div>
+    <div class="analysis-box">
+      <h3>🧩 文章骨架（总—分三：一个报告／一个情景／一个链条—总）</h3>
+        <div class="analysis-item"><span class="label">总领</span><span class="text">以提要句点题——“想要一个深圳”是把未来过成日常、把日常变成风景的缩影，也是中国科技创新令世界刮目相看的时代注脚。</span></div>
+        <div class="analysis-item"><span class="label">引入</span><span class="text">以海外社媒热议破题：“希望祖国也能有一个深圳”，埃及博主、外国记者、外国游客的“未来感”惊叹，引出“反差感”与“中国科技创新何以‘新’潮澎湃”之问（第2—5段）。</span></div>
+        <div class="analysis-item"><span class="label blue">分论一</span><span class="text"><b>一个报告，折射原始创新能力的提升——全球创新指数升至第十位、百强创新集群25个连续第四年世界第一，CR450、天宫、爱达·花城号竞相涌现</b>（第6—9段、前接分论点色块）。</span></div>
+        <div class="analysis-item"><span class="label blue">分论二</span><span class="text"><b>一个情景，彰显场景牵引创新的独特意义——人形机器人进厂‘打工’提供真实应用场景，依托超大规模市场在试错迭代中加速技术迭代</b>（第10—12段、前接分论点色块）。</span></div>
+        <div class="analysis-item"><span class="label blue">分论三</span><span class="text"><b>一个链条，体现创新生态的协同效应——‘机器人谷’上下楼就是上下游，创新链与产业链深度融合，单点突破转化为集群创新势能</b>（第13—15段、前接分论点色块）。</span></div>
+        <div class="analysis-item"><span class="label blue">收束</span><span class="text">末段回扣总论点：由原始创新驱动、以应用场景牵引、凭产业协同加速，打通新质生产力发展堵点卡点，中国科技创新未来值得期待（第16段）。</span></div>
+        <div class="analysis-item"><span class="label blue">写作技法</span><span class="text">全文“总—分三—总”：以热点话题破题、以“一个报告／一个情景／一个链条”三个同构句式领起分论点、以数据与案例支撑、末段三短语排比收束，结构整饬、逻辑清晰。</span></div>
+    </div>
+
+    <!-- ③原文精读 -->
+    <div class="section-title">③ 原文精读</div>
+    <div class="legend">
+      <div class="legend-item"><span class="legend-color legend-box"></span>总论点色块</div>
+      <div class="legend-item"><span class="legend-color legend-sub"></span>分论点色块</div>
+      <div class="legend-item"><span class="legend-color gold"></span>金色=金句/名言</div>
+      <div class="legend-item"><span class="legend-color blue"></span>蓝色=规范表述/政策术语</div>
+      <div class="legend-item"><span class="legend-color green"></span>绿色=数据/事实论据</div>
+      <div class="legend-item"><span class="legend-color purple"></span>紫色=辩证关系/哲理</div>
+    </div>
+
+    <div class="article-body">
+      <div class="thesis">【总论点】中国科技创新何以“新”潮澎湃？答案在于——<span class="highlight-gold">由原始创新驱动，以应用场景牵引，凭产业协同加速</span>，充分发挥这些优势，进一步打通<span class="highlight-blue">新质生产力</span>发展的堵点卡点；<span class="highlight-green">全球百强创新集群达25个、连续第四年位居世界第一</span>，<span class="highlight-purple">创新从来不是单打独斗</span>，让“<span class="highlight-gold">想要一个深圳</span>”成为把未来过成日常、把日常变成风景的时代注脚。</div>
+
+      <p><span class="highlight-gold">“想要一个深圳”，是中国人把未来过成日常、把日常变成风景的一道缩影，也是中国科技创新不断令世界刮目相看的时代注脚。</span></p>
+
+      <p>“希望我的祖国也能有一个深圳”。前段时间，“想要一个深圳”的话题在海外<span class="highlight-blue">社交媒体</span>火了。</p>
+
+      <p>在深圳公园体验无人机送奶茶后，埃及博主坦言“<span class="highlight-gold">像走进未来</span>”；感受完无人驾驶出租车后，外国记者直呼“<span class="highlight-gold">中国已经活在2050年</span>”；看完<span class="highlight-green">43栋摩天大楼</span>的外墙灯光秀，外国游客感叹，仿佛置身于小说中的未来之城……</p>
+
+      <p>中国人习以为常的科技场景，成了外国友人眼中未来的样子。这样的“<span class="highlight-purple">反差感</span>”，让“<span class="highlight-gold">中国式现代化的万千气象</span>”有了具象化的呈现，也让世人对中国科技创新的<span class="highlight-blue">速度和活力</span>有了新的认知。</p>
+
+      <p>“深圳是一个有大故事的地方。”深圳的故事映照中国的发展。从深圳望向<span class="highlight-green">960多万平方公里</span>的中华大地，中国科技创新何以“新”潮澎湃？</p>
+
+      <div class="sub-thesis">【分论点一】一个报告，折射原始创新能力的提升。</div>
+
+      <p>前不久，世界知识产权组织发布《<span class="highlight-blue">2026年全球创新指数报告</span>》，中国排名位居<span class="highlight-green">全球第十位</span>，连续第二年跻身全球前十；拥有的<span class="highlight-green">全球百强创新集群数量达25个</span>，连续第四年位居全球第一。创新能力的提升，造就了中国活力奔涌的壮丽景象。</p>
+
+      <p><span class="highlight-green">CR450动车组跑出453公里时速</span>，擦亮“中国速度”<span class="highlight-gold">金字招牌</span>；天宫空间站在轨巡宇，点亮“中国航天”浩瀚星河；“爱达·花城号”扬帆启航，让“中国造船”惊艳世界……</p>
+
+      <p>正是因为我们坚持把创新摆在<span class="highlight-blue">国家发展全局的突出位置</span>，聚力<span class="highlight-blue">自主创新</span>、攻坚<span class="highlight-blue">关键核心技术</span>，才催生出一批重大科技成果，绘就<span class="highlight-gold">千帆竞发、万象更新</span>的创新图景。</p>
+
+      <div class="sub-thesis">【分论点二】一个情景，彰显场景牵引创新的独特意义。</div>
+
+      <p>浙江兆丰机电股份有限公司生产线上，<span class="highlight-green">15台人形机器人</span>在金属丝网框、多工位、上料台交错的狭窄复杂动态环境中，完成<span class="highlight-green">10余个动作序列</span>，稳定抓取内径<span class="highlight-green">80至120毫米</span>的小型零件。人形机器人进厂“打工”，为优化手部控制、视觉识别等算法提供<span class="highlight-blue">真实应用场景</span>，让人形机器人越来越“聪明”。</p>
+
+      <p>场景既是技术的试验场，也是创新的沃土。有经济学者指出，创新的产生<span class="highlight-purple">未必是一个从0到1、从1到N的线性过程</span>，从应用端开始，通过超级丰富的场景实现更大范围的<span class="highlight-blue">技术扩散和应用</span>，在应用和扩散中反过来驱动再创新，最终也能形成属于自己的原创技术。依托<span class="highlight-blue">超大规模市场、真实应用场景</span>，越来越多创新主体将<span class="highlight-blue">用户需求转化为攻关目标</span>，在持续试错与优化中加速技术迭代，让“创新中国”活力澎湃。</p>
+
+      <div class="sub-thesis">【分论点三】一个链条，体现创新生态的协同效应。</div>
+
+      <p>深圳南山区留仙大道，有一条“机器人谷”，<span class="highlight-green">200多家机器人企业</span>沿路排开，在这里，“<span class="highlight-gold">上下楼就是上下游</span>”，坐趟电梯就能把供应商找齐。</p>
+
+      <p>创新从来不是<span class="highlight-purple">单打独斗</span>。在整个链条中，龙头企业、配套厂商、科研院所、上下游供应商等聚力协同，能营造良好<span class="highlight-blue">创新生态</span>、降低创新成本、加快攻关速度。<span class="highlight-blue">创新链与产业链的深度融合</span>，让实验室里的构想能快速转化为创新成果，让单点技术突破能更好转化为<span class="highlight-gold">集群的创新势能</span>。这同样是中国的创新之道之一。</p>
+
+      <p>“想要一个深圳”，是中国人把未来过成日常、把日常变成风景的一道缩影，也是中国科技创新不断令世界刮目相看的时代注脚。<span class="highlight-blue">由原始创新驱动，以应用场景牵引，凭产业协同加速</span>，充分发挥这些优势，进一步打通新质生产力发展的堵点卡点，<span class="highlight-gold">中国科技创新的未来值得世人期待</span>。</p>
+
+      <p class="byline">（人民日报2026年11月30日 第05版 · 人民时评）</p>
+    </div>
+
+    <!-- ④申论金句素材 -->
+    <div class="section-title">④ 申论金句素材</div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·总领</span>
+      <p><b>“想要一个深圳”，是中国人把未来过成日常、把日常变成风景的一道缩影，也是中国科技创新不断令世界刮目相看的时代注脚。</b>——写‘科技创新／中国式现代化’的总领金句，形象生动，可作开头钩子与结尾升华。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·反差</span>
+      <p><b>中国人习以为常的科技场景，成了外国友人眼中未来的样子。</b>——写‘发展成就／科技自信’的对比金句，以‘反差感’折射时代变迁。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·气象</span>
+      <p><b>这样的“反差感”，让“中国式现代化的万千气象”有了具象化的呈现。</b>——写‘现代化成就／具象表达’的过渡金句，把抽象成就落地为可感场景。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·原始创新</span>
+      <p><b>正是因为我们坚持把创新摆在国家发展全局的突出位置，聚力自主创新、攻坚关键核心技术，才催生出一批重大科技成果，绘就千帆竞发、万象更新的创新图景。</b>——写‘自主创新／关键核心技术’的对策金句，规范表述。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·场景</span>
+      <p><b>场景既是技术的试验场，也是创新的沃土。</b>——写‘应用场景／场景牵引’的比喻金句，短促有力，可作分论点。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·链条</span>
+      <p><b>创新从来不是单打独斗。</b>——写‘协同创新／产业生态’的哲理金句，可作对策段段首判断句。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·融合</span>
+      <p><b>创新链与产业链的深度融合，让实验室里的构想能快速转化为创新成果，让单点技术突破能更好转化为集群的创新势能。</b>——写‘两链融合／成果转化’的规范金句。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·协同</span>
+      <p><b>上下楼就是上下游，坐趟电梯就能把供应商找齐。</b>——写‘产业集群／协同效应’的形象金句，以口语化表达讲清产业链集聚。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·迭代</span>
+      <p><b>在持续试错与优化中加速技术迭代，让“创新中国”活力澎湃。</b>——写‘技术迭代／创新生态’的过程金句。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·收束</span>
+      <p><b>由原始创新驱动，以应用场景牵引，凭产业协同加速，中国科技创新的未来值得世人期待。</b>——写‘创新驱动发展’的收束金句，三段排比，适合作结尾升华。</p>
+    </div>
+
+    <!-- ⑤写作迁移应用 -->
+    <div class="section-title">⑤ 写作迁移应用</div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移一·议论文结构</span>
+      <p>学“总—分三—总”框架：以热点话题破题，用“一个报告／一个情景／一个链条”三个同构句式领起分论点，末段以“原始创新驱动、应用场景牵引、产业协同加速”三短语排比收束，适用于“科技创新／新质生产力”类作文。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移二·分论点设计</span>
+      <p>套用“三同构句式”分论点：一个报告·原始创新（能力层）、一个情景·场景牵引（应用层）、一个链条·创新生态（协同层），构成“有什么能力—如何转化—如何放大”的递进论证链。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移三·综合分析</span>
+      <p>学“表层—深层”提炼法：表层是科技场景的“反差感”令外国友人惊叹，深层读出原始创新、场景牵引、产业协同三者叠加的创新体系优势，把现象升华为发展判断。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移四·辩证段落</span>
+      <p>学“未必是线性过程”“从来不是单打独斗”的辩证写法，用否定式判断句打破惯性认知，再正面立论，使论证有思辨张力。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移五·金句迁移</span>
+      <p>“场景既是技术的试验场，也是创新的沃土”可作比喻式分论点；“创新从来不是单打独斗”可作协同段总括；“由原始创新驱动、以应用场景牵引、凭产业协同加速”可作结尾升华排比。</p>
+    </div>
+
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 归纳概括题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">给定资料介绍了「“想要一个深圳”背后的创新之道」的相关实践。请概括其在工作中的主要做法与成效。（要求：全面、准确、有条理，不超过250字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">一是一个报告，折射原始创新能力的提升。<br>二是一个情景，彰显场景牵引创新的独特意义。<br>三是一个链条，体现创新生态的协同效应。</span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 综合分析题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">给定资料中强调「中国科技创新何以“新”潮澎湃？答案在于——由原始创新驱动，以应用场景牵引，凭产业协同加速，充分发挥这些优势，进一步打通新质生产力发展的堵点卡点；全球百强创新集群达25个、连续第四年位居世界第一，创新从来不是单打独斗，让“想要一个深圳”成为把未来过成日常、把日常变成风景的时代注脚。」。请谈谈你对这一观点的理解。（要求：观点明确，分析透彻，不超过300字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">一是一个报告，折射原始创新能力的提升。<br>二是一个情景，彰显场景牵引创新的独特意义。<br>三是一个链条，体现创新生态的协同效应。<br>综上，唯有统筹兼顾、系统施策，方能行稳致远。<br>可迁移金句：“想要一个深圳”，是中国人把未来过成日常、把日常变成风景的一道缩影，也是中国科技创新不断令世界刮目相看的时代注脚</span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 对策建议题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">针对「“想要一个深圳”背后的创新之道」推进中的难点，请提出切实可行的解决措施。（要求：对策具体、条理清晰，不超过300字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">一是坚持自主创新，攻坚关键核心技术。<br>二是依托超大规模市场与丰富场景，把用户需求转化为攻关目标，在试错迭代中加速技术迭代。<br>三是推动创新链与产业链深度融合，营造良好创新生态、降低创新成本、加快攻关速度。<br>通过系统施策、久久为功，推动各项工作落地见效。<br>可迁移金句：“想要一个深圳”，是中国人把未来过成日常、把日常变成风景的一道缩影，也是中国科技创新不断令世界刮目相看的时代注脚</span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 公文写作题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">假如你是相关单位工作人员，请根据给定资料，撰写一份《关于“想要一个深圳”背后的创新之道的倡议书》（要求：格式规范、内容完整，不超过400字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text"><span style="display:block;text-align:center;font-weight:bold;font-size:1.1em;margin-bottom:14px;">关于“想要一个深圳”背后的创新之道的倡议书</span><span style="display:block;margin-bottom:8px;">各相关单位（或广大市民朋友）：</span><span style="display:block;text-indent:2em;margin-bottom:6px;">为扎实推进“想要一个深圳”背后的创新之道，现就有关事项告知如下：</span><span style="display:block;text-indent:2em;margin-bottom:6px;">一、一个报告，折射原始创新能力的提升。</span><span style="display:block;text-indent:2em;margin-bottom:6px;">二、一个情景，彰显场景牵引创新的独特意义。</span><span style="display:block;text-indent:2em;margin-bottom:6px;">三、一个链条，体现创新生态的协同效应。</span><span style="display:block;text-indent:2em;margin-bottom:6px;">请各单位高度重视、抓好落实，共同推动工作取得实效。</span><span style="display:block;text-align:right;margin-top:18px;">XX单位<br>2026年X月X日</span><span style="display:block;margin-top:14px;color:#5b6b7a;font-size:.92em;">可迁移金句：“想要一个深圳”，是中国人把未来过成日常、把日常变成风景的一道缩影，也是中国科技创新不断令世界刮目相看的时代注脚</span></span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 大作文论证题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">请结合给定资料，以「“想要一个深圳”背后的创新之道」为主题，写一篇议论文。（要求：观点鲜明，论据充实，1000字左右）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">标题：“想要一个深圳”背后的创新之道<br><br>时代之问，呼唤破题之策。“想要一个深圳”背后的创新之道，是发展所需，也是民心所向。可从三个维度展开：一个报告，折射原始创新能力的提升、一个情景，彰显场景牵引创新的独特意义、一个链条，体现创新生态的协同效应。<br><br>分论点一：一个报告，折射原始创新能力的提升。方向对了，路再远也能抵达。“想要一个深圳”，是中国人把未来过成日常、把日常变成风景的一道缩影，也是中国科技创新不断令世界刮目相看的时代注脚。<br><br>分论点二：一个情景，彰显场景牵引创新的独特意义。方法对了，事再难也能办成。中国人习以为常的科技场景，成了外国友人眼中未来的样子。<br><br>分论点三：一个链条，体现创新生态的协同效应。行百里者半九十。这样的“反差感”，让“中国式现代化的万千气象”有了具象化的呈现。保持定力、持续用力，方能把蓝图变为现实。<br><br>行而不辍，未来可期。“想要一个深圳”背后的创新之道是一场接力跑，每一棒都要跑出好成绩。让我们干在实处、走在前列，交出无愧于时代的答卷。</span></div>
+      </div>
+
+    <div class="footer">📌 本文精读由人民日报评论原文整理，仅供申论备考积累使用 · 2026-11-30</div>
+  </div>
+</div>
+
+<script>
+(function(){
+  function bindFx(){
+    var btns = document.querySelectorAll('.fx-toggle');
+    for(var i=0;i<btns.length;i++){
+      var btn = btns[i];
+      if(btn.getAttribute('data-fxbound')) continue;
+      btn.setAttribute('data-fxbound','1');
+      btn.addEventListener('click', function(){
+        var ans = this.nextElementSibling;
+        if(ans && ans.className && ans.className.indexOf('fx-answer')>-1){
+          var on = ans.classList.toggle('show');
+          this.textContent = on ? '🙈 收起参考答案' : '👀 显示参考答案（先自己写一遍）';
+        }
+      });
+    }
+  }
+  if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', bindFx); }
+  else { bindFx(); }
+})();
+</script>
+
+</body>
+</html>
