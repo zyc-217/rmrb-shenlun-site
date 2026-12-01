@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>人民日报评论精读 | 公共服务也要提升“适配度”</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: #f5f6f7;
+    color: #333;
+    line-height: 1.8;
+    padding: 10px;
+  }
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    overflow: hidden;
+  }
+  .header {
+    background: linear-gradient(135deg, #c41e3a 0%, #8b0000 100%);
+    color: #fff;
+    padding: 20px 24px;
+    text-align: center;
+  }
+  .header .tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    margin-bottom: 10px;
+  }
+  .header h1 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    line-height: 1.45;
+  }
+  .header .meta {
+    font-size: 13px;
+    opacity: 0.9;
+    margin-top: 6px;
+  }
+  .content {
+    padding: 18px 22px;
+  }
+  .section-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #c41e3a;
+    margin: 18px 0 9px 0;
+    padding-left: 12px;
+    border-left: 4px solid #c41e3a;
+  }
+  .article-body {
+    font-size: 14.5px;
+    line-height: 1.78;
+    text-align: justify;
+  }
+  .article-body p {
+    margin-bottom: 9px;
+    text-indent: 2em;
+  }
+  /* 总论点 */
+  .thesis {
+    background: #fff5f5;
+    border: 1px solid #ffcdd2;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 11px 0;
+    font-weight: 700;
+    color: #8b0000;
+    text-indent: 0 !important;
+  }
+  /* 分论点 */
+  .sub-thesis {
+    background: #f0f7ff;
+    border-left: 4px solid #1976d2;
+    padding: 11px 15px;
+    margin: 11px 0;
+    font-weight: 700;
+    color: #0d47a1;
+    text-indent: 0 !important;
+  }
+  /* 亮点标注 */
+  .highlight-gold {
+    background: linear-gradient(transparent 60%, #ffe082 60%);
+    font-weight: 600;
+  }
+  .highlight-blue {
+    background: linear-gradient(transparent 60%, #90caf9 60%);
+    color: #1565c0;
+    font-weight: 600;
+  }
+  .highlight-green {
+    background: linear-gradient(transparent 60%, #a5d6a7 60%);
+    color: #2e7d32;
+    font-weight: 600;
+  }
+  .highlight-purple {
+    background: linear-gradient(transparent 60%, #ce93d8 60%);
+    color: #6a1b9a;
+    font-weight: 600;
+  }
+  /* 分析模块 */
+  .analysis-box {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 12px;
+  }
+  .analysis-box h3 {
+    font-size: 15px;
+    color: #333;
+    margin-bottom: 10px;
+  }
+  .analysis-item {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 8px;
+    align-items: flex-start;
+  }
+  .analysis-item .label {
+    background: #c41e3a;
+    color: #fff;
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+    margin-top: 3px;
+  }
+  .analysis-item .label.blue { background: #1976d2; }
+  .analysis-item .text {
+    flex: 1;
+    font-size: 13.5px;
+    color: #555;
+    line-height: 1.72;
+  }
+  /* 考点标签 */
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0;
+  }
+  .tag-item {
+    background: #e8f5e9;
+    color: #2e7d32;
+    font-size: 13px;
+    padding: 4px 12px;
+    border-radius: 16px;
+    border: 1px solid #a5d6a7;
+  }
+  /* 图例 */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 10px 0;
+    padding: 11px;
+    background: #fafafa;
+    border-radius: 8px;
+    font-size: 13px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .legend-color {
+    width: 24px;
+    height: 12px;
+    border-radius: 2px;
+  }
+  .gold { background: #ffe082; }
+  .blue { background: #90caf9; }
+  .green { background: #a5d6a7; }
+  .purple { background: #ce93d8; }
+  .legend-box { background: #fff5f5; border: 1px solid #ffcdd2; }
+  .legend-sub { background: #f0f7ff; border-left: 3px solid #1976d2; }
+  /* 素材卡片 */
+  .material-card {
+    background: #fff8e1;
+    border: 1px solid #ffcc80;
+    border-radius: 8px;
+    padding: 11px 15px;
+    margin: 8px 0;
+  }
+  .material-card .tag-shenlun {
+    display: inline-block;
+    background: #ff9800;
+    color: #fff;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+  .material-card p {
+    font-size: 14.5px;
+    color: #5d4037;
+    margin: 0;
+    text-indent: 0 !important;
+    line-height: 1.72;
+  }
+  /* 写作迁移 */
+  .migration-card {
+    background: #e3f2fd;
+    border-left: 4px solid #1976d2;
+    border-radius: 8px;
+    padding: 11px 15px;
+    margin: 8px 0;
+  }
+  .migration-card .tag-mig {
+    display: inline-block;
+    background: #1976d2;
+    color: #fff;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+  .migration-card p {
+    font-size: 13.5px;
+    color: #0d47a1;
+    margin: 0;
+    text-indent: 0 !important;
+    line-height: 1.72;
+  }
+  .footer {
+    text-align: center;
+    padding: 14px;
+    font-size: 12px;
+    color: #999;
+    border-top: 1px solid #eee;
+  }
+  .speaker { color: #8b0000; font-weight: 600; }
+  .byline { text-align: right; font-size: 13px; color: #888; text-indent: 0 !important; margin-top: 4px; }
+
+  /* 真题自测：答案隐藏 + 展开按钮 */
+  .fx-toggle{display:inline-block;margin:10px 0 4px;padding:7px 15px;background:#c41e3a;color:#fff;border:none;border-radius:9px;font-size:13px;cursor:pointer;}
+  .fx-toggle:hover{background:#a01830;}
+  .fx-answer{display:none;}
+  .fx-answer.show{display:block;}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="tag">📰 人民日报评论精读</div>
+    <h1>公共服务也要提升“适配度”</h1>
+    <div class="meta">人民日报·评论员观察 | 公共服务·民生保障·以人民为中心·适配度·供需对接·精准供给·差异化需求·统筹兼顾·迭代更新 | 2026年12月1日 | 第05版</div>
+    <div class="meta" style="margin-top:4px;">主题：公共服务／民生保障／以人民为中心／适配度／供需对接／精准供给／差异化需求／统筹兼顾／迭代更新／可及性／基本公共服务均等化／基层治理／获得感</div>
+  </div>
+
+  <div class="content">
+    <!-- ①申论考点标签 -->
+    <div class="section-title">① 申论考点标签</div>
+    <div class="tag-list">
+      <span class="tag-item">公共服务</span>
+      <span class="tag-item">民生保障</span>
+      <span class="tag-item">以人民为中心</span>
+      <span class="tag-item">适配度</span>
+      <span class="tag-item">供需对接</span>
+      <span class="tag-item">精准供给</span>
+      <span class="tag-item">差异化需求</span>
+      <span class="tag-item">统筹兼顾</span>
+      <span class="tag-item">迭代更新</span>
+      <span class="tag-item">可及性</span>
+      <span class="tag-item">基本公共服务均等化</span>
+      <span class="tag-item">基层治理</span>
+      <span class="tag-item">获得感</span>
+      <span class="tag-item">最后一公里</span>
+      <span class="tag-item">动态微公交</span>
+      <span class="tag-item">千人千面</span>
+      <span class="tag-item">全生命周期健康服务</span>
+      <span class="tag-item">显绩潜绩</span>
+    </div>
+    <div class="analysis-box" style="margin-top:10px;">
+      <h3>🎯 高频命题角度提示</h3>
+        <div class="analysis-item"><span class="label">议论文</span><span class="text">适配“<b>公共服务／民生保障／以人民为中心／基层治理</b>”等主题；本文以两个“最后一公里”暖心变化切入，用“摸清差异化需求—统筹兼顾寻求公约数—以迭代回应变化”三层并进拆解如何提升公共服务适配度，末段以“看到和尊重”收束，是写“民生服务／精准供给”类作文的高分结构。</span></div>
+        <div class="analysis-item"><span class="label blue">综合分析题</span><span class="text">可提炼观点内涵：<b>可及性，不只是要缩短服务供给和群众之间的空间距离，更要不断贴近群众的真实需求</b>——表层是供需错位、资源闲置与缺口并存，深层是以人民为中心的发展思想在公共服务领域的落地，要求以灵活科学的供给回应动态发展需要。</span></div>
+        <div class="analysis-item"><span class="label blue">归纳概括题</span><span class="text">可要求概括“提升公共服务适配度的主要做法”：摸清差异化需求，区分人群、场景、时段精准触达；统筹个性与共性、兼顾当下与长远，寻求最大公约数；紧盯需求变化迭代服务内容、与社会发展同频更新。</span></div>
+        <div class="analysis-item"><span class="label blue">对策题</span><span class="text">可直接提炼以下对策：<b>摸清差异化需求，区分人群场景时段精准触达</b>／<b>统筹个性与共性，在沟通中凝聚共识</b>／<b>兼顾当下与长远，提高服务供给前瞻性</b>／<b>紧盯需求变化，迭代服务内容创新服务模式</b>。</span></div>
+        <div class="analysis-item"><span class="label blue">公文写作</span><span class="text">（倡议书／发言稿）可作“关于提升公共服务适配度的倡议书”，或“以人民为中心办好民生实事”主题的经验交流发言稿，介绍精准触达、统筹兼顾、迭代更新三方面做法。</span></div>
+    </div>
+
+    <!-- ②文章结构拆解 -->
+    <div class="section-title">② 文章结构拆解</div>
+    <div class="analysis-box">
+      <h3>🧩 文章骨架（总—分三：摸清需求／统筹兼顾／迭代更新—总）</h3>
+        <div class="analysis-item"><span class="label">总领</span><span class="text">以提要句点题——可及性，不只是要缩短服务供给和群众之间的空间距离，更要不断贴近群众的真实需求。</span></div>
+        <div class="analysis-item"><span class="label">引入</span><span class="text">以两个“最后一公里”暖心变化破题：海口“动态微公交”、涟源高桥村干部代办，殊途同归都着眼提升供需适配度；随即点出供需错位现象与危害（第2—6段）。</span></div>
+        <div class="analysis-item"><span class="label blue">分论一</span><span class="text"><b>摸清差异化需求——区分人群、场景、时段精准触达，破解“千人一面”</b>（甘肃敦煌“中医夜市”“行走的医院”、高龄随访；第9—11段、前接分论点色块）。</span></div>
+        <div class="analysis-item"><span class="label blue">分论二</span><span class="text"><b>统筹兼顾寻求最大公约数——统筹个性与共性、兼顾当下与长远</b>（社区公共设施改造、电子健康档案；第12—14段、前接分论点色块）。</span></div>
+        <div class="analysis-item"><span class="label blue">分论三</span><span class="text"><b>以迭代回应变化——紧盯需求变化、与社会发展同频更新</b>（威海面向灵活就业者10项暖心服务、重庆“老幼共托”；第15—16段、前接分论点色块）。</span></div>
+        <div class="analysis-item"><span class="label blue">收束</span><span class="text">末段回扣总论点：适配度指向看到和尊重，在个体和整体、当下和长远、显绩和潜绩的统筹兼顾中校准供给坐标，提升获得感、筑牢民生幸福根基（第17—18段）。</span></div>
+        <div class="analysis-item"><span class="label blue">写作技法</span><span class="text">全文“总—分三—总”：以身边小事破题、以设问“如何提升适配度”领起、三个分论点层层递进（识别需求—统筹平衡—动态迭代）、末段辩证收束，结构整饬。</span></div>
+    </div>
+
+    <!-- ③原文精读 -->
+    <div class="section-title">③ 原文精读</div>
+    <div class="legend">
+      <div class="legend-item"><span class="legend-color legend-box"></span>总论点色块</div>
+      <div class="legend-item"><span class="legend-color legend-sub"></span>分论点色块</div>
+      <div class="legend-item"><span class="legend-color gold"></span>金色=金句/名言</div>
+      <div class="legend-item"><span class="legend-color blue"></span>蓝色=规范表述/政策术语</div>
+      <div class="legend-item"><span class="legend-color green"></span>绿色=数据/事实论据</div>
+      <div class="legend-item"><span class="legend-color purple"></span>紫色=辩证关系/哲理</div>
+    </div>
+
+    <div class="article-body">
+      <div class="thesis">【总论点】提高公共服务适配度，就要<span class="highlight-blue">以灵活科学的供给回应动态发展需要</span>——<span class="highlight-gold">可及性，不只是要缩短服务供给和群众之间的空间距离，更要不断贴近群众的真实需求</span>；在<span class="highlight-purple">个体和整体、当下和长远、显绩和潜绩</span>的统筹兼顾中校准供给坐标，让公共服务更好适配群众生产生活需要，提升的是群众的获得感，筑牢的是民生幸福的根基。</div>
+
+      <p><span class="highlight-gold">可及性，不只是要缩短服务供给和群众之间的空间距离，更要不断贴近群众的真实需求。</span></p>
+
+      <p>近来，关注到两个关于“最后一公里”的暖心变化。</p>
+
+      <p>地铁末端、住宅小区、产业园区，“最后一公里”出行痛点如何解决？海南海口的公交公司推出<span class="highlight-blue">“动态微公交”</span>，采用<span class="highlight-blue">预约出行、动态响应</span>方式，根据需求生成线路、就近调配车辆，让出行更高效。</p>
+
+      <p>老人腿脚不便，无法出门办事怎么办？湖南涟源高桥村党群服务中心打通公共服务<span class="highlight-green">“最后一公里”</span>，针对高频事项，干部主动上门，变<span class="highlight-blue">“群众来回跑”为“干部代为跑”</span>。</p>
+
+      <p>两个变化殊途同归，都着眼于提升公共服务的<span class="highlight-blue">供需适配度</span>。</p>
+
+      <p>现实中，公共服务供需错位的现象并不鲜见。比如：一边是一些城市书房、文体场馆建好后利用率偏低，一边是群众就近休闲健身、阅读学习的空间供给不足；一边是部分社区养老站点设施空置，一边是老人照护缺口突出。<span class="highlight-purple">供需不适配，不仅徒耗资源，让民生投入无法转化为落地实效，也会消解公共服务的价值。</span></p>
+
+      <p>习近平总书记强调，<span class="highlight-gold">“健全基本公共服务体系，提高公共服务水平，增强均衡性和可及性”</span>。可及性，不只是要缩短服务供给和群众之间的空间距离，更要不断贴近群众的真实需求。这就要求，提高公共服务适配度，<span class="highlight-blue">以灵活科学的供给回应动态发展需要</span>。</p>
+
+      <p>如何提升适配度？</p>
+
+      <div class="sub-thesis">【分论点一】群众的需求是多样的而非单一的，必须摸清差异化需求。</div>
+
+      <p>甘肃敦煌，针对游客注重游玩体验的需求，开设<span class="highlight-green">“中医夜市”</span>，让游客在市井烟火中沉浸式体验中医药文化；针对农村群众“看专家难、跑远路烦”的痛点，流动开展<span class="highlight-green">“行走的医院”</span>入户巡诊；针对高龄老人等出行不便群体，开展常态化随访管理和康复指导等。</p>
+
+      <p><span class="highlight-gold">一把钥匙开一把锁。</span>区分<span class="highlight-blue">人群、场景、时段</span>，用不同服务模式对接不同群体诉求，才能实现公共服务<span class="highlight-blue">精准触达</span>，破解<span class="highlight-purple">“千人一面”</span>。</p>
+
+      <div class="sub-thesis">【分论点二】提升适配度，既要考虑需要，也要考虑可能。服务的资源总是有限的，<span class="highlight-purple">“千人一面”要不得，“千人千面”也不现实</span>。这就要求统筹兼顾，努力寻求最大公约数。</div>
+
+      <p>统筹个性与共性。以改造社区公共设施为例，有人看重景观美感，有人优选运动实用，还有人希望有亲子休闲空间……零散的偏好中，藏着群体需求的整体走向。<span class="highlight-blue">在个性诉求中寻找共性需求，在沟通中凝聚共识，才能实现整体利益的提升。</span></p>
+
+      <p>兼顾当下与长远。建立电子健康档案，初期建档录入、随访摸排、数据互通等工作量大，短期容易让人觉得“添麻烦”，长远看却能夯实<span class="highlight-blue">全生命周期健康服务</span>的底座，有助于降低群众就医成本。<span class="highlight-gold">“想在前头，赶在前头”</span>，提高前瞻性，公共服务的适配度才会更高。</p>
+
+      <div class="sub-thesis">【分论点三】需求是动态的而非静态的，公共服务也要以迭代回应变化。</div>
+
+      <p>适应灵活就业趋势，山东威海重点面向快递员、货车司机、网络主播等群体，推出<span class="highlight-green">10项暖心服务</span>；适应养老与托育需求交织，重庆探索<span class="highlight-green">“老幼共托”</span>，打造“一老一小”服务联合体，让照护<span class="highlight-purple">“两难”变“两全”</span>。公共服务需要与社会发展<span class="highlight-blue">同频更新</span>。紧盯需求变化、迭代服务内容、创新服务模式，才能葆有长久的适配度与生命力。</p>
+
+      <p>归根到底，适配度指向的是<span class="highlight-gold">看到和尊重：看到未见的需求，尊重需求的多样性以及变化的规律性、持续性。</span></p>
+
+      <p>在<span class="highlight-purple">个体和整体、当下和长远、显绩和潜绩</span>的统筹兼顾中，不断校准供给的坐标，让公共服务更好适配群众生产生活需要，提升的是群众的获得感，筑牢的是民生幸福的根基。</p>
+
+      <p class="byline">（人民日报2026年12月1日 第05版 · 评论员观察）</p>
+    </div>
+
+    <!-- ④申论金句素材 -->
+    <div class="section-title">④ 申论金句素材</div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·总领</span>
+      <p><b>可及性，不只是要缩短服务供给和群众之间的空间距离，更要不断贴近群众的真实需求。</b>——写‘公共服务／可及性’的总领金句，规范表述，可作分论点或开头点题。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·权威</span>
+      <p><b>健全基本公共服务体系，提高公共服务水平，增强均衡性和可及性。</b>——习近平总书记语，写‘民生保障／公共服务均等化’的权威论据，规范引用。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·殊途</span>
+      <p><b>两个变化殊途同归，都着眼于提升公共服务的供需适配度。</b>——写‘供需对接／精准供给’的过渡金句，由事例升华为论点。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·警示</span>
+      <p><b>供需不适配，不仅徒耗资源，让民生投入无法转化为落地实效，也会消解公共服务的价值。</b>——写‘供需错位／资源闲置’的问题分析金句，反面论证有力。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·精准</span>
+      <p><b>一把钥匙开一把锁。区分人群、场景、时段，用不同服务模式对接不同群体诉求，才能实现公共服务精准触达，破解“千人一面”。</b>——写‘精准供给／差异化需求’的对策金句，形象且规范。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·辩证</span>
+      <p><b>“千人一面”要不得，“千人千面”也不现实。</b>——写‘统筹兼顾／最大公约数’的辩证金句，简短有力，适合作过渡段。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·共识</span>
+      <p><b>在个性诉求中寻找共性需求，在沟通中凝聚共识，才能实现整体利益的提升。</b>——写‘个性与共性／凝聚共识’的规范金句。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·前瞻</span>
+      <p><b>“想在前头，赶在前头”，提高前瞻性，公共服务的适配度才会更高。</b>——写‘当下与长远／前瞻性’的对策金句，口语化表达贴近申论。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·迭代</span>
+      <p><b>紧盯需求变化、迭代服务内容、创新服务模式，才能葆有长久的适配度与生命力。</b>——写‘动态迭代／同频更新’的过程金句，三段式动宾结构。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·收束</span>
+      <p><b>归根到底，适配度指向的是看到和尊重：看到未见的需求，尊重需求的多样性以及变化的规律性、持续性。</b>——写‘以人民为中心／民生温度’的升华金句，适合作结尾。</p>
+    </div>
+
+    <!-- ⑤写作迁移应用 -->
+    <div class="section-title">⑤ 写作迁移应用</div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移一·议论文结构</span>
+      <p>学“总—分三—总”框架：以身边小事破题、设问领起，三个分论点“识别需求—统筹平衡—动态迭代”层层递进，末段以“看到和尊重”升华，适用于“民生服务／以人民为中心”类作文。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移二·分论点设计</span>
+      <p>套用“多样—统筹—动态”三层分论点：摸清差异化需求（识别层）／寻求最大公约数（平衡层）／以迭代回应变化（更新层），构成“发现什么—如何平衡—如何更新”的递进论证链。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移三·辩证段落</span>
+      <p>学“‘千人一面’要不得，‘千人千面’也不现实”“显绩和潜绩”的辩证写法，用否定式判断打破惯性认知，再正面立论，使论证有思辨张力。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移四·综合分析</span>
+      <p>学“表层—深层”提炼法：表层是设施利用率低与供给不足并存、资源闲置与缺口突出，深层是供给与群众真实需求脱节，需以人民为中心校准供给坐标。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移五·金句迁移</span>
+      <p>“可及性不只是缩短空间距离，更要贴近真实需求”可作总领；“一把钥匙开一把锁”可作精准施策段总括；“归根到底，适配度指向的是看到和尊重”可作结尾升华。</p>
+    </div>
+
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 归纳概括题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">给定资料介绍了「公共服务也要提升“适配度”」的相关实践。请概括其在工作中的主要做法与成效。（要求：全面、准确、有条理，不超过250字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">一是群众的需求是多样的而非单一的，必须摸清差异化需求。<br>二是提升适配度，既要考虑需要，也要考虑可能。服务的资源总是有限的，“千人一面”要不得，“千人千面”也不现实。这就要求统筹兼顾，努力寻求最大公约数。<br>三是需求是动态的而非静态的，公共服务也要以迭代回应变化。</span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 综合分析题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">给定资料中强调「提高公共服务适配度，就要以灵活科学的供给回应动态发展需要——可及性，不只是要缩短服务供给和群众之间的空间距离，更要不断贴近群众的真实需求；在个体和整体、当下和长远、显绩和潜绩的统筹兼顾中校准供给坐标，让公共服务更好适配群众生产生活需要，提升的是群众的获得感，筑牢的是民生幸福的根基。」。请谈谈你对这一观点的理解。（要求：观点明确，分析透彻，不超过300字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">一是群众的需求是多样的而非单一的，必须摸清差异化需求。<br>二是提升适配度，既要考虑需要，也要考虑可能。服务的资源总是有限的，“千人一面”要不得，“千人千面”也不现实。这就要求统筹兼顾，努力寻求最大公约数。<br>三是需求是动态的而非静态的，公共服务也要以迭代回应变化。<br>综上，唯有统筹兼顾、系统施策，方能行稳致远。<br>可迁移金句：可及性，不只是要缩短服务供给和群众之间的空间距离，更要不断贴近群众的真实需求</span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 对策建议题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">针对「公共服务也要提升“适配度”」推进中的难点，请提出切实可行的解决措施。（要求：对策具体、条理清晰，不超过300字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">一是摸清差异化需求，区分人群场景时段精准触达。<br>二是统筹个性与共性，在沟通中凝聚共识。<br>三是兼顾当下与长远，提高服务供给前瞻性。<br>四是紧盯需求变化，迭代服务内容创新服务模式。<br>通过系统施策、久久为功，推动各项工作落地见效。<br>可迁移金句：可及性，不只是要缩短服务供给和群众之间的空间距离，更要不断贴近群众的真实需求</span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 公文写作题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">假如你是相关单位工作人员，请根据给定资料，撰写一份《关于公共服务也要提升“适配度”的倡议书》（要求：格式规范、内容完整，不超过400字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text"><span style="display:block;text-align:center;font-weight:bold;font-size:1.1em;margin-bottom:14px;">关于公共服务也要提升“适配度”的倡议书</span><span style="display:block;margin-bottom:8px;">各相关单位（或广大市民朋友）：</span><span style="display:block;text-indent:2em;margin-bottom:6px;">为扎实推进公共服务也要提升“适配度”，现就有关事项告知如下：</span><span style="display:block;text-indent:2em;margin-bottom:6px;">一、群众的需求是多样的而非单一的，必须摸清差异化需求。</span><span style="display:block;text-indent:2em;margin-bottom:6px;">二、提升适配度，既要考虑需要，也要考虑可能。服务的资源总是有限的，“千人一面”要不得，“千人千面”也不现实。这就要求统筹兼顾，努力寻求最大公约数。</span><span style="display:block;text-indent:2em;margin-bottom:6px;">三、需求是动态的而非静态的，公共服务也要以迭代回应变化。</span><span style="display:block;text-indent:2em;margin-bottom:6px;">请各单位高度重视、抓好落实，共同推动工作取得实效。</span><span style="display:block;text-align:right;margin-top:18px;">XX单位<br>2026年X月X日</span><span style="display:block;margin-top:14px;color:#5b6b7a;font-size:.92em;">可迁移金句：可及性，不只是要缩短服务供给和群众之间的空间距离，更要不断贴近群众的真实需求</span></span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 大作文论证题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">请结合给定资料，以「公共服务也要提升“适配度”」为主题，写一篇议论文。（要求：观点鲜明，论据充实，1000字左右）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">标题：公共服务也要提升“适配度”<br><br>时代之问，呼唤破题之策。公共服务也要提升“适配度”，是发展所需，也是民心所向。可从三个维度展开：群众的需求是多样的而非单一的，必须摸清差异化需求、提升适配度，既要考虑需要，也要考虑可能。服务的资源总是有限的，“千人一面”要不得，“千人千面”也不现实。这就要求统筹兼顾，努力寻求最大公约数、需求是动态的而非静态的，公共服务也要以迭代回应变化。<br><br>分论点一：群众的需求是多样的而非单一的，必须摸清差异化需求。方向对了，路再远也能抵达。可及性，不只是要缩短服务供给和群众之间的空间距离，更要不断贴近群众的真实需求。<br><br>分论点二：提升适配度，既要考虑需要，也要考虑可能。服务的资源总是有限的，“千人一面”要不得，“千人千面”也不现实。这就要求统筹兼顾，努力寻求最大公约数。方法对了，事再难也能办成。健全基本公共服务体系，提高公共服务水平，增强均衡性和可及性。<br><br>分论点三：需求是动态的而非静态的，公共服务也要以迭代回应变化。行百里者半九十。两个变化殊途同归，都着眼于提升公共服务的供需适配度。保持定力、持续用力，方能把蓝图变为现实。<br><br>行而不辍，未来可期。公共服务也要提升“适配度”是一场接力跑，每一棒都要跑出好成绩。让我们干在实处、走在前列，交出无愧于时代的答卷。</span></div>
+      </div>
+
+    <div class="footer">📌 本文精读由人民日报评论原文整理，仅供申论备考积累使用 · 2026-12-01</div>
+  </div>
+</div>
+
+<script>
+(function(){
+  function bindFx(){
+    var btns = document.querySelectorAll('.fx-toggle');
+    for(var i=0;i<btns.length;i++){
+      var btn = btns[i];
+      if(btn.getAttribute('data-fxbound')) continue;
+      btn.setAttribute('data-fxbound','1');
+      btn.addEventListener('click', function(){
+        var ans = this.nextElementSibling;
+        if(ans && ans.className && ans.className.indexOf('fx-answer')>-1){
+          var on = ans.classList.toggle('show');
+          this.textContent = on ? '🙈 收起参考答案' : '👀 显示参考答案（先自己写一遍）';
+        }
+      });
+    }
+  }
+  if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', bindFx); }
+  else { bindFx(); }
+})();
+</script>
+
+</body>
+</html>

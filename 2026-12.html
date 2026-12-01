@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#c41e3a">
+<meta name="robots" content="noindex">
+<title>2026年12月 · 人民日报评论精读</title>
+<style>
+  * { margin:0; padding:0; box-sizing:border-box; -webkit-tap-highlight-color:transparent; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;
+         background:#f3f4f6; color:#222; line-height:1.6; padding-bottom:env(safe-area-inset-bottom); }
+  .header { background:linear-gradient(135deg,#c41e3a,#8b0000); color:#fff; padding:28px 22px 22px; }
+  .header h1 { font-size:21px; font-weight:700; }
+  .header p { font-size:13px; opacity:.9; margin-top:6px; }
+  .back { display:inline-flex; align-items:center; gap:6px; color:#fff; opacity:.85; font-size:13px;
+          text-decoration:none; margin-bottom:10px; }
+  .back::before { content:"‹"; font-size:18px; }
+  .wrap { max-width:640px; margin:0 auto; padding:16px 14px 40px; }
+  .tip { background:#fff8e1; border:1px solid #ffcc80; border-radius:12px; padding:12px 14px;
+         font-size:12.5px; color:#7a5b00; margin:4px 0 12px; line-height:1.7; }
+  .tip b { color:#c0392b; }
+  .searchbar { position:sticky; top:0; z-index:20; background:#f3f4f6; padding:10px 14px 4px;
+               border-bottom:1px solid #eee; }
+  .searchbar input { width:100%; padding:11px 14px; border:1.5px solid #ffcdd2; border-radius:12px;
+                     font-size:14px; background:#fff; outline:none; }
+  .searchbar input:focus { border-color:#c41e3a; }
+  .flabel { font-size:12.5px; color:#666; font-weight:700; padding:12px 16px 4px; }
+  .filters { display:flex; gap:8px; overflow-x:auto; padding:4px 14px 2px; scrollbar-width:none; }
+  .filters::-webkit-scrollbar { display:none; }
+  .chip { flex:0 0 auto; padding:6px 14px; border-radius:999px; background:#fff; border:1px solid #ffd0d0;
+          color:#c0392b; font-size:13px; cursor:pointer; white-space:nowrap; transition:all .1s; }
+  .chip.active { background:#c41e3a; color:#fff; border-color:#c41e3a; }
+  .chip.all { background:#fff5f5; }
+  .chip.type { background:#eafaf1; border-color:#a8e6c1; color:#1a7a45; }
+  .chip.type.active { background:#1a7a45; color:#fff; border-color:#1a7a45; }
+  .count { padding:6px 16px 8px; font-size:12px; color:#999; }
+  .count b { color:#8b0000; }
+  .card { position:relative; display:flex; align-items:center; gap:14px; background:#fff; border-radius:14px;
+          padding:14px 16px; margin-bottom:12px; text-decoration:none; color:inherit;
+          box-shadow:0 1px 6px rgba(0,0,0,.06); transition:transform .08s; }
+  .card:active { transform:scale(.98); }
+  .date { flex:0 0 56px; text-align:center; background:#fff5f5; border:1px solid #ffcdd2;
+          border-radius:10px; padding:8px 4px; }
+  .date .d { display:block; font-size:22px; font-weight:800; color:#8b0000; line-height:1; }
+  .date .md { display:block; font-size:11px; color:#c0392b; margin-top:3px; }
+  .body { flex:1; min-width:0; padding-right:6px; }
+  .title { font-size:15.5px; font-weight:600; color:#1a1a1a; line-height:1.4;
+           display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical; overflow:hidden; }
+  .sub { font-size:12px; color:#888; margin-top:5px; }
+  .tags { margin-top:7px; display:flex; flex-wrap:wrap; gap:6px; }
+  .ct { font-size:11px; color:#c0392b; background:#fff0f0; border:1px solid #ffd9d9;
+        border-radius:6px; padding:1px 7px; }
+  .arrow { flex:0 0 auto; font-size:24px; color:#ccc; transition:transform .15s, color .15s; }
+  .mark { position:absolute; top:7px; right:12px; display:flex; gap:7px; z-index:6; }
+  .mark span { font-size:15px; cursor:pointer; user-select:none; line-height:1; }
+  .mark .pn { font-size:12px; opacity:.55; }
+  .mark .star.on { color:#f5a623; }
+  .mark .st.todo { color:#c0392b; }
+  .mark .st.done { color:#1a9e4f; }
+  .card { cursor:pointer; }
+  .card-actions { display:none; flex-basis:100%; gap:10px; margin-top:12px; }
+  .card.open { flex-wrap:wrap; box-shadow:0 2px 10px rgba(196,30,58,.18); }
+  .card.open .card-actions { display:flex; }
+  .card.open .arrow { transform:rotate(90deg); color:#c41e3a; }
+  .act { flex:1; text-align:center; padding:11px 0; border-radius:10px; font-size:14.5px; font-weight:600; text-decoration:none; }
+  .act-orig { background:#fff5f5; color:#c0392b; border:1px solid #ffcdd2; }
+  .act-read { background:#c41e3a; color:#fff; }
+  .footer { text-align:center; font-size:12px; color:#aaa; padding:10px 0 4px; }
+  /* 月份卡片 */
+  .month-grid { display:grid; grid-template-columns:repeat(2, 1fr); gap:12px; padding:4px 2px 12px; }
+  .month-card { display:flex; flex-direction:column; justify-content:center; align-items:center;
+                gap:6px; background:#fff; border-radius:16px; padding:22px 10px; text-decoration:none;
+                color:inherit; box-shadow:0 1px 6px rgba(0,0,0,.06); border:1px solid #e5e7eb;
+                transition:transform .08s, border-color .1s; }
+  .month-card:active { transform:scale(.96); }
+  .month-card .month-title { font-size:17px; font-weight:700; color:#1a1a1a; }
+  .month-card .month-count { font-size:13px; color:#666; background:#f3f4f6; border-radius:999px;
+                              padding:3px 12px; }
+  .total-bar { display:flex; justify-content:space-between; align-items:center; padding:10px 16px 14px;
+               font-size:13px; color:#666; }
+  .total-bar b { color:#8b0000; }
+</style>
+</head>
+<body>
+  <div class="header">
+    <a class="back" href="index.html">返回月份目录</a>
+    <h1>📰 2026年12月 · 共 2 篇</h1>
+    <p>每日一篇 · 申论考点拆解 · 金句素材积累</p>
+  </div>
+  <div class="wrap">
+    <div class="tip">📱 <b>备考：</b>每篇右上角 ☆收藏、○→📝待背→✅已背（本地保存不丢）。<b>点击文章卡片</b> → 弹出「📄 原文」「📖 精读」两个按钮，按需跳转。进入精读后，第⑤「题型真题」参考答案默认隐藏，先自己写再看。需跨月搜索请返回首页检索栏。</div>
+      <div class="card" data-key="rmrb_20261201_1.html" data-date="20261201" data-title="创新爬坡，莫看一时起落" data-tags="创新生态 创新驱动 自主自强" data-themes="科技创新 经济发展" data-types="大作文论证 综合分析" data-search="创新爬坡，莫看一时起落 人民日报·人民时评 | 科技创新·创新规律·新质生产力·长期主义·容错机制·包容失败·理性看待创新·辩证思维·全社会共同托举 | 2026年12月1日 | 第05版 看创新，得看长期曲线，不能只看某个点。 ——写‘创新规律／长期主义’的总领金句，短促有力，可作开头点题或分论点。 昨日的冷清和今天的热闹，很可能是同一段上升曲线的不同表现。 ——写‘辩证看待起伏’的哲理金句，揭示现象背后的统一性。 这种克制不是认输，而是对创新难度的清醒认知，不为面子硬闯关。 ——写‘理性／定力’的判断金句，破立结合，适合作论证段。 创新突破，往往不是一路高歌、一个方向走到底的直线行进，而是不断试错、一次次再出发的曲线上升。 ——写‘试错迭代／创新规律’的辩证金句，规范表述。 把一时的挫折当成重新蓄力的起点，把暴露的短板作为持续攻关的靶心。 ——写‘从失败中学习／问题导向’的对仗金句，动宾结构可直接迁移。 捧杀透支期待，棒杀浇灭热情，本质上都是对创新规律缺乏足够的尊重和敬畏。 ——写‘理性看待／尊重规律’的辩证金句，正反对照鲜明。 理想的创新环境，并非由创新者孤勇打造，而需要全社会共同托举。 ——写‘创新生态／社会合力’的规范金句，可作分论点。 包容失败、分担风险，不能停留在口头上，更要落到制度细则里。 ——写‘容错机制／制度保障’的对策金句，强调制度落地。 我们更有条件在真实场景里大胆试错、迭代打磨，也更有底气静看一时起落，沉下心来持续攻坚。 ——写‘创新底气／长期攻坚’的规范金句。 创新突破，从来不是一条现成的坦途，而是一片需要持续开垦的原野：风犹劲，路尚远，但每一步探索，只要走实，都算数。 ——写‘创新／奋斗’的升华金句，哲理收束，适合作结尾。学“总—分三—总”框架：以热点反差破题，用“看长期曲线—从失败中学习—全社会共同托举”三层递进领起分论点，末段以“风犹劲，路尚远”哲理式收束，适用于“创新／辩证看待挫折”类作文。 套用“认识—行动—环境”三层分论点：看长期不看成败（认识层）／从失败中学习（行动层）／全社会共同托举（环境层），构成“怎么看—怎么干—靠什么保障”的递进论证链。 学“克制不是认输”“捧杀透支期待，棒杀浇灭热情”“不是坦途而是原野”的破立式写法，先否定惯性认知、再正面立论，使论证有思辨张力。 学“表层—深层”提炼法：表层是机器人演示“高光”与退赛“狼狈”的反差，深层揭示创新突破是不断试错的曲线上升规律，需要尊重规律、制度托举。 “看创新得看长期曲线”可作总领；“把挫折当蓄力起点、短板当攻关靶心”可作对策段总括；“风犹劲，路尚远，每一步走实都算数”可作结尾升华。适配“ 科技创新／创新规律／新质生产力／长期主义 ”等主题；本文以两则人形机器人消息的反差切入，用“看长期曲线—从失败中学习—全社会共同托举”三层并进拆解如何理性看待创新，末段以“风犹劲，路尚远”收束，是写“创新／辩证看待挫折”类作文的高分结构。 可提炼观点内涵： 看创新，得看长期曲线，不能只看某个点 ——表层是机器人演示“高光”与退赛“狼狈”的反差，深层揭示创新突破是不断试错、曲线上升的规律，需要全社会尊重规律、共同托举。 可要求概括“如何理性看待创新爬坡”：看长期曲线而非一时起落，把挫折当蓄力起点、短板当攻关靶心；从失败中学习、包容失败；全社会共同托举，以容错免责、沙盒监管等制度细则搭建缓冲带。 可直接提炼以下对策： 坚持长期主义，看创新的长期曲线而非某个点 ／ 把一时挫折当重新蓄力的起点，把暴露短板作为攻关靶心 ／ 营造包容失败的社会氛围，不为面子硬闯关 ／ 以容错免责、沙盒监管等制度细则搭建创新缓冲带 。 （倡议书／发言稿）可作“关于包容创新失败、静看一时起落的倡议书”，或“尊重创新规律、涵养创新生态”主题的经验交流发言稿，介绍看长期、容错错、共托举三方面做法。 以两则人形机器人消息破题：“互联网之光”博览会上的“高光时刻”与登泰山大赛中过热退赛的“狼狈瞬间”，两幅画面颇有反差，引出“看创新得看长期曲线”之问（第1—4段）。 看创新，得看长期曲线，不能只看某个点——摔倒后知道哪块“肌肉”该加练 （机器人退赛安全停下，克制不是认输；创新是不断试错的曲线上升；第5—7段、前接分论点色块）。 回望中国科技攀登之路，从失败中学习是创新的必修课——把挫折当蓄力起点、短板当攻关靶心 （北斗被质疑、大飞机几起几落、运十到C919；第8—9段、前接分论点色块）。 理想的创新环境需要全社会共同托举——捧杀棒杀都不尊重规律，更要搭建包容失败的缓冲带 （容错免责条款、沙盒监管；第10—15段、前接分论点色块）。 末段回扣总论点：爬坡过坎本是常态，我国有庞大市场、丰富场景、完备产业链作基座，更有底气静看一时起落、沉心攻坚；创新是需持续开垦的原野，每一步走实都算数（第16段）。 全文“总—分三—总”：以热点反差破题、以“看长期—从失败中学习—全社会托举”递进领起分论点、以北斗/C919等事例支撑、末段哲理式收束，破立结合、思辨张力强。 给定资料介绍了「创新爬坡，莫看一时起落」的相关实践。请概括其在工作中的主要做法与成效。（要求：全面、准确、有条理，不超过250字） 给定资料中强调「看创新，得看长期曲线，不能只看某个点——昨日的冷清和今天的热闹，很可能是同一段上升曲线的不同表现；创新突破往往不是一路高歌的直线行进，而是不断试错、一次次再出发的曲线上升，需要全社会共同托举，我们更有底气静看一时起落，沉下心来持续攻坚。」。请谈谈你对这一观点的理解。（要求：观点明确，分析透彻，不超过300字） 针对「创新爬坡，莫看一时起落」推进中的难点，请提出切实可行的解决措施。（要求：对策具体、条理清晰，不超过300字） 假如你是相关单位工作人员，请根据给定资料，撰写一份《关于创新爬坡，莫看一时起落的倡议书》（要求：格式规范、内容完整，不超过400字） 请结合给定资料，以「创新爬坡，莫看一时起落」为主题，写一篇议论文。（要求：观点鲜明，论据充实，1000字左右）" role="button" tabindex="0">
+        <span class="mark"><span class="star" title="收藏">☆</span><span class="st" title="背诵状态">○</span></span>
+        <div class="date"><span class="d">1</span><span class="md">12月 · 2026</span></div>
+        <div class="body">
+          <div class="title">创新爬坡，莫看一时起落</div>
+          <div class="sub">人民日报·人民时评 | 科技创新·创新规律·新质生产力·长期主义·容错机制·包容失败·理性看待创新·辩证思维·全社会共同托举 | 2026年12月1日 | 第05版</div>
+          <div class="tags"><span class="ct">#创新生态</span><span class="ct">#创新驱动</span><span class="ct">#自主自强</span></div>
+        </div>
+        <div class="arrow">›</div>
+        <div class="card-actions">
+          <a class="act act-orig" href="yuanwen_rmrb_20261201_1.html">📄 原文</a>
+          <a class="act act-read" href="rmrb_20261201_1.html">📖 精读</a>
+        </div>
+      </div>
+      <div class="card" data-key="rmrb_20261201.html" data-date="20261201" data-title="公共服务也要提升“适配度”" data-tags="公共文化 共同富裕 基层治理 政绩观 服务为民" data-themes="党的建设 干部队伍 文化建设 民生保障 社会治理" data-types="大作文论证 对策建议 归纳概括 综合分析" data-search="公共服务也要提升“适配度” 人民日报·评论员观察 | 公共服务·民生保障·以人民为中心·适配度·供需对接·精准供给·差异化需求·统筹兼顾·迭代更新 | 2026年12月1日 | 第05版 可及性，不只是要缩短服务供给和群众之间的空间距离，更要不断贴近群众的真实需求。 ——写‘公共服务／可及性’的总领金句，规范表述，可作分论点或开头点题。 健全基本公共服务体系，提高公共服务水平，增强均衡性和可及性。 ——习近平总书记语，写‘民生保障／公共服务均等化’的权威论据，规范引用。 两个变化殊途同归，都着眼于提升公共服务的供需适配度。 ——写‘供需对接／精准供给’的过渡金句，由事例升华为论点。 供需不适配，不仅徒耗资源，让民生投入无法转化为落地实效，也会消解公共服务的价值。 ——写‘供需错位／资源闲置’的问题分析金句，反面论证有力。 一把钥匙开一把锁。区分人群、场景、时段，用不同服务模式对接不同群体诉求，才能实现公共服务精准触达，破解“千人一面”。 ——写‘精准供给／差异化需求’的对策金句，形象且规范。 “千人一面”要不得，“千人千面”也不现实。 ——写‘统筹兼顾／最大公约数’的辩证金句，简短有力，适合作过渡段。 在个性诉求中寻找共性需求，在沟通中凝聚共识，才能实现整体利益的提升。 ——写‘个性与共性／凝聚共识’的规范金句。 “想在前头，赶在前头”，提高前瞻性，公共服务的适配度才会更高。 ——写‘当下与长远／前瞻性’的对策金句，口语化表达贴近申论。 紧盯需求变化、迭代服务内容、创新服务模式，才能葆有长久的适配度与生命力。 ——写‘动态迭代／同频更新’的过程金句，三段式动宾结构。 归根到底，适配度指向的是看到和尊重：看到未见的需求，尊重需求的多样性以及变化的规律性、持续性。 ——写‘以人民为中心／民生温度’的升华金句，适合作结尾。学“总—分三—总”框架：以身边小事破题、设问领起，三个分论点“识别需求—统筹平衡—动态迭代”层层递进，末段以“看到和尊重”升华，适用于“民生服务／以人民为中心”类作文。 套用“多样—统筹—动态”三层分论点：摸清差异化需求（识别层）／寻求最大公约数（平衡层）／以迭代回应变化（更新层），构成“发现什么—如何平衡—如何更新”的递进论证链。 学“‘千人一面’要不得，‘千人千面’也不现实”“显绩和潜绩”的辩证写法，用否定式判断打破惯性认知，再正面立论，使论证有思辨张力。 学“表层—深层”提炼法：表层是设施利用率低与供给不足并存、资源闲置与缺口突出，深层是供给与群众真实需求脱节，需以人民为中心校准供给坐标。 “可及性不只是缩短空间距离，更要贴近真实需求”可作总领；“一把钥匙开一把锁”可作精准施策段总括；“归根到底，适配度指向的是看到和尊重”可作结尾升华。适配“ 公共服务／民生保障／以人民为中心／基层治理 ”等主题；本文以两个“最后一公里”暖心变化切入，用“摸清差异化需求—统筹兼顾寻求公约数—以迭代回应变化”三层并进拆解如何提升公共服务适配度，末段以“看到和尊重”收束，是写“民生服务／精准供给”类作文的高分结构。 可提炼观点内涵： 可及性，不只是要缩短服务供给和群众之间的空间距离，更要不断贴近群众的真实需求 ——表层是供需错位、资源闲置与缺口并存，深层是以人民为中心的发展思想在公共服务领域的落地，要求以灵活科学的供给回应动态发展需要。 可要求概括“提升公共服务适配度的主要做法”：摸清差异化需求，区分人群、场景、时段精准触达；统筹个性与共性、兼顾当下与长远，寻求最大公约数；紧盯需求变化迭代服务内容、与社会发展同频更新。 可直接提炼以下对策： 摸清差异化需求，区分人群场景时段精准触达 ／ 统筹个性与共性，在沟通中凝聚共识 ／ 兼顾当下与长远，提高服务供给前瞻性 ／ 紧盯需求变化，迭代服务内容创新服务模式 。 （倡议书／发言稿）可作“关于提升公共服务适配度的倡议书”，或“以人民为中心办好民生实事”主题的经验交流发言稿，介绍精准触达、统筹兼顾、迭代更新三方面做法。 以提要句点题——可及性，不只是要缩短服务供给和群众之间的空间距离，更要不断贴近群众的真实需求。 以两个“最后一公里”暖心变化破题：海口“动态微公交”、涟源高桥村干部代办，殊途同归都着眼提升供需适配度；随即点出供需错位现象与危害（第2—6段）。 摸清差异化需求——区分人群、场景、时段精准触达，破解“千人一面” （甘肃敦煌“中医夜市”“行走的医院”、高龄随访；第9—11段、前接分论点色块）。 统筹兼顾寻求最大公约数——统筹个性与共性、兼顾当下与长远 （社区公共设施改造、电子健康档案；第12—14段、前接分论点色块）。 以迭代回应变化——紧盯需求变化、与社会发展同频更新 （威海面向灵活就业者10项暖心服务、重庆“老幼共托”；第15—16段、前接分论点色块）。 末段回扣总论点：适配度指向看到和尊重，在个体和整体、当下和长远、显绩和潜绩的统筹兼顾中校准供给坐标，提升获得感、筑牢民生幸福根基（第17—18段）。 全文“总—分三—总”：以身边小事破题、以设问“如何提升适配度”领起、三个分论点层层递进（识别需求—统筹平衡—动态迭代）、末段辩证收束，结构整饬。 给定资料介绍了「公共服务也要提升“适配度”」的相关实践。请概括其在工作中的主要做法与成效。（要求：全面、准确、有条理，不超过250字） 给定资料中强调「提高公共服务适配度，就要以灵活科学的供给回应动态发展需要——可及性，不只是要缩短服务供给和群众之间的空间距离，更要不断贴近群众的真实需求；在个体和整体、当下和长远、显绩和潜绩的统筹兼顾中校准供给坐标，让公共服务更好适配群众生产生活需要，提升的是群众的获得感，筑牢的是民生幸福的根基。」。请谈谈你对这一观点的理解。（要求：观点明确，分析透彻，不超过300字） 针对「公共服务也要提升“适配度”」推进中的难点，请提出切实可行的解决措施。（要求：对策具体、条理清晰，不超过300字） 假如你是相关单位工作人员，请根据给定资料，撰写一份《关于公共服务也要提升“适配度”的倡议书》（要求：格式规范、内容完整，不超过400字） 请结合给定资料，以「公共服务也要提升“适配度”」为主题，写一篇议论文。（要求：观点鲜明，论据充实，1000字左右）" role="button" tabindex="0">
+        <span class="mark"><span class="star" title="收藏">☆</span><span class="st" title="背诵状态">○</span></span>
+        <div class="date"><span class="d">1</span><span class="md">12月 · 2026</span></div>
+        <div class="body">
+          <div class="title">公共服务也要提升“适配度”</div>
+          <div class="sub">人民日报·评论员观察 | 公共服务·民生保障·以人民为中心·适配度·供需对接·精准供给·差异化需求·统筹兼顾·迭代更新 | 2026年12月1日 | 第05版</div>
+          <div class="tags"><span class="ct">#公共文化</span><span class="ct">#共同富裕</span><span class="ct">#基层治理</span></div>
+        </div>
+        <div class="arrow">›</div>
+        <div class="card-actions">
+          <a class="act act-orig" href="yuanwen_rmrb_20261201.html">📄 原文</a>
+          <a class="act act-read" href="rmrb_20261201.html">📖 精读</a>
+        </div>
+      </div>
+    <div class="footer">共 2 篇 · <a href="index.html" style="color:#aaa;">回月份目录</a></div>
+  </div>
+<script>
+const SUBTAG_TO_THEME={'产业兴旺':'乡村振兴','人才支撑':'乡村振兴','文化振兴':'乡村振兴','生态宜居':'乡村振兴','组织振兴':'乡村振兴','高质量发展':'经济发展','创新驱动':'经济发展','产业升级':'经济发展','新型消费':'经济发展','城乡经济':'经济发展','区域协调':'经济发展','党建引领':'党的建设','实干担当':'党的建设','清正廉洁':'党的建设','服务为民':'党的建设','干部建设':'党的建设','基层治理':'社会治理','数字治理':'社会治理','风险防控':'社会治理','多元共治':'社会治理','公共安全':'社会治理','网络治理':'社会治理','乡村治理':'社会治理','自主自强':'科技创新','数字赋能':'科技创新','人才驱动':'科技创新','成果转化':'科技创新','创新生态':'科技创新','科技向善':'科技创新','教育均衡':'民生保障','健康中国':'民生保障','一老一小':'民生保障','社会保障':'民生保障','就业优先':'民生保障','共同富裕':'民生保障','文化自信':'文化建设','传承创新':'文化建设','公共文化':'文化建设','文化产业':'文化建设','精神文明':'文化建设','历史街区':'文化建设','绿色发展':'生态环保','生态修复':'生态环保','制度保障':'生态环保','价值转化':'生态环保','污染防治':'生态环保','空气政府':'放管服','地方改革创新':'放管服','体制机制改革':'放管服','基层干部':'干部队伍','干部作风':'干部队伍','干部能力':'干部队伍','政绩观':'干部队伍','城市更新':'城市发展','城市群建设':'城市发展','智慧城市':'城市发展','全龄友好城市':'城市发展','15分钟便民生活圈':'城市发展','科技赋能执法':'行政执法','新兴领域执法':'行政执法','执法队伍建设':'行政执法','创新服务方式':'行政执法','其它':'其它'};
+const STORE='rmrb_study_v1';
+let cards=[];
+const count=document.getElementById('count');
+function loadStudy(){try{return JSON.parse(localStorage.getItem(STORE))||{}}catch(e){return{}}}
+function saveStudy(o){try{localStorage.setItem(STORE,JSON.stringify(o))}catch(e){}}
+let study=loadStudy();
+function renderMark(c){
+  const s=study[c.dataset.key]||{};
+  const star=c.querySelector('.star'), st=c.querySelector('.st');
+  if(!star||!st) return;
+  star.textContent=s.fav?'★':'☆'; star.classList.toggle('on',!!s.fav);
+  st.textContent= s.status==='done'?'✅': s.status==='todo'?'📝':'○';
+  st.className='st'+(s.status?(' '+s.status):'');
+}
+function cycleStatus(key){
+  const s=study[key]||{};
+  if(!s.status) s.status='todo';
+  else if(s.status==='todo') s.status='done';
+  else delete s.status;
+  if(Object.keys(s).length) study[key]=s; else delete study[key];
+  saveStudy(study);
+  const c=cards.find(x=>x.dataset.key===key); if(c) renderMark(c);
+  updateStats();
+}
+function toggleFav(key){
+  const s=study[key]||{};
+  if(s.fav){ delete s.fav; } else { s.fav=true; }
+  if(Object.keys(s).length) study[key]=s; else delete study[key];
+  saveStudy(study);
+  const c=cards.find(x=>x.dataset.key===key); if(c) renderMark(c);
+  updateStats();
+}
+function updateStats(){
+  let done=0,todo=0,fav=0;
+  cards.forEach(c=>{const s=study[c.dataset.key]||{}; if(s.status==='done')done++; else if(s.status==='todo')todo++; if(s.fav)fav++;});
+  if(count){ count.dataset.done=done; count.dataset.todo=todo; count.dataset.fav=fav; }
+}
+/* 卡片全部就位后调用：绑定收藏/背诵/展开。月页在文档末尾调用，首页由索引渲染完再调用。 */
+function initStudy(){
+  cards=[...document.querySelectorAll('.card')];
+  cards.forEach(c=>{
+    renderMark(c);
+    const star=c.querySelector('.star'), st=c.querySelector('.st');
+    if(star) star.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();toggleFav(c.dataset.key);});
+    if(st) st.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();cycleStatus(c.dataset.key);});
+    const toggleCard=function(e){
+      if(e.target.closest('.act')||e.target.closest('.mark')) return;
+      cards.forEach(x=>{ if(x!==c) x.classList.remove('open'); });
+      c.classList.toggle('open');
+    };
+    c.addEventListener('click',toggleCard);
+    c.addEventListener('keydown',function(e){
+      if(e.key==='Enter'||e.key===' '){ e.preventDefault(); toggleCard(e); }
+    });
+  });
+  updateStats();
+}
+
+initStudy();
+</script>
+</body>
+</html>

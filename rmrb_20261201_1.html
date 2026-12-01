@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>人民日报评论精读 | 创新爬坡，莫看一时起落</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: #f5f6f7;
+    color: #333;
+    line-height: 1.8;
+    padding: 10px;
+  }
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    overflow: hidden;
+  }
+  .header {
+    background: linear-gradient(135deg, #c41e3a 0%, #8b0000 100%);
+    color: #fff;
+    padding: 20px 24px;
+    text-align: center;
+  }
+  .header .tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    margin-bottom: 10px;
+  }
+  .header h1 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    line-height: 1.45;
+  }
+  .header .meta {
+    font-size: 13px;
+    opacity: 0.9;
+    margin-top: 6px;
+  }
+  .content {
+    padding: 18px 22px;
+  }
+  .section-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #c41e3a;
+    margin: 18px 0 9px 0;
+    padding-left: 12px;
+    border-left: 4px solid #c41e3a;
+  }
+  .article-body {
+    font-size: 14.5px;
+    line-height: 1.78;
+    text-align: justify;
+  }
+  .article-body p {
+    margin-bottom: 9px;
+    text-indent: 2em;
+  }
+  /* 总论点 */
+  .thesis {
+    background: #fff5f5;
+    border: 1px solid #ffcdd2;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 11px 0;
+    font-weight: 700;
+    color: #8b0000;
+    text-indent: 0 !important;
+  }
+  /* 分论点 */
+  .sub-thesis {
+    background: #f0f7ff;
+    border-left: 4px solid #1976d2;
+    padding: 11px 15px;
+    margin: 11px 0;
+    font-weight: 700;
+    color: #0d47a1;
+    text-indent: 0 !important;
+  }
+  /* 亮点标注 */
+  .highlight-gold {
+    background: linear-gradient(transparent 60%, #ffe082 60%);
+    font-weight: 600;
+  }
+  .highlight-blue {
+    background: linear-gradient(transparent 60%, #90caf9 60%);
+    color: #1565c0;
+    font-weight: 600;
+  }
+  .highlight-green {
+    background: linear-gradient(transparent 60%, #a5d6a7 60%);
+    color: #2e7d32;
+    font-weight: 600;
+  }
+  .highlight-purple {
+    background: linear-gradient(transparent 60%, #ce93d8 60%);
+    color: #6a1b9a;
+    font-weight: 600;
+  }
+  /* 分析模块 */
+  .analysis-box {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 12px;
+  }
+  .analysis-box h3 {
+    font-size: 15px;
+    color: #333;
+    margin-bottom: 10px;
+  }
+  .analysis-item {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 8px;
+    align-items: flex-start;
+  }
+  .analysis-item .label {
+    background: #c41e3a;
+    color: #fff;
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+    margin-top: 3px;
+  }
+  .analysis-item .label.blue { background: #1976d2; }
+  .analysis-item .text {
+    flex: 1;
+    font-size: 13.5px;
+    color: #555;
+    line-height: 1.72;
+  }
+  /* 考点标签 */
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0;
+  }
+  .tag-item {
+    background: #e8f5e9;
+    color: #2e7d32;
+    font-size: 13px;
+    padding: 4px 12px;
+    border-radius: 16px;
+    border: 1px solid #a5d6a7;
+  }
+  /* 图例 */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 10px 0;
+    padding: 11px;
+    background: #fafafa;
+    border-radius: 8px;
+    font-size: 13px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .legend-color {
+    width: 24px;
+    height: 12px;
+    border-radius: 2px;
+  }
+  .gold { background: #ffe082; }
+  .blue { background: #90caf9; }
+  .green { background: #a5d6a7; }
+  .purple { background: #ce93d8; }
+  .legend-box { background: #fff5f5; border: 1px solid #ffcdd2; }
+  .legend-sub { background: #f0f7ff; border-left: 3px solid #1976d2; }
+  /* 素材卡片 */
+  .material-card {
+    background: #fff8e1;
+    border: 1px solid #ffcc80;
+    border-radius: 8px;
+    padding: 11px 15px;
+    margin: 8px 0;
+  }
+  .material-card .tag-shenlun {
+    display: inline-block;
+    background: #ff9800;
+    color: #fff;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+  .material-card p {
+    font-size: 14.5px;
+    color: #5d4037;
+    margin: 0;
+    text-indent: 0 !important;
+    line-height: 1.72;
+  }
+  /* 写作迁移 */
+  .migration-card {
+    background: #e3f2fd;
+    border-left: 4px solid #1976d2;
+    border-radius: 8px;
+    padding: 11px 15px;
+    margin: 8px 0;
+  }
+  .migration-card .tag-mig {
+    display: inline-block;
+    background: #1976d2;
+    color: #fff;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+  .migration-card p {
+    font-size: 13.5px;
+    color: #0d47a1;
+    margin: 0;
+    text-indent: 0 !important;
+    line-height: 1.72;
+  }
+  .footer {
+    text-align: center;
+    padding: 14px;
+    font-size: 12px;
+    color: #999;
+    border-top: 1px solid #eee;
+  }
+  .speaker { color: #8b0000; font-weight: 600; }
+  .byline { text-align: right; font-size: 13px; color: #888; text-indent: 0 !important; margin-top: 4px; }
+
+  /* 真题自测：答案隐藏 + 展开按钮 */
+  .fx-toggle{display:inline-block;margin:10px 0 4px;padding:7px 15px;background:#c41e3a;color:#fff;border:none;border-radius:9px;font-size:13px;cursor:pointer;}
+  .fx-toggle:hover{background:#a01830;}
+  .fx-answer{display:none;}
+  .fx-answer.show{display:block;}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="tag">📰 人民日报评论精读</div>
+    <h1>创新爬坡，莫看一时起落</h1>
+    <div class="meta">人民日报·人民时评 | 科技创新·创新规律·新质生产力·长期主义·容错机制·包容失败·理性看待创新·辩证思维·全社会共同托举 | 2026年12月1日 | 第05版</div>
+    <div class="meta" style="margin-top:4px;">主题：科技创新／创新规律／新质生产力／长期主义／容错机制／包容失败／理性看待创新／辩证思维／全社会共同托举／沙盒监管／试错迭代／爬坡过坎</div>
+  </div>
+
+  <div class="content">
+    <!-- ①申论考点标签 -->
+    <div class="section-title">① 申论考点标签</div>
+    <div class="tag-list">
+      <span class="tag-item">科技创新</span>
+      <span class="tag-item">创新规律</span>
+      <span class="tag-item">新质生产力</span>
+      <span class="tag-item">长期主义</span>
+      <span class="tag-item">容错机制</span>
+      <span class="tag-item">包容失败</span>
+      <span class="tag-item">理性看待创新</span>
+      <span class="tag-item">辩证思维</span>
+      <span class="tag-item">全社会共同托举</span>
+      <span class="tag-item">沙盒监管</span>
+      <span class="tag-item">试错迭代</span>
+      <span class="tag-item">爬坡过坎</span>
+      <span class="tag-item">基础研究</span>
+      <span class="tag-item">供应链韧性</span>
+      <span class="tag-item">创新生态</span>
+      <span class="tag-item">定力耐心</span>
+    </div>
+    <div class="analysis-box" style="margin-top:10px;">
+      <h3>🎯 高频命题角度提示</h3>
+        <div class="analysis-item"><span class="label">议论文</span><span class="text">适配“<b>科技创新／创新规律／新质生产力／长期主义</b>”等主题；本文以两则人形机器人消息的反差切入，用“看长期曲线—从失败中学习—全社会共同托举”三层并进拆解如何理性看待创新，末段以“风犹劲，路尚远”收束，是写“创新／辩证看待挫折”类作文的高分结构。</span></div>
+        <div class="analysis-item"><span class="label blue">综合分析题</span><span class="text">可提炼观点内涵：<b>看创新，得看长期曲线，不能只看某个点</b>——表层是机器人演示“高光”与退赛“狼狈”的反差，深层揭示创新突破是不断试错、曲线上升的规律，需要全社会尊重规律、共同托举。</span></div>
+        <div class="analysis-item"><span class="label blue">归纳概括题</span><span class="text">可要求概括“如何理性看待创新爬坡”：看长期曲线而非一时起落，把挫折当蓄力起点、短板当攻关靶心；从失败中学习、包容失败；全社会共同托举，以容错免责、沙盒监管等制度细则搭建缓冲带。</span></div>
+        <div class="analysis-item"><span class="label blue">对策题</span><span class="text">可直接提炼以下对策：<b>坚持长期主义，看创新的长期曲线而非某个点</b>／<b>把一时挫折当重新蓄力的起点，把暴露短板作为攻关靶心</b>／<b>营造包容失败的社会氛围，不为面子硬闯关</b>／<b>以容错免责、沙盒监管等制度细则搭建创新缓冲带</b>。</span></div>
+        <div class="analysis-item"><span class="label blue">公文写作</span><span class="text">（倡议书／发言稿）可作“关于包容创新失败、静看一时起落的倡议书”，或“尊重创新规律、涵养创新生态”主题的经验交流发言稿，介绍看长期、容错错、共托举三方面做法。</span></div>
+    </div>
+
+    <!-- ②文章结构拆解 -->
+    <div class="section-title">② 文章结构拆解</div>
+    <div class="analysis-box">
+      <h3>🧩 文章骨架（总—分三：看长期／从失败中学习／全社会托举—总）</h3>
+        <div class="analysis-item"><span class="label">总领</span><span class="text">以两则人形机器人消息破题：“互联网之光”博览会上的“高光时刻”与登泰山大赛中过热退赛的“狼狈瞬间”，两幅画面颇有反差，引出“看创新得看长期曲线”之问（第1—4段）。</span></div>
+        <div class="analysis-item"><span class="label blue">分论一</span><span class="text"><b>看创新，得看长期曲线，不能只看某个点——摔倒后知道哪块“肌肉”该加练</b>（机器人退赛安全停下，克制不是认输；创新是不断试错的曲线上升；第5—7段、前接分论点色块）。</span></div>
+        <div class="analysis-item"><span class="label blue">分论二</span><span class="text"><b>回望中国科技攀登之路，从失败中学习是创新的必修课——把挫折当蓄力起点、短板当攻关靶心</b>（北斗被质疑、大飞机几起几落、运十到C919；第8—9段、前接分论点色块）。</span></div>
+        <div class="analysis-item"><span class="label blue">分论三</span><span class="text"><b>理想的创新环境需要全社会共同托举——捧杀棒杀都不尊重规律，更要搭建包容失败的缓冲带</b>（容错免责条款、沙盒监管；第10—15段、前接分论点色块）。</span></div>
+        <div class="analysis-item"><span class="label blue">收束</span><span class="text">末段回扣总论点：爬坡过坎本是常态，我国有庞大市场、丰富场景、完备产业链作基座，更有底气静看一时起落、沉心攻坚；创新是需持续开垦的原野，每一步走实都算数（第16段）。</span></div>
+        <div class="analysis-item"><span class="label blue">写作技法</span><span class="text">全文“总—分三—总”：以热点反差破题、以“看长期—从失败中学习—全社会托举”递进领起分论点、以北斗/C919等事例支撑、末段哲理式收束，破立结合、思辨张力强。</span></div>
+    </div>
+
+    <!-- ③原文精读 -->
+    <div class="section-title">③ 原文精读</div>
+    <div class="legend">
+      <div class="legend-item"><span class="legend-color legend-box"></span>总论点色块</div>
+      <div class="legend-item"><span class="legend-color legend-sub"></span>分论点色块</div>
+      <div class="legend-item"><span class="legend-color gold"></span>金色=金句/名言</div>
+      <div class="legend-item"><span class="legend-color blue"></span>蓝色=规范表述/政策术语</div>
+      <div class="legend-item"><span class="legend-color green"></span>绿色=数据/事实论据</div>
+      <div class="legend-item"><span class="legend-color purple"></span>紫色=辩证关系/哲理</div>
+    </div>
+
+    <div class="article-body">
+      <div class="thesis">【总论点】<span class="highlight-gold">看创新，得看长期曲线，不能只看某个点</span>——昨日的冷清和今天的热闹，很可能是同一段上升曲线的不同表现；创新突破往往不是一路高歌的直线行进，而是<span class="highlight-purple">不断试错、一次次再出发的曲线上升</span>，需要<span class="highlight-blue">全社会共同托举</span>，我们更有底气<span class="highlight-gold">静看一时起落，沉下心来持续攻坚</span>。</div>
+
+      <p>前段时间，两则关于人形机器人的消息引发关注。</p>
+
+      <p>一则是，<span class="highlight-green">2026年世界互联网大会“互联网之光”博览会</span>上，人形机器人频频迎来<span class="highlight-gold">“高光时刻”</span>：陪打羽毛球、做按摩理疗、化身家庭助手收拾房间……从会表演到能干活，进步肉眼可见。</p>
+
+      <p>另一则是，首届<span class="highlight-green">CMG世界机器人登泰山大赛</span>中，某明星机器人遭遇<span class="highlight-gold">“狼狈瞬间”</span>，产品参赛途中过热，操作手出于安全考虑选择退赛，工作人员用担架将其抬下山。</p>
+
+      <p>两幅画面，颇有反差，其实是发展前沿产业必然出现的情况。一台机器人在展台上表演，只需<span class="highlight-green">几个工程师</span>盯着；<span class="highlight-green">一万台机器人</span>下线，靠的是供应链、工艺等一整套的硬功夫。从展示舞台到现实场景，不只是换个场地那么简单，更是从理想条件走向复杂环境的<span class="highlight-blue">系统性跨越</span>。</p>
+
+      <div class="sub-thesis">【分论点一】看创新，得看长期曲线，不能只看某个点。昨日的冷清和今天的热闹，很可能是同一段上升曲线的不同表现。</div>
+
+      <p>一个产业走向成熟，不意味着爬坡时从不摔跤，而是在摔倒了之后知道哪块“肌肉”该加练。机器人因过热退赛、操作手果断安全停下，把机器和人一起安全带下山，和坚持完赛一样有勇气。<span class="highlight-gold">这种克制不是认输，而是对创新难度的清醒认知，不为面子硬闯关。</span></p>
+
+      <p>创新突破，往往不是一路高歌、一个方向走到底的直线行进，而是<span class="highlight-purple">不断试错、一次次再出发的曲线上升</span>。</p>
+
+      <div class="sub-thesis">【分论点二】从失败中学习，是创新的必修课——把挫折当蓄力起点、短板当攻关靶心。</div>
+
+      <p>回望中国科技的攀登之路，类似的故事反复上演。<span class="highlight-green">北斗卫星导航系统</span>建设初期，有人质疑“有GPS何必再造一套”，如今北斗系统进入全球服务时代，深刻改变了亿万人的出行；大飞机研制也是几起几落，从<span class="highlight-green">“运十”</span>立项到<span class="highlight-green">C919</span>翱翔，几代人奋斗了<span class="highlight-green">半个世纪</span>。</p>
+
+      <p><span class="highlight-gold">把一时的挫折当成重新蓄力的起点，把暴露的短板作为持续攻关的靶心</span>，方能在无人区找到可行方向，于荆棘丛中踏出一条新路。</p>
+
+      <p>从失败中学习，是创新的必修课。不过，理想的创新环境，并非由创新者孤勇打造，而需要全社会共同托举。</p>
+
+      <div class="sub-thesis">【分论点三】理想的创新环境，并非由创新者孤勇打造，而需要全社会共同托举。</div>
+
+      <p>在人人都有麦克风、事事可直播的今天，公众关注已成为影响产业发展的重要变量。流量可以放大创新的微光，也可能诱发优先追逐喝彩的浮躁。</p>
+
+      <p>对前沿科技，最怕两种声音：把实验室演示当成全面量产，捧到天上；把一次失误说成产业失败，踩到泥里。<span class="highlight-purple">捧杀透支期待，棒杀浇灭热情</span>，本质上都是对创新规律缺乏足够的尊重和敬畏。</p>
+
+      <p>一件创新产品刚推出，我们既要为新思路、新突破叫好，也要清醒研判它还有哪些短板，暗藏哪些风险，还需要什么样的支持。</p>
+
+      <p>喝彩与审视之外，更重要的是搭建促进创新的<span class="highlight-blue">缓冲带</span>。包容失败、分担风险，不能停留在口头上，更要落到制度细则里。</p>
+
+      <p>近年来，不少领域已开展针对性探索。有地方在科技创新促进条例中写入<span class="highlight-blue">容错免责条款</span>，为探索性失误撑腰鼓劲；有地方推出<span class="highlight-blue">“沙盒监管”</span>等新机制，既为创新留足试错空间，也将风险控制在一定范围之内。</p>
+
+      <p>开拓科创无人区，培育<span class="highlight-blue">新质生产力</span>，爬坡过坎本是常态。我国拥有庞大的市场、丰富的应用场景、完备的产业链，这是创新的基座和支撑。我们更有条件在真实场景里大胆试错、迭代打磨，也更有底气<span class="highlight-gold">静看一时起落，沉下心来持续攻坚</span>。创新突破，从来不是一条现成的坦途，而是一片需要持续开垦的原野：<span class="highlight-gold">风犹劲，路尚远，但每一步探索，只要走实，都算数。</span></p>
+
+      <p class="byline">（人民日报2026年12月1日 第05版 · 人民时评）</p>
+    </div>
+
+    <!-- ④申论金句素材 -->
+    <div class="section-title">④ 申论金句素材</div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·总领</span>
+      <p><b>看创新，得看长期曲线，不能只看某个点。</b>——写‘创新规律／长期主义’的总领金句，短促有力，可作开头点题或分论点。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·曲线</span>
+      <p><b>昨日的冷清和今天的热闹，很可能是同一段上升曲线的不同表现。</b>——写‘辩证看待起伏’的哲理金句，揭示现象背后的统一性。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·克制</span>
+      <p><b>这种克制不是认输，而是对创新难度的清醒认知，不为面子硬闯关。</b>——写‘理性／定力’的判断金句，破立结合，适合作论证段。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·试错</span>
+      <p><b>创新突破，往往不是一路高歌、一个方向走到底的直线行进，而是不断试错、一次次再出发的曲线上升。</b>——写‘试错迭代／创新规律’的辩证金句，规范表述。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·蓄力</span>
+      <p><b>把一时的挫折当成重新蓄力的起点，把暴露的短板作为持续攻关的靶心。</b>——写‘从失败中学习／问题导向’的对仗金句，动宾结构可直接迁移。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·两种声音</span>
+      <p><b>捧杀透支期待，棒杀浇灭热情，本质上都是对创新规律缺乏足够的尊重和敬畏。</b>——写‘理性看待／尊重规律’的辩证金句，正反对照鲜明。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·托举</span>
+      <p><b>理想的创新环境，并非由创新者孤勇打造，而需要全社会共同托举。</b>——写‘创新生态／社会合力’的规范金句，可作分论点。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·缓冲</span>
+      <p><b>包容失败、分担风险，不能停留在口头上，更要落到制度细则里。</b>——写‘容错机制／制度保障’的对策金句，强调制度落地。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·底气</span>
+      <p><b>我们更有条件在真实场景里大胆试错、迭代打磨，也更有底气静看一时起落，沉下心来持续攻坚。</b>——写‘创新底气／长期攻坚’的规范金句。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·收束</span>
+      <p><b>创新突破，从来不是一条现成的坦途，而是一片需要持续开垦的原野：风犹劲，路尚远，但每一步探索，只要走实，都算数。</b>——写‘创新／奋斗’的升华金句，哲理收束，适合作结尾。</p>
+    </div>
+
+    <!-- ⑤写作迁移应用 -->
+    <div class="section-title">⑤ 写作迁移应用</div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移一·议论文结构</span>
+      <p>学“总—分三—总”框架：以热点反差破题，用“看长期曲线—从失败中学习—全社会共同托举”三层递进领起分论点，末段以“风犹劲，路尚远”哲理式收束，适用于“创新／辩证看待挫折”类作文。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移二·分论点设计</span>
+      <p>套用“认识—行动—环境”三层分论点：看长期不看成败（认识层）／从失败中学习（行动层）／全社会共同托举（环境层），构成“怎么看—怎么干—靠什么保障”的递进论证链。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移三·辩证段落</span>
+      <p>学“克制不是认输”“捧杀透支期待，棒杀浇灭热情”“不是坦途而是原野”的破立式写法，先否定惯性认知、再正面立论，使论证有思辨张力。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移四·综合分析</span>
+      <p>学“表层—深层”提炼法：表层是机器人演示“高光”与退赛“狼狈”的反差，深层揭示创新突破是不断试错的曲线上升规律，需要尊重规律、制度托举。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移五·金句迁移</span>
+      <p>“看创新得看长期曲线”可作总领；“把挫折当蓄力起点、短板当攻关靶心”可作对策段总括；“风犹劲，路尚远，每一步走实都算数”可作结尾升华。</p>
+    </div>
+
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 归纳概括题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">给定资料介绍了「创新爬坡，莫看一时起落」的相关实践。请概括其在工作中的主要做法与成效。（要求：全面、准确、有条理，不超过250字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">一是看创新，得看长期曲线，不能只看某个点。昨日的冷清和今天的热闹，很可能是同一段上升曲线的不同表现。<br>二是从失败中学习，是创新的必修课。把挫折当蓄力起点、短板当攻关靶心。<br>三是理想的创新环境，并非由创新者孤勇打造，而需要全社会共同托举。</span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 综合分析题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">给定资料中强调「看创新，得看长期曲线，不能只看某个点——昨日的冷清和今天的热闹，很可能是同一段上升曲线的不同表现；创新突破往往不是一路高歌的直线行进，而是不断试错、一次次再出发的曲线上升，需要全社会共同托举，我们更有底气静看一时起落，沉下心来持续攻坚。」。请谈谈你对这一观点的理解。（要求：观点明确，分析透彻，不超过300字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">一是看创新，得看长期曲线，不能只看某个点。昨日的冷清和今天的热闹，很可能是同一段上升曲线的不同表现。<br>二是从失败中学习，是创新的必修课——把挫折当蓄力起点、短板当攻关靶心。<br>三是理想的创新环境，并非由创新者孤勇打造，而需要全社会共同托举。<br>综上，唯有统筹兼顾、系统施策，方能行稳致远。<br>可迁移金句：看创新，得看长期曲线，不能只看某个点</span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 对策建议题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">针对「创新爬坡，莫看一时起落」推进中的难点，请提出切实可行的解决措施。（要求：对策具体、条理清晰，不超过300字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">一是坚持长期主义，看创新的长期曲线而非某个点。<br>二是把一时挫折当重新蓄力的起点，把暴露短板作为攻关靶心。<br>三是营造包容失败的社会氛围，不为面子硬闯关。<br>四是以容错免责、沙盒监管等制度细则搭建创新缓冲带。<br>通过系统施策、久久为功，推动各项工作落地见效。<br>可迁移金句：看创新，得看长期曲线，不能只看某个点</span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 公文写作题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">假如你是相关单位工作人员，请根据给定资料，撰写一份《关于创新爬坡，莫看一时起落的倡议书》（要求：格式规范、内容完整，不超过400字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text"><span style="display:block;text-align:center;font-weight:bold;font-size:1.1em;margin-bottom:14px;">关于创新爬坡，莫看一时起落的倡议书</span><span style="display:block;margin-bottom:8px;">各相关单位（或广大市民朋友）：</span><span style="display:block;text-indent:2em;margin-bottom:6px;">为扎实推进创新爬坡，莫看一时起落，现就有关事项告知如下：</span><span style="display:block;text-indent:2em;margin-bottom:6px;">一、看创新，得看长期曲线，不能只看某个点。昨日的冷清和今天的热闹，很可能是同一段上升曲线的不同表现。</span><span style="display:block;text-indent:2em;margin-bottom:6px;">二、从失败中学习，是创新的必修课——把挫折当蓄力起点、短板当攻关靶心。</span><span style="display:block;text-indent:2em;margin-bottom:6px;">三、理想的创新环境，并非由创新者孤勇打造，而需要全社会共同托举。</span><span style="display:block;text-indent:2em;margin-bottom:6px;">请各单位高度重视、抓好落实，共同推动工作取得实效。</span><span style="display:block;text-align:right;margin-top:18px;">XX单位<br>2026年X月X日</span><span style="display:block;margin-top:14px;color:#5b6b7a;font-size:.92em;">可迁移金句：看创新，得看长期曲线，不能只看某个点</span></span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 大作文论证题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">请结合给定资料，以「创新爬坡，莫看一时起落」为主题，写一篇议论文。（要求：观点鲜明，论据充实，1000字左右）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">标题：创新爬坡，莫看一时起落<br><br>时代之问，呼唤破题之策。创新爬坡，莫看一时起落，是发展所需，也是民心所向。可从三个维度展开：看创新，得看长期曲线，不能只看某个点。昨日的冷清和今天的热闹，很可能是同一段上升曲线的不同表现、从失败中学习，是创新的必修课、理想的创新环境，并非由创新者孤勇打造，而需要全社会共同托举。<br><br>分论点一：看创新，得看长期曲线，不能只看某个点。昨日的冷清和今天的热闹，很可能是同一段上升曲线的不同表现。方向对了，路再远也能抵达。看创新，得看长期曲线，不能只看某个点。<br><br>分论点二：从失败中学习，是创新的必修课——把挫折当蓄力起点、短板当攻关靶心。方法对了，事再难也能办成。昨日的冷清和今天的热闹，很可能是同一段上升曲线的不同表现。<br><br>分论点三：理想的创新环境，并非由创新者孤勇打造，而需要全社会共同托举。行百里者半九十。这种克制不是认输，而是对创新难度的清醒认知，不为面子硬闯关。保持定力、持续用力，方能把蓝图变为现实。<br><br>行而不辍，未来可期。创新爬坡，莫看一时起落是一场接力跑，每一棒都要跑出好成绩。让我们干在实处、走在前列，交出无愧于时代的答卷。</span></div>
+      </div>
+
+    <div class="footer">📌 本文精读由人民日报评论原文整理，仅供申论备考积累使用 · 2026-12-01</div>
+  </div>
+</div>
+
+<script>
+(function(){
+  function bindFx(){
+    var btns = document.querySelectorAll('.fx-toggle');
+    for(var i=0;i<btns.length;i++){
+      var btn = btns[i];
+      if(btn.getAttribute('data-fxbound')) continue;
+      btn.setAttribute('data-fxbound','1');
+      btn.addEventListener('click', function(){
+        var ans = this.nextElementSibling;
+        if(ans && ans.className && ans.className.indexOf('fx-answer')>-1){
+          var on = ans.classList.toggle('show');
+          this.textContent = on ? '🙈 收起参考答案' : '👀 显示参考答案（先自己写一遍）';
+        }
+      });
+    }
+  }
+  if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', bindFx); }
+  else { bindFx(); }
+})();
+</script>
+
+</body>
+</html>
