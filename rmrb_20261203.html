@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>人民日报评论精读 | 一座城何以成为“人生主场”</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: #f5f6f7;
+    color: #333;
+    line-height: 1.8;
+    padding: 10px;
+  }
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    overflow: hidden;
+  }
+  .header {
+    background: linear-gradient(135deg, #c41e3a 0%, #8b0000 100%);
+    color: #fff;
+    padding: 20px 24px;
+    text-align: center;
+  }
+  .header .tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    margin-bottom: 10px;
+  }
+  .header h1 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    line-height: 1.45;
+  }
+  .header .meta {
+    font-size: 13px;
+    opacity: 0.9;
+    margin-top: 6px;
+  }
+  .content {
+    padding: 18px 22px;
+  }
+  .section-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #c41e3a;
+    margin: 18px 0 9px 0;
+    padding-left: 12px;
+    border-left: 4px solid #c41e3a;
+  }
+  .article-body {
+    font-size: 14.5px;
+    line-height: 1.78;
+    text-align: justify;
+  }
+  .article-body p {
+    margin-bottom: 9px;
+    text-indent: 2em;
+  }
+  /* 总论点 */
+  .thesis {
+    background: #fff5f5;
+    border: 1px solid #ffcdd2;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 11px 0;
+    font-weight: 700;
+    color: #8b0000;
+    text-indent: 0 !important;
+  }
+  /* 分论点 */
+  .sub-thesis {
+    background: #f0f7ff;
+    border-left: 4px solid #1976d2;
+    padding: 11px 15px;
+    margin: 11px 0;
+    font-weight: 700;
+    color: #0d47a1;
+    text-indent: 0 !important;
+  }
+  /* 亮点标注 */
+  .highlight-gold {
+    background: linear-gradient(transparent 60%, #ffe082 60%);
+    font-weight: 600;
+  }
+  .highlight-blue {
+    background: linear-gradient(transparent 60%, #90caf9 60%);
+    color: #1565c0;
+    font-weight: 600;
+  }
+  .highlight-green {
+    background: linear-gradient(transparent 60%, #a5d6a7 60%);
+    color: #2e7d32;
+    font-weight: 600;
+  }
+  .highlight-purple {
+    background: linear-gradient(transparent 60%, #ce93d8 60%);
+    color: #6a1b9a;
+    font-weight: 600;
+  }
+  /* 分析模块 */
+  .analysis-box {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 12px;
+  }
+  .analysis-box h3 {
+    font-size: 15px;
+    color: #333;
+    margin-bottom: 10px;
+  }
+  .analysis-item {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 8px;
+    align-items: flex-start;
+  }
+  .analysis-item .label {
+    background: #c41e3a;
+    color: #fff;
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+    margin-top: 3px;
+  }
+  .analysis-item .label.blue { background: #1976d2; }
+  .analysis-item .text {
+    flex: 1;
+    font-size: 13.5px;
+    color: #555;
+    line-height: 1.72;
+  }
+  /* 考点标签 */
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0;
+  }
+  .tag-item {
+    background: #e8f5e9;
+    color: #2e7d32;
+    font-size: 13px;
+    padding: 4px 12px;
+    border-radius: 16px;
+    border: 1px solid #a5d6a7;
+  }
+  /* 图例 */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 10px 0;
+    padding: 11px;
+    background: #fafafa;
+    border-radius: 8px;
+    font-size: 13px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .legend-color {
+    width: 24px;
+    height: 12px;
+    border-radius: 2px;
+  }
+  .gold { background: #ffe082; }
+  .blue { background: #90caf9; }
+  .green { background: #a5d6a7; }
+  .purple { background: #ce93d8; }
+  .legend-box { background: #fff5f5; border: 1px solid #ffcdd2; }
+  .legend-sub { background: #f0f7ff; border-left: 3px solid #1976d2; }
+  /* 素材卡片 */
+  .material-card {
+    background: #fff8e1;
+    border: 1px solid #ffcc80;
+    border-radius: 8px;
+    padding: 11px 15px;
+    margin: 8px 0;
+  }
+  .material-card .tag-shenlun {
+    display: inline-block;
+    background: #ff9800;
+    color: #fff;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+  .material-card p {
+    font-size: 14.5px;
+    color: #5d4037;
+    margin: 0;
+    text-indent: 0 !important;
+    line-height: 1.72;
+  }
+  /* 写作迁移 */
+  .migration-card {
+    background: #e3f2fd;
+    border-left: 4px solid #1976d2;
+    border-radius: 8px;
+    padding: 11px 15px;
+    margin: 8px 0;
+  }
+  .migration-card .tag-mig {
+    display: inline-block;
+    background: #1976d2;
+    color: #fff;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+  .migration-card p {
+    font-size: 13.5px;
+    color: #0d47a1;
+    margin: 0;
+    text-indent: 0 !important;
+    line-height: 1.72;
+  }
+  .footer {
+    text-align: center;
+    padding: 14px;
+    font-size: 12px;
+    color: #999;
+    border-top: 1px solid #eee;
+  }
+  .speaker { color: #8b0000; font-weight: 600; }
+  .byline { text-align: right; font-size: 13px; color: #888; text-indent: 0 !important; margin-top: 4px; }
+
+  /* 真题自测：答案隐藏 + 展开按钮 */
+  .fx-toggle{display:inline-block;margin:10px 0 4px;padding:7px 15px;background:#c41e3a;color:#fff;border:none;border-radius:9px;font-size:13px;cursor:pointer;}
+  .fx-toggle:hover{background:#a01830;}
+  .fx-answer{display:none;}
+  .fx-answer.show{display:block;}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="tag">📰 人民日报评论精读</div>
+    <h1>一座城何以成为“人生主场”</h1>
+    <div class="meta">人民日报·人民时评 | 青年发展·人民城市·城市治理·以人为核心·机遇红利·开放包容·制度善意·精细化治理·宜业宜居宜乐宜游 | 2026年12月3日 | 第05版</div>
+    <div class="meta" style="margin-top:4px;">主题：青年发展／人民城市／城市治理／以人为核心／机遇红利／开放包容／制度善意／精细化治理／宜业宜居宜乐宜游／生产生活生态／双向奔赴／城市竞争力</div>
+  </div>
+
+  <div class="content">
+    <!-- ①申论考点标签 -->
+    <div class="section-title">① 申论考点标签</div>
+    <div class="tag-list">
+      <span class="tag-item">青年发展</span>
+      <span class="tag-item">人民城市</span>
+      <span class="tag-item">城市治理</span>
+      <span class="tag-item">以人为核心</span>
+      <span class="tag-item">机遇红利</span>
+      <span class="tag-item">开放包容</span>
+      <span class="tag-item">制度善意</span>
+      <span class="tag-item">精细化治理</span>
+      <span class="tag-item">宜业宜居宜乐宜游</span>
+      <span class="tag-item">生产生活生态</span>
+      <span class="tag-item">双向奔赴</span>
+      <span class="tag-item">营商环境</span>
+      <span class="tag-item">长期主义</span>
+      <span class="tag-item">人生主场</span>
+      <span class="tag-item">青年驿站</span>
+      <span class="tag-item">保障性租赁住房</span>
+      <span class="tag-item">包容创新失败</span>
+      <span class="tag-item">城市竞争力</span>
+    </div>
+    <div class="analysis-box" style="margin-top:10px;">
+      <h3>🎯 高频命题角度提示</h3>
+        <div class="analysis-item"><span class="label">议论文</span><span class="text">适配“<b>人民城市／青年发展／城市治理／以人为核心</b>”等主题；本文以设问加调查数据破题，用“机遇红利—治理温度—三生布局”三层并进拆解一座城如何成为青年“人生主场”，末段以“双向奔赴、彼此成就”收束，是写“青年与城市／城市吸引力”类作文的高分结构。</span></div>
+        <div class="analysis-item"><span class="label blue">综合分析题</span><span class="text">可提炼观点内涵：<b>城市的核心是人，城市怎样对待青年，关系着无数人的生活，也影响着自身的未来</b>——表层是青年对岗位、安居、生活品质的期待，深层是城市发展方式转向以人的全面发展为中心，要求产业、治理、生态协同服务于人。</span></div>
+        <div class="analysis-item"><span class="label blue">归纳概括题</span><span class="text">可要求概括“城市让青年成为人生主场的主要做法”：以开放包容和制度善意拓宽机遇红利；以精细化治理回应青年所需所盼；统筹生产生活生态布局、营造宜业宜居宜乐宜游环境。</span></div>
+        <div class="analysis-item"><span class="label blue">对策题</span><span class="text">可直接提炼以下对策：<b>以开放包容的城市精神接纳青年</b>／<b>以制度善意降低安居创业成本</b>／<b>以精细化治理回应青年生活需求</b>／<b>统筹生产生活生态布局夯实发展根基</b>。</span></div>
+        <div class="analysis-item"><span class="label blue">公文写作</span><span class="text">（倡议书／发言稿）可作“让城市成为青年的‘人生主场’”倡议书，或“建设青年发展型城市”主题的经验交流发言稿，介绍拓机遇、优治理、强生态三方面做法。</span></div>
+    </div>
+
+    <!-- ②文章结构拆解 -->
+    <div class="section-title">② 文章结构拆解</div>
+    <div class="analysis-box">
+      <h3>🧩 文章骨架（总—分三：机遇红利／治理温度／三生布局—总）</h3>
+        <div class="analysis-item"><span class="label">总领</span><span class="text">设问破题——“选择一座城，年轻人最看重什么？”并以调查数据点出诉求：约六成受访青年希望生活便捷、能兼顾事业与生活，超七成看重城市包容性强、不排外（第1—2段）。</span></div>
+        <div class="analysis-item"><span class="label">引入</span><span class="text">点出“城市的核心是人”，青年以劳动和创造参与城市发展，城市怎样对待青年关系无数人的生活也影响自身未来；亮出总论点——让更多年轻人安身、安心、实现抱负，一座城才能成为他们的“人生主场”（第3段）。</span></div>
+        <div class="analysis-item"><span class="label blue">分论一</span><span class="text"><b>以优质岗位、丰富机会与制度善意拓宽青年成长的“机遇红利”</b>（深圳“来了就是深圳人”、青年驿站与保障性租赁住房、杭州“六小龙”与“包容十年不鸣”；第4—9段、前接分论点色块）。</span></div>
+        <div class="analysis-item"><span class="label blue">分论二</span><span class="text"><b>产业实力决定岗位的质量与增量，治理能力则决定生活的品质与温度</b>（北京回龙观至上地自行车专用路、浙江舟山夜校迭代；第10—12段、前接分论点色块）。</span></div>
+        <div class="analysis-item"><span class="label blue">分论三</span><span class="text"><b>统筹生产、生活、生态三大布局，以宜业宜居宜乐宜游夯实吸引青年、成就青年的根基</b>（成都公园城市、合肥创新红利与阅读空间；第13—15段、前接分论点色块）。</span></div>
+        <div class="analysis-item"><span class="label blue">收束</span><span class="text">末段回扣总论点：城与人双向奔赴、彼此成就，把生活于此的人照顾好是城市最好的名片，人的成长进步是城市最宝贵的动力和最值得珍视的成果（第16—17段）。</span></div>
+        <div class="analysis-item"><span class="label blue">写作技法</span><span class="text">全文“总—分三—总”：设问与调查数据开篇、六个城市案例铺排（深圳／杭州／北京／舟山／成都／合肥）、分论点由机遇到治理到生态层层递进，末段引“近者悦，远者来”辩证升华，结构整饬。</span></div>
+    </div>
+
+    <!-- ③原文精读 -->
+    <div class="section-title">③ 原文精读</div>
+    <div class="legend">
+      <div class="legend-item"><span class="legend-color legend-box"></span>总论点色块</div>
+      <div class="legend-item"><span class="legend-color legend-sub"></span>分论点色块</div>
+      <div class="legend-item"><span class="legend-color gold"></span>金色=金句/名言</div>
+      <div class="legend-item"><span class="legend-color blue"></span>蓝色=规范表述/政策术语</div>
+      <div class="legend-item"><span class="legend-color green"></span>绿色=数据/事实论据</div>
+      <div class="legend-item"><span class="legend-color purple"></span>紫色=辩证关系/哲理</div>
+    </div>
+
+    <div class="article-body">
+      <div class="thesis">【总论点】让更多年轻人安身、安心、实现抱负，一座城才能成为他们的“人生主场”——<span class="highlight-purple">城市的核心是人</span>，城市怎样对待青年，关系着无数人的生活，也影响着自身的未来；以<span class="highlight-blue">制度善意</span>与<span class="highlight-blue">精细化治理</span>回应青年所需所盼，在<span class="highlight-purple">城与人双向奔赴、彼此成就</span>中积蓄发展后劲。</div>
+
+      <p>选择一座城，年轻人最看重什么？</p>
+
+      <p>一项近期调查显示，<span class="highlight-green">约六成受访青年希望生活便捷、能兼顾事业与生活</span>，<span class="highlight-green">超七成看重城市包容性强、不排外</span>。找到一份好工作，也盼生活有滋有味；期待施展才华，也希望被平等相待。<span class="highlight-gold">年轻人的心声，值得城市建设者和管理者认真倾听。</span></p>
+
+      <p><span class="highlight-purple">城市的核心是人。</span>青年把人生的重要岁月交给一座城市，在这里求学、工作、成家，也以劳动和创造参与城市的发展。城市怎样对待青年，关系着无数人的生活，也影响着自身的未来。<span class="highlight-gold">让更多年轻人安身、安心、实现抱负，一座城才能成为他们的“人生主场”。</span></p>
+
+      <div class="sub-thesis">【分论点一】年轻人需要的是优质岗位与丰富机会，是一座城市以开放包容和制度善意拓宽成长的“机遇红利”。</div>
+
+      <p>年轻人需要的是什么？是<span class="highlight-blue">优质的岗位、丰富的机会</span>，是<span class="highlight-gold">与一座城市共成长的“机遇红利”</span>，是把自己的努力兑现成美好生活的可能性。</p>
+
+      <p><span class="highlight-gold">“来了就是深圳人”，开放包容的城市精神，温暖了多少来这闯荡的年轻人。</span><span class="highlight-green">从当年的“一米柜台”，到AI（人工智能）时代的“一人公司”</span>，一代代青年在这里扎根拼搏，托举起令人惊叹的“奇迹之城”，也实现着个人的梦想。</p>
+
+      <p><span class="highlight-blue">市场孕育机遇，政策护航发展。</span>今天的华强北，这条“中国电子第一街”正迈向“全球AI策源第一街”，政府能为个人创业者做什么？求职有<span class="highlight-green">最长15天免费入住的青年驿站</span>，安居有<span class="highlight-green">租金低至市场价六折的保障性租赁住房</span>，创业有<span class="highlight-green">免租“拎包入驻”的创业空间</span>……<span class="highlight-gold">以制度善意回应每一位奋斗者的期待，远道而来的人，才能把异乡当故乡。</span></p>
+
+      <p><span class="highlight-green">孕育“六小龙”的浙江杭州，则为包容写下另一重注脚。</span></p>
+
+      <p>以<span class="highlight-blue">“有求必应、无事不扰”的服务优化营商环境</span>，以<span class="highlight-gold">“包容十年不鸣，静待一鸣惊人”的定力耐心“陪跑”</span>……让年轻人敢去做<span class="highlight-blue">“年轻的事业”</span>。</p>
+
+      <p>这也说明，城市的包容心，<span class="highlight-purple">不仅在于对创新人才的支持，还在于对创新失败的宽容和面向长远的从容</span>。一座城市，理应有这样的清醒：<span class="highlight-blue">要以产业升级不断拓宽青年发展赛道、扩容成长空间</span>，<span class="highlight-purple">而不是盲目追逐一时的产业风口</span>。</p>
+
+      <div class="sub-thesis">【分论点二】产业实力决定岗位的质量与增量，治理能力则决定生活的品质与温度。</div>
+
+      <p><span class="highlight-gold">青年既是推动发展的生力军，也是美好生活的追求者。</span></p>
+
+      <p><span class="highlight-purple">如果说，一座城的产业实力决定岗位的质量与增量，那么，治理能力则决定生活的品质与温度。</span></p>
+
+      <p>北京修建<span class="highlight-green">回龙观至上地的自行车专用路</span>，沿途四季有景，年轻人上下班的路，也是一段穿越“城市森林”的旅程。在浙江舟山，<span class="highlight-green">夜校课程持续迭代</span>，烘焙、篆刻、吉他、古琴等课程常常一课难求，“白天上班、晚上学艺”成为越来越多年轻人新的生活方式。<span class="highlight-blue">以精细化治理回应青年所需所盼</span>，<span class="highlight-gold">城市才能既有奔涌向上的活力，又有抚慰人心的温度。</span></p>
+
+      <div class="sub-thesis">【分论点三】统筹生产、生活、生态三大布局，以宜业、宜居、宜乐、宜游的良好环境夯实城市吸引青年、成就青年的根基。</div>
+
+      <p>人的全面发展，既需要物质生活的改善，也需要精神生活的充实。<span class="highlight-blue">宜业、宜居、宜乐、宜游</span>的良好环境，是城市<span class="highlight-gold">“磁吸力”</span>的重要构成。</p>
+
+      <p>比如，四川成都不仅有积厚成势的科创实力，还有<span class="highlight-green">“300米见绿、500米见园”</span>的公园城市底色；安徽合肥以<span class="highlight-blue">“科里科气”</span>的创新红利，不断缩短<span class="highlight-green">“从0到1”</span>的创新距离，也以丰富的阅读空间，回应年轻人的精神需求。</p>
+
+      <p><span class="highlight-blue">统筹生产、生活、生态三大布局</span>，使产业发展、空间优化、设施完善共同服务于人的发展，<span class="highlight-gold">方能持续夯实城市吸引青年、成就青年的根基。</span></p>
+
+      <p>说到底，<span class="highlight-purple">城与人的互动，是一个双向奔赴、彼此成就的过程。</span>年轻人是影响城市发展的重要因子，<span class="highlight-gold">年轻人的创造力汇聚起来，就是一座城市面向未来最深厚的底气。</span></p>
+
+      <p><span class="highlight-gold">“近者悦，远者来。”把生活于此的人照顾好，是一座城市递给远方来客最好的名片。</span><span class="highlight-purple">城市之间最有价值的竞争，是比拼在增进人民福祉中积蓄发展后劲。</span>从这个角度来说，<span class="highlight-gold">人的成长进步，是城市最宝贵的动力，也是城市发展最值得珍视的成果。</span></p>
+
+      <p class="byline">（人民日报2026年12月3日 第05版 · 人民时评）</p>
+    </div>
+
+    <!-- ④申论金句素材 -->
+    <div class="section-title">④ 申论金句素材</div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·破题</span>
+      <p><b>选择一座城，年轻人最看重什么？一项近期调查显示，约六成受访青年希望生活便捷、能兼顾事业与生活，超七成看重城市包容性强、不排外。</b>——设问加数据开篇，写‘青年发展／城市吸引力’的破题范式，可直接套用。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·总论点</span>
+      <p><b>城市的核心是人。让更多年轻人安身、安心、实现抱负，一座城才能成为他们的“人生主场”。</b>——写‘人民城市／以人为核心’的总领金句，简短有力，适合作开头点题或分论点。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·机遇</span>
+      <p><b>年轻人需要的是优质的岗位、丰富的机会，是与一座城市共成长的“机遇红利”，是把自己的努力兑现成美好生活的可能性。</b>——写‘就业创业／城市机遇’的规范表述，三组排比层层递进。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·包容</span>
+      <p><b>“来了就是深圳人”，开放包容的城市精神，温暖了多少来这闯荡的年轻人。</b>——写‘开放包容／城市精神’的形象金句，以一句话立住城市气质。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·制度</span>
+      <p><b>以制度善意回应每一位奋斗者的期待，远道而来的人，才能把异乡当故乡。</b>——写‘制度保障／人才服务’的对策金句，把举措升华为情感认同。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·耐心</span>
+      <p><b>以“包容十年不鸣，静待一鸣惊人”的定力耐心“陪跑”，让年轻人敢去做“年轻的事业”。</b>——写‘长期主义／创新生态’的辩证金句，适合论证容错与耐心。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·辩证</span>
+      <p><b>城市的包容心，不仅在于对创新人才的支持，还在于对创新失败的宽容和面向长远的从容。</b>——写‘包容失败／面向长远’的辩证金句，可用于综合分析深层剖析。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·治理</span>
+      <p><b>以精细化治理回应青年所需所盼，城市才能既有奔涌向上的活力，又有抚慰人心的温度。</b>——写‘精细化治理／城市温度’的对策加效果金句，‘活力+温度’对仗工整。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·三生</span>
+      <p><b>统筹生产、生活、生态三大布局，使产业发展、空间优化、设施完善共同服务于人的发展，方能持续夯实城市吸引青年、成就青年的根基。</b>——写‘三生融合／系统观念’的规范金句，适合作分论点收束。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·双向</span>
+      <p><b>城与人的互动，是一个双向奔赴、彼此成就的过程。年轻人的创造力汇聚起来，就是一座城市面向未来最深厚的底气。</b>——写‘城市与人／人才红利’的升华金句，适合作结尾段。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·收束</span>
+      <p><b>“近者悦，远者来。”城市之间最有价值的竞争，是比拼在增进人民福祉中积蓄发展后劲。</b>——写‘城市竞争／民生福祉’的收束金句，引古语立论、反常识拔高。</p>
+    </div>
+
+    <!-- ⑤写作迁移应用 -->
+    <div class="section-title">⑤ 写作迁移应用</div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移一·议论文结构</span>
+      <p>学“总—分三—总”框架：设问加数据破题，三个分论点“拓机遇—优治理—强生态”由发展机会到生活品质再到空间格局层层递进，末段以“双向奔赴”升华，适用于“人民城市／青年发展”类作文。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移二·案例铺排</span>
+      <p>学深圳、杭州、北京、舟山、成都、合肥六城案例的排布：每个分论点配两个不同城市、不同侧面的事例，既有产业机遇又有生活细节，避免同质化堆砌，申论作文可照此“一分论点两案例”展开。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移三·辩证段落</span>
+      <p>学“不仅在于对创新人才的支持，还在于对创新失败的宽容和面向长远的从容”“盲目追逐一时的产业风口”的正反对照写法，先破后立，使论证具备思辨张力。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移四·综合分析</span>
+      <p>学“表层—深层”提炼法：表层是青年对岗位、安居、夜校、公园的期待，深层是城市发展从“拼产业”转向“人的全面发展”，城市竞争的本质是比拼增进人民福祉中积蓄的后劲。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移五·金句迁移</span>
+      <p>“城市的核心是人”可作总领；“以精细化治理回应青年所需所盼，城市才能既有奔涌向上的活力，又有抚慰人心的温度”可作治理段总括；“近者悦，远者来”可作结尾升华。</p>
+    </div>
+
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 归纳概括题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">给定资料介绍了「一座城何以成为“人生主场”」的相关实践。请概括其在工作中的主要做法与成效。（要求：全面、准确、有条理，不超过250字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">一是年轻人需要的是优质岗位与丰富机会，是一座城市以开放包容和制度善意拓宽成长的“机遇红利”。<br>二是产业实力决定岗位的质量与增量，治理能力则决定生活的品质与温度。<br>三是统筹生产、生活、生态三大布局，以宜业、宜居、宜乐、宜游的良好环境夯实城市吸引青年、成就青年的根基。</span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 综合分析题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">给定资料中强调「让更多年轻人安身、安心、实现抱负，一座城才能成为他们的“人生主场”——城市的核心是人，城市怎样对待青年，关系着无数人的生活，也影响着自身的未来；以制度善意与精细化治理回应青年所需所盼，在城与人双向奔赴、彼此成就中积蓄发展后劲。」。请谈谈你对这一观点的理解。（要求：观点明确，分析透彻，不超过300字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">一是年轻人需要的是优质岗位与丰富机会，是一座城市以开放包容和制度善意拓宽成长的“机遇红利”。<br>二是产业实力决定岗位的质量与增量，治理能力则决定生活的品质与温度。<br>三是统筹生产、生活、生态三大布局，以宜业、宜居、宜乐、宜游的良好环境夯实城市吸引青年、成就青年的根基。<br>综上，唯有统筹兼顾、系统施策，方能行稳致远。<br>可迁移金句：选择一座城，年轻人最看重什么？一项近期调查显示，约六成受访青年希望生活便捷、能兼顾事业与生活，超七成看重城市包容性强、不排外</span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 对策建议题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">针对「一座城何以成为“人生主场”」推进中的难点，请提出切实可行的解决措施。（要求：对策具体、条理清晰，不超过300字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">一是以开放包容的城市精神接纳青年。<br>二是以制度善意降低安居创业成本。<br>三是以精细化治理回应青年生活需求。<br>四是统筹生产生活生态布局夯实发展根基。<br>通过系统施策、久久为功，推动各项工作落地见效。<br>可迁移金句：选择一座城，年轻人最看重什么？一项近期调查显示，约六成受访青年希望生活便捷、能兼顾事业与生活，超七成看重城市包容性强、不排外</span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 公文写作题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">假如你是相关单位工作人员，请根据给定资料，撰写一份《关于一座城何以成为“人生主场”的决定》（要求：格式规范、内容完整，不超过400字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text"><span style="display:block;text-align:center;font-weight:bold;font-size:1.1em;margin-bottom:14px;">关于一座城何以成为“人生主场”的决定</span><span style="display:block;margin-bottom:8px;">各相关单位（或广大市民朋友）：</span><span style="display:block;text-indent:2em;margin-bottom:6px;">为扎实推进一座城何以成为“人生主场”，现就有关事项告知如下：</span><span style="display:block;text-indent:2em;margin-bottom:6px;">一、年轻人需要的是优质岗位与丰富机会，是一座城市以开放包容和制度善意拓宽成长的“机遇红利”。</span><span style="display:block;text-indent:2em;margin-bottom:6px;">二、产业实力决定岗位的质量与增量，治理能力则决定生活的品质与温度。</span><span style="display:block;text-indent:2em;margin-bottom:6px;">三、统筹生产、生活、生态三大布局，以宜业、宜居、宜乐、宜游的良好环境夯实城市吸引青年、成就青年的根基。</span><span style="display:block;text-indent:2em;margin-bottom:6px;">请各单位高度重视、抓好落实，共同推动工作取得实效。</span><span style="display:block;text-align:right;margin-top:18px;">XX单位<br>2026年X月X日</span><span style="display:block;margin-top:14px;color:#5b6b7a;font-size:.92em;">可迁移金句：选择一座城，年轻人最看重什么？一项近期调查显示，约六成受访青年希望生活便捷、能兼顾事业与生活，超七成看重城市包容性强、不排外</span></span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 大作文论证题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">请结合给定资料，以「一座城何以成为“人生主场”」为主题，写一篇议论文。（要求：观点鲜明，论据充实，1000字左右）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">标题：一座城何以成为“人生主场”<br><br>时代之问，呼唤破题之策。一座城何以成为“人生主场”，是发展所需，也是民心所向。可从三个维度展开：年轻人需要的是优质岗位与丰富机会，是一座城市以开放包容和制度善意拓宽成长的“机遇红利”、产业实力决定岗位的质量与增量，治理能力则决定生活的品质与温度、统筹生产、生活、生态三大布局，以宜业、宜居、宜乐、宜游的良好环境夯实城市吸引青年、成就青年的根基。<br><br>分论点一：年轻人需要的是优质岗位与丰富机会，是一座城市以开放包容和制度善意拓宽成长的“机遇红利”。方向对了，路再远也能抵达。选择一座城，年轻人最看重什么？一项近期调查显示，约六成受访青年希望生活便捷、能兼顾事业与生活，超七成看重城市包容性强、不排外。<br><br>分论点二：产业实力决定岗位的质量与增量，治理能力则决定生活的品质与温度。方法对了，事再难也能办成。城市的核心是人。让更多年轻人安身、安心、实现抱负，一座城才能成为他们的“人生主场”。<br><br>分论点三：统筹生产、生活、生态三大布局，以宜业、宜居、宜乐、宜游的良好环境夯实城市吸引青年、成就青年的根基。行百里者半九十。年轻人需要的是优质的岗位、丰富的机会，是与一座城市共成长的“机遇红利”，是把自己的努力兑现成美好生活的可能性。保持定力、持续用力，方能把蓝图变为现实。<br><br>行而不辍，未来可期。一座城何以成为“人生主场”是一场接力跑，每一棒都要跑出好成绩。让我们干在实处、走在前列，交出无愧于时代的答卷。</span></div>
+      </div>
+
+    <div class="footer">📌 本文精读由人民日报评论原文整理，仅供申论备考积累使用 · 2026-12-03</div>
+  </div>
+</div>
+
+<script>
+(function(){
+  function bindFx(){
+    var btns = document.querySelectorAll('.fx-toggle');
+    for(var i=0;i<btns.length;i++){
+      var btn = btns[i];
+      if(btn.getAttribute('data-fxbound')) continue;
+      btn.setAttribute('data-fxbound','1');
+      btn.addEventListener('click', function(){
+        var ans = this.nextElementSibling;
+        if(ans && ans.className && ans.className.indexOf('fx-answer')>-1){
+          var on = ans.classList.toggle('show');
+          this.textContent = on ? '🙈 收起参考答案' : '👀 显示参考答案（先自己写一遍）';
+        }
+      });
+    }
+  }
+  if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', bindFx); }
+  else { bindFx(); }
+})();
+</script>
+
+</body>
+</html>
