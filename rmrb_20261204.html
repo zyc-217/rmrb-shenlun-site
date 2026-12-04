@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>人民日报评论精读 | 规划时间  追赶时间</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: #f5f6f7;
+    color: #333;
+    line-height: 1.8;
+    padding: 10px;
+  }
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    overflow: hidden;
+  }
+  .header {
+    background: linear-gradient(135deg, #c41e3a 0%, #8b0000 100%);
+    color: #fff;
+    padding: 20px 24px;
+    text-align: center;
+  }
+  .header .tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    margin-bottom: 10px;
+  }
+  .header h1 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    line-height: 1.45;
+  }
+  .header .meta {
+    font-size: 13px;
+    opacity: 0.9;
+    margin-top: 6px;
+  }
+  .content {
+    padding: 18px 22px;
+  }
+  .section-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #c41e3a;
+    margin: 18px 0 9px 0;
+    padding-left: 12px;
+    border-left: 4px solid #c41e3a;
+  }
+  .article-body {
+    font-size: 14.5px;
+    line-height: 1.78;
+    text-align: justify;
+  }
+  .article-body p {
+    margin-bottom: 9px;
+    text-indent: 2em;
+  }
+  /* 总论点 */
+  .thesis {
+    background: #fff5f5;
+    border: 1px solid #ffcdd2;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 11px 0;
+    font-weight: 700;
+    color: #8b0000;
+    text-indent: 0 !important;
+  }
+  /* 分论点 */
+  .sub-thesis {
+    background: #f0f7ff;
+    border-left: 4px solid #1976d2;
+    padding: 11px 15px;
+    margin: 11px 0;
+    font-weight: 700;
+    color: #0d47a1;
+    text-indent: 0 !important;
+  }
+  /* 亮点标注 */
+  .highlight-gold {
+    background: linear-gradient(transparent 60%, #ffe082 60%);
+    font-weight: 600;
+  }
+  .highlight-blue {
+    background: linear-gradient(transparent 60%, #90caf9 60%);
+    color: #1565c0;
+    font-weight: 600;
+  }
+  .highlight-green {
+    background: linear-gradient(transparent 60%, #a5d6a7 60%);
+    color: #2e7d32;
+    font-weight: 600;
+  }
+  .highlight-purple {
+    background: linear-gradient(transparent 60%, #ce93d8 60%);
+    color: #6a1b9a;
+    font-weight: 600;
+  }
+  /* 分析模块 */
+  .analysis-box {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 12px;
+  }
+  .analysis-box h3 {
+    font-size: 15px;
+    color: #333;
+    margin-bottom: 10px;
+  }
+  .analysis-item {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 8px;
+    align-items: flex-start;
+  }
+  .analysis-item .label {
+    background: #c41e3a;
+    color: #fff;
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+    margin-top: 3px;
+  }
+  .analysis-item .label.blue { background: #1976d2; }
+  .analysis-item .text {
+    flex: 1;
+    font-size: 13.5px;
+    color: #555;
+    line-height: 1.72;
+  }
+  /* 考点标签 */
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0;
+  }
+  .tag-item {
+    background: #e8f5e9;
+    color: #2e7d32;
+    font-size: 13px;
+    padding: 4px 12px;
+    border-radius: 16px;
+    border: 1px solid #a5d6a7;
+  }
+  /* 图例 */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 10px 0;
+    padding: 11px;
+    background: #fafafa;
+    border-radius: 8px;
+    font-size: 13px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .legend-color {
+    width: 24px;
+    height: 12px;
+    border-radius: 2px;
+  }
+  .gold { background: #ffe082; }
+  .blue { background: #90caf9; }
+  .green { background: #a5d6a7; }
+  .purple { background: #ce93d8; }
+  .legend-box { background: #fff5f5; border: 1px solid #ffcdd2; }
+  .legend-sub { background: #f0f7ff; border-left: 3px solid #1976d2; }
+  /* 素材卡片 */
+  .material-card {
+    background: #fff8e1;
+    border: 1px solid #ffcc80;
+    border-radius: 8px;
+    padding: 11px 15px;
+    margin: 8px 0;
+  }
+  .material-card .tag-shenlun {
+    display: inline-block;
+    background: #ff9800;
+    color: #fff;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+  .material-card p {
+    font-size: 14.5px;
+    color: #5d4037;
+    margin: 0;
+    text-indent: 0 !important;
+    line-height: 1.72;
+  }
+  /* 写作迁移 */
+  .migration-card {
+    background: #e3f2fd;
+    border-left: 4px solid #1976d2;
+    border-radius: 8px;
+    padding: 11px 15px;
+    margin: 8px 0;
+  }
+  .migration-card .tag-mig {
+    display: inline-block;
+    background: #1976d2;
+    color: #fff;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+  .migration-card p {
+    font-size: 13.5px;
+    color: #0d47a1;
+    margin: 0;
+    text-indent: 0 !important;
+    line-height: 1.72;
+  }
+  .footer {
+    text-align: center;
+    padding: 14px;
+    font-size: 12px;
+    color: #999;
+    border-top: 1px solid #eee;
+  }
+  .speaker { color: #8b0000; font-weight: 600; }
+  .byline { text-align: right; font-size: 13px; color: #888; text-indent: 0 !important; margin-top: 4px; }
+
+  /* 真题自测：答案隐藏 + 展开按钮 */
+  .fx-toggle{display:inline-block;margin:10px 0 4px;padding:7px 15px;background:#c41e3a;color:#fff;border:none;border-radius:9px;font-size:13px;cursor:pointer;}
+  .fx-toggle:hover{background:#a01830;}
+  .fx-answer{display:none;}
+  .fx-answer.show{display:block;}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="tag">📰 人民日报评论精读</div>
+    <h1>规划时间  追赶时间</h1>
+    <div class="meta">人民日报·评论员观察 | 科学规划·高效执行·制度优势·实干精神·长期主义·系统观念·辩证思维 | 2026年12月4日 | 第05版</div>
+    <div class="meta" style="margin-top:4px;">主题：科学规划／高效执行／制度优势／实干精神／系统观念／长期主义／战略定力／高质量发展／确定性／辩证思维／一张蓝图绘到底／动态迭代</div>
+  </div>
+
+  <div class="content">
+    <!-- ①申论考点标签 -->
+    <div class="section-title">① 申论考点标签</div>
+    <div class="tag-list">
+      <span class="tag-item">科学规划</span>
+      <span class="tag-item">高效执行</span>
+      <span class="tag-item">制度优势</span>
+      <span class="tag-item">实干精神</span>
+      <span class="tag-item">系统观念</span>
+      <span class="tag-item">长期主义</span>
+      <span class="tag-item">战略定力</span>
+      <span class="tag-item">高质量发展</span>
+      <span class="tag-item">确定性</span>
+      <span class="tag-item">辩证思维</span>
+      <span class="tag-item">一张蓝图绘到底</span>
+      <span class="tag-item">接力棒</span>
+      <span class="tag-item">动态迭代</span>
+      <span class="tag-item">方法论</span>
+      <span class="tag-item">只争朝夕</span>
+      <span class="tag-item">精准响应目标</span>
+      <span class="tag-item">发展连续性</span>
+      <span class="tag-item">久久为功</span>
+    </div>
+    <div class="analysis-box" style="margin-top:10px;">
+      <h3>🎯 高频命题角度提示</h3>
+        <div class="analysis-item"><span class="label">议论文</span><span class="text">适配“<b>科学决策／执行力／实干精神／长期主义／系统观念</b>”等主题；本文以“多元方程—换元法”设喻破题，用“规划意识—行动力—方法路径”三层递进拆解中国发展逻辑，末段以“时间棋局”升华，是写“谋与干／规划与落实”类作文的高分结构。</span></div>
+        <div class="analysis-item"><span class="label blue">综合分析题</span><span class="text">可提炼“<b>既在规划时间，又在追赶时间</b>”的内涵——表层是科学谋划与高效执行的辩证统一，深层是把不确定性换算成确定性、把长期换算成当下、把愿景换算成路径的发展方法论，要求在战略上保持定力、在战术上精心运筹。</span></div>
+        <div class="analysis-item"><span class="label blue">归纳概括题</span><span class="text">可要求概括“中国发展之所以能保持连续性与高效能的做法”：以科学规划锚定方向、以高效执行把蓝图化为施工图、以得当方法实现长期主义与短期突破的辩证统一。</span></div>
+        <div class="analysis-item"><span class="label blue">对策题</span><span class="text">可直接提炼以下对策：<b>以科学谋划锚定发展方向</b>／<b>以高效执行推动蓝图落地</b>／<b>以动态迭代优化方法路径</b>／<b>以担当作为汇聚发展合力</b>。</span></div>
+        <div class="analysis-item"><span class="label blue">公文写作</span><span class="text">（发言稿／倡议书）可作“一张蓝图绘到底”主题的经验交流发言稿，或“只争朝夕抓落实”倡议书，介绍科学谋划、高效执行、方法迭代三方面做法。</span></div>
+    </div>
+
+    <!-- ②文章结构拆解 -->
+    <div class="section-title">② 文章结构拆解</div>
+    <div class="analysis-box">
+      <h3>🧩 文章骨架（总—分三：规划意识／行动力／方法路径—总）</h3>
+        <div class="analysis-item"><span class="label">总领</span><span class="text">以外企高管在中国开展业务的讨论破题，列举“行动速度令人惊叹”“从预期结果反向推导”“朝着目标前进”三种观察，引出中国发展的关键逻辑（第1—3段）。</span></div>
+        <div class="analysis-item"><span class="label">引入</span><span class="text">设喻亮出总论点：推动发展如破解“多元方程”，实现高质量发展要用好“换元法”，把不确定性换算成确定性、把长期换算成当下、把愿景换算成路径，需要科学规划、高效执行、步步推进（第4段）。</span></div>
+        <div class="analysis-item"><span class="label blue">分论一</span><span class="text"><b>强烈的规划意识，源于对发展规律的科学把握、对目标任务的系统谋划</b>（厦门战略、浙江“八八战略”、“一五”到“十四五”、“十五五”规划纲要；第5—9段、前接分论点色块）。</span></div>
+        <div class="analysis-item"><span class="label blue">分论二</span><span class="text"><b>高效的行动力，彰显将蓝图化为现实的制度优势与实干精神</b>（深圳40多年巨变、高铁网络与5G基站、“最多跑一次”“高效办成一件事”、干部群众担当作为；第10—13段、前接分论点色块）。</span></div>
+        <div class="analysis-item"><span class="label blue">分论三</span><span class="text"><b>合理的方法路径，实现长期主义与短期突破的辩证统一</b>（新能源汽车20多年坚持、产销量连续11年居全球首位；第14—15段、前接分论点色块）。</span></div>
+        <div class="analysis-item"><span class="label blue">收束</span><span class="text">“日拱一卒，功不唐捐”收束，指出发展是动态迭代过程，要在“时间棋局”中踏准时势节拍、踏好自己节奏，既规划时间又追赶时间（第16—18段）。</span></div>
+        <div class="analysis-item"><span class="label blue">写作技法</span><span class="text">全文“总—分三—总”：以“多元方程／换元法”比喻开篇、以三个“源于／彰显／实现”同构句式领起分论点、以中外案例与权威数据支撑、末段以“时间棋局”辩证升华，结构整饬、逻辑清晰。</span></div>
+    </div>
+
+    <!-- ③原文精读 -->
+    <div class="section-title">③ 原文精读</div>
+    <div class="legend">
+      <div class="legend-item"><span class="legend-color legend-box"></span>总论点色块</div>
+      <div class="legend-item"><span class="legend-color legend-sub"></span>分论点色块</div>
+      <div class="legend-item"><span class="legend-color gold"></span>金色=金句/名言</div>
+      <div class="legend-item"><span class="legend-color blue"></span>蓝色=规范表述/政策术语</div>
+      <div class="legend-item"><span class="legend-color green"></span>绿色=数据/事实论据</div>
+      <div class="legend-item"><span class="legend-color purple"></span>紫色=辩证关系/哲理</div>
+    </div>
+
+    <div class="article-body">
+      <div class="thesis">【总论点】实现高质量发展，恰要用好“<span class="highlight-blue">换元法</span>”——把<span class="highlight-purple">不确定性换算成确定性，把长期换算成当下，把愿景换算成路径</span>；以<span class="highlight-blue">科学规划、高效执行、步步推进</span>，在“规划时间”与“追赶时间”中踏准时势节拍、踏好自己节奏。</div>
+
+      <p><span class="highlight-blue">以得当之法促发展</span>，让每一步都走在通向目标的正确道路上，不仅能<span class="highlight-blue">精准响应发展目标</span>，而且能在发展过程中产生<span class="highlight-purple">穿越周期的力量</span></p>
+
+      <p>在中国开展业务，有何感受？近来，有外企和外国机构高管展开了讨论。</p>
+
+      <p>有人说，中国企业“行动速度令人惊叹”；有人看到企业做规划时，“<span class="highlight-blue">善于从预期结果出发进行反向推导</span>”；有人欣赏企业确定目标后，坚定“朝着它前进”……</p>
+
+      <p>不同观察，映照出中国发展的关键逻辑。如果把推动发展比作破解“<span class="highlight-purple">多元方程</span>”，实现<span class="highlight-blue">高质量发展</span>，恰要用好“<span class="highlight-blue">换元法</span>”，即把<span class="highlight-purple">不确定性换算成确定性，把长期换算成当下，把愿景换算成路径</span>。这需要<span class="highlight-blue">科学规划、高效执行、步步推进</span>。</p>
+
+      <div class="sub-thesis">【分论点一】强烈的规划意识，源于对发展规律的科学把握、对目标任务的系统谋划。</div>
+
+      <p>福建厦门，得益于《1985年—2000年厦门经济社会发展战略》，经过一批批人接续奋斗，从海防小城发展成<span class="highlight-green">高素质高颜值现代化国际化城市</span>。</p>
+
+      <p>浙江，正是有了“<span class="highlight-blue">八八战略</span>”，才得以实现深层次蝶变，在<span class="highlight-blue">共同富裕</span>和中国式现代化进程中示范先行。</p>
+
+      <p>从一市到一省，再到一国，中国的发展是<span class="highlight-blue">有规划、有蓝图的系统工程</span>。从“<span class="highlight-green">一五</span>”到“<span class="highlight-green">十四五</span>”，一以贯之的主题是把我国建设成为社会主义现代化国家。“十五五”规划纲要设置<span class="highlight-green">20项主要指标</span>、明确<span class="highlight-green">109项重大工程</span>，我们进一步握紧了“接力棒”。这能确保中长期规划在动态实施、衔接落实中真正见效。</p>
+
+      <p>习近平总书记强调：“<span class="highlight-gold">对长期任务，要保持战略定力和耐心，坚持一张蓝图绘到底，滴水穿石，久久为功。</span>”规划蓝图带来的<span class="highlight-purple">确定性</span>，让我们的事业始终保持连续性，也让中外投资者“感到很踏实”。</p>
+
+      <div class="sub-thesis">【分论点二】高效的行动力，彰显将蓝图化为现实的制度优势与实干精神。</div>
+
+      <p>不久前，全世界聚焦广东深圳，感叹小渔村的<span class="highlight-green">40多年巨变</span>。从“<span class="highlight-blue">效率就是生命</span>”，到“<span class="highlight-gold">跑起来、抢时间、争一流</span>”，深圳用扎实作为，诠释<span class="highlight-gold">坐不住的紧迫感、慢不得的危机感、等不起的责任感</span>，为推动高质量发展吹响嘹亮号角。</p>
+
+      <p>规划图确定之后要化为<span class="highlight-blue">施工图</span>，确定目标、细化任务、调动资源，不负时光抓紧干。从<span class="highlight-green">高铁网络纵横神州</span>到<span class="highlight-green">5G基站遍布城乡</span>，从“<span class="highlight-blue">最多跑一次</span>”到“<span class="highlight-blue">高效办成一件事</span>”，无不体现着雷厉风行、高质高效。</p>
+
+      <p>行有所向、干有所成，离不开<span class="highlight-blue">一张蓝图绘到底的制度优势</span>，也源于干部群众的担当作为。<span class="highlight-gold">企业家敢闯敢干、科研人员潜心攻关、产业工人精益求精、党员干部靠前服务</span>，越是展现出行动能力，越能激发十足干劲，一股股来自各方的活力就越能汇聚成推动发展的强大动力。</p>
+
+      <div class="sub-thesis">【分论点三】合理的方法路径，实现长期主义与短期突破的辩证统一。</div>
+
+      <p>不妨看看新能源汽车的发展。“十五”国家“<span class="highlight-blue">863</span>”计划电动汽车重大专项立项，<span class="highlight-green">2012年</span>出台产业发展规划，<span class="highlight-green">2020年</span>发布面向<span class="highlight-green">2035年</span>的新规划……20多年间，面对油价涨跌、技术瓶颈，赛道突围的方向、自主创新的主线不曾改变。如今，从材料创新到系统集成，从电芯到整车，中国新能源汽车打通完整技术链条，<span class="highlight-green">产销量连续11年居全球首位</span>。</p>
+
+      <p><span class="highlight-gold">日拱一卒，功不唐捐。</span>以得当之法促发展，让每一步都走在通向目标的正确道路上，不仅能精准响应发展目标，而且能在发展过程中产生穿越周期的力量。</p>
+
+      <p>有规划方向、落地行动、方法抓手，并不意味着推动发展是简单的线性递进，事实上，这是<span class="highlight-purple">动态迭代的过程</span>。在系统谋划中，把<span class="highlight-blue">宏观目标拆解为微观任务</span>；在高效执行中，用<span class="highlight-blue">扎实进展支撑长远目标</span>；在遇到新情况时，经由<span class="highlight-blue">评估反馈后优化方案、调整路径</span>。由此，不断增强发展的<span class="highlight-blue">确定性和可持续性</span>，让人更能深刻体会“<span class="highlight-purple">在战略上保持定力，在战术上精心运筹</span>”的智慧。</p>
+
+      <p>有外企高管感叹，从提出新想法到投入生产，中国所需的时间比世界上任何其他地方都要短。的确，我们既在<span class="highlight-gold">规划时间</span>，又在<span class="highlight-gold">追赶时间</span>。始终坚定目标、科学布局、高效执行，在“<span class="highlight-purple">时间棋局</span>”中踏准时势节拍、踏好自己节奏，定能攀上更高的山峰。</p>
+
+      <p class="byline">（人民日报2026年12月4日 第05版 · 评论员观察）</p>
+    </div>
+
+    <!-- ④申论金句素材 -->
+    <div class="section-title">④ 申论金句素材</div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·总论点</span>
+      <p><b>如果把推动发展比作破解“多元方程”，实现高质量发展，恰要用好“换元法”，即把不确定性换算成确定性，把长期换算成当下，把愿景换算成路径。</b>——写‘科学决策／发展方法论’的设喻金句，把抽象逻辑具象化，可作开头点题。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·定力</span>
+      <p><b>对长期任务，要保持战略定力和耐心，坚持一张蓝图绘到底，滴水穿石，久久为功。</b>——总书记语，写‘长期主义／战略定力’的权威金句，适合作分论点或结尾升华。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·确定性</span>
+      <p><b>规划蓝图带来的确定性，让我们的事业始终保持连续性，也让中外投资者“感到很踏实”。</b>——写‘科学规划／发展环境’的规范金句，把规划价值落到连续性与信心。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·紧迫感</span>
+      <p><b>从“效率就是生命”，到“跑起来、抢时间、争一流”，深圳用扎实作为，诠释坐不住的紧迫感、慢不得的危机感、等不起的责任感。</b>——写‘实干精神／只争朝夕’的排比金句，三种“感”层层递进，可直接套用。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·施工图</span>
+      <p><b>规划图确定之后要化为施工图，确定目标、细化任务、调动资源，不负时光抓紧干。</b>——写‘抓落实／高效执行’的对策金句，把“规划图—施工图”对举，形象有力。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·合力</span>
+      <p><b>企业家敢闯敢干、科研人员潜心攻关、产业工人精益求精、党员干部靠前服务，越是展现出行动能力，越能激发十足干劲。</b>——写‘各方合力／担当作为’的铺排金句，四类主体并列举措规范。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·辩证</span>
+      <p><b>合理的方法路径，实现长期主义与短期突破的辩证统一。</b>——写‘长期与短期／辩证思维’的短句金句，可作分论点标题。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·积累</span>
+      <p><b>日拱一卒，功不唐捐。</b>——写‘久久为功／积累’的古语金句，八字短促，适合作结尾点睛。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·迭代</span>
+      <p><b>在系统谋划中，把宏观目标拆解为微观任务；在高效执行中，用扎实进展支撑长远目标；在遇到新情况时，经由评估反馈后优化方案、调整路径。</b>——写‘动态迭代／系统观念’的三句式规范金句，适合作综合分析深层剖析。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·智慧</span>
+      <p><b>在战略上保持定力，在战术上精心运筹。</b>——写‘战略与战术／定力与运筹’的辩证金句，对仗工整，可作结尾升华。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·收束</span>
+      <p><b>我们既在规划时间，又在追赶时间。始终坚定目标、科学布局、高效执行，在“时间棋局”中踏准时势节拍、踏好自己节奏，定能攀上更高的山峰。</b>——写‘谋与干／时间主题’的收束金句，回扣标题、反常识拔高。</p>
+    </div>
+
+    <!-- ⑤写作迁移应用 -->
+    <div class="section-title">⑤ 写作迁移应用</div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移一·议论文结构</span>
+      <p>学“总—分三—总”框架：以“多元方程／换元法”设喻破题，三个分论点“规划意识—行动力—方法路径”按“谋—干—法”递进，末段以“时间棋局”辩证升华，适用于“规划与落实／科学决策／实干”类作文。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移二·分论点设计</span>
+      <p>套用“源于／彰显／实现”同构句式：规划意识源于科学把握、行动力彰显制度优势、方法路径实现辩证统一，构成“从何而来—如何呈现—达到何种效果”的递进论证链。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移三·辩证段落</span>
+      <p>学“不仅……事实上……”的先破后立：先说发展不是简单线性递进，再立“动态迭代过程”，并从系统谋划、高效执行、评估反馈三个环节展开，使论证具备思辨张力。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移四·综合分析</span>
+      <p>学“表层—深层”提炼法：表层是“规划时间”与“追赶时间”的谋与干，深层是把不确定性换算成确定性、把长期换算成当下的发展方法论，本质是战略定力与战术运筹的统一。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移五·金句迁移</span>
+      <p>“把不确定性换算成确定性”可作方法论段总括；“坐不住的紧迫感、慢不得的危机感、等不起的责任感”可作实干段排比；“在战略上保持定力，在战术上精心运筹”可作结尾升华。</p>
+    </div>
+
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 归纳概括题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">给定资料介绍了「规划时间  追赶时间」的相关实践。请概括其在工作中的主要做法与成效。（要求：全面、准确、有条理，不超过250字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">一是强烈的规划意识，源于对发展规律的科学把握、对目标任务的系统谋划。<br>二是高效的行动力，彰显将蓝图化为现实的制度优势与实干精神。<br>三是合理的方法路径，实现长期主义与短期突破的辩证统一。</span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 综合分析题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">给定资料中强调「实现高质量发展，恰要用好“换元法”——把不确定性换算成确定性，把长期换算成当下，把愿景换算成路径；以科学规划、高效执行、步步推进，在“规划时间”与“追赶时间”中踏准时势节拍、踏好自己节奏。」。请谈谈你对这一观点的理解。（要求：观点明确，分析透彻，不超过300字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">一是强烈的规划意识，源于对发展规律的科学把握、对目标任务的系统谋划。<br>二是高效的行动力，彰显将蓝图化为现实的制度优势与实干精神。<br>三是合理的方法路径，实现长期主义与短期突破的辩证统一。<br>综上，唯有统筹兼顾、系统施策，方能行稳致远。<br>可迁移金句：如果把推动发展比作破解“多元方程”，实现高质量发展，恰要用好“换元法”，即把不确定性换算成确定性，把长期换算成当下，把愿景换算成路径</span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 对策建议题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">针对「规划时间  追赶时间」推进中的难点，请提出切实可行的解决措施。（要求：对策具体、条理清晰，不超过300字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">一是以科学谋划锚定发展方向。<br>二是以高效执行推动蓝图落地。<br>三是以动态迭代优化方法路径。<br>四是以担当作为汇聚发展合力。<br>通过系统施策、久久为功，推动各项工作落地见效。<br>可迁移金句：如果把推动发展比作破解“多元方程”，实现高质量发展，恰要用好“换元法”，即把不确定性换算成确定性，把长期换算成当下，把愿景换算成路径</span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 公文写作题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">假如你是相关单位工作人员，请根据给定资料，撰写一份《关于规划时间  追赶时间的倡议书》（要求：格式规范、内容完整，不超过400字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text"><span style="display:block;text-align:center;font-weight:bold;font-size:1.1em;margin-bottom:14px;">关于规划时间  追赶时间的倡议书</span><span style="display:block;margin-bottom:8px;">各相关单位（或广大市民朋友）：</span><span style="display:block;text-indent:2em;margin-bottom:6px;">为扎实推进规划时间  追赶时间，现就有关事项告知如下：</span><span style="display:block;text-indent:2em;margin-bottom:6px;">一、强烈的规划意识，源于对发展规律的科学把握、对目标任务的系统谋划。</span><span style="display:block;text-indent:2em;margin-bottom:6px;">二、高效的行动力，彰显将蓝图化为现实的制度优势与实干精神。</span><span style="display:block;text-indent:2em;margin-bottom:6px;">三、合理的方法路径，实现长期主义与短期突破的辩证统一。</span><span style="display:block;text-indent:2em;margin-bottom:6px;">请各单位高度重视、抓好落实，共同推动工作取得实效。</span><span style="display:block;text-align:right;margin-top:18px;">XX单位<br>2026年X月X日</span><span style="display:block;margin-top:14px;color:#5b6b7a;font-size:.92em;">可迁移金句：如果把推动发展比作破解“多元方程”，实现高质量发展，恰要用好“换元法”，即把不确定性换算成确定性，把长期换算成当下，把愿景换算成路径</span></span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 大作文论证题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">请结合给定资料，以「规划时间  追赶时间」为主题，写一篇议论文。（要求：观点鲜明，论据充实，1000字左右）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">标题：规划时间  追赶时间<br><br>时代之问，呼唤破题之策。规划时间  追赶时间，是发展所需，也是民心所向。可从三个维度展开：强烈的规划意识，源于对发展规律的科学把握、对目标任务的系统谋划、高效的行动力，彰显将蓝图化为现实的制度优势与实干精神、合理的方法路径，实现长期主义与短期突破的辩证统一。<br><br>分论点一：强烈的规划意识，源于对发展规律的科学把握、对目标任务的系统谋划。方向对了，路再远也能抵达。如果把推动发展比作破解“多元方程”，实现高质量发展，恰要用好“换元法”，即把不确定性换算成确定性，把长期换算成当下，把愿景换算成路径。<br><br>分论点二：高效的行动力，彰显将蓝图化为现实的制度优势与实干精神。方法对了，事再难也能办成。对长期任务，要保持战略定力和耐心，坚持一张蓝图绘到底，滴水穿石，久久为功。<br><br>分论点三：合理的方法路径，实现长期主义与短期突破的辩证统一。行百里者半九十。规划蓝图带来的确定性，让我们的事业始终保持连续性，也让中外投资者“感到很踏实”。保持定力、持续用力，方能把蓝图变为现实。<br><br>行而不辍，未来可期。规划时间  追赶时间是一场接力跑，每一棒都要跑出好成绩。让我们干在实处、走在前列，交出无愧于时代的答卷。</span></div>
+      </div>
+
+    <div class="footer">📌 本文精读由人民日报评论原文整理，仅供申论备考积累使用 · 2026-12-04</div>
+  </div>
+</div>
+
+<script>
+(function(){
+  function bindFx(){
+    var btns = document.querySelectorAll('.fx-toggle');
+    for(var i=0;i<btns.length;i++){
+      var btn = btns[i];
+      if(btn.getAttribute('data-fxbound')) continue;
+      btn.setAttribute('data-fxbound','1');
+      btn.addEventListener('click', function(){
+        var ans = this.nextElementSibling;
+        if(ans && ans.className && ans.className.indexOf('fx-answer')>-1){
+          var on = ans.classList.toggle('show');
+          this.textContent = on ? '🙈 收起参考答案' : '👀 显示参考答案（先自己写一遍）';
+        }
+      });
+    }
+  }
+  if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', bindFx); }
+  else { bindFx(); }
+})();
+</script>
+
+</body>
+</html>
