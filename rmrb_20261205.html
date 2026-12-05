@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>人民日报评论精读 | 解题之中蕴新机</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: #f5f6f7;
+    color: #333;
+    line-height: 1.8;
+    padding: 10px;
+  }
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    overflow: hidden;
+  }
+  .header {
+    background: linear-gradient(135deg, #c41e3a 0%, #8b0000 100%);
+    color: #fff;
+    padding: 20px 24px;
+    text-align: center;
+  }
+  .header .tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    margin-bottom: 10px;
+  }
+  .header h1 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    line-height: 1.45;
+  }
+  .header .meta {
+    font-size: 13px;
+    opacity: 0.9;
+    margin-top: 6px;
+  }
+  .content {
+    padding: 18px 22px;
+  }
+  .section-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #c41e3a;
+    margin: 18px 0 9px 0;
+    padding-left: 12px;
+    border-left: 4px solid #c41e3a;
+  }
+  .article-body {
+    font-size: 14.5px;
+    line-height: 1.78;
+    text-align: justify;
+  }
+  .article-body p {
+    margin-bottom: 9px;
+    text-indent: 2em;
+  }
+  /* 总论点 */
+  .thesis {
+    background: #fff5f5;
+    border: 1px solid #ffcdd2;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 11px 0;
+    font-weight: 700;
+    color: #8b0000;
+    text-indent: 0 !important;
+  }
+  /* 分论点 */
+  .sub-thesis {
+    background: #f0f7ff;
+    border-left: 4px solid #1976d2;
+    padding: 11px 15px;
+    margin: 11px 0;
+    font-weight: 700;
+    color: #0d47a1;
+    text-indent: 0 !important;
+  }
+  /* 亮点标注 */
+  .highlight-gold {
+    background: linear-gradient(transparent 60%, #ffe082 60%);
+    font-weight: 600;
+  }
+  .highlight-blue {
+    background: linear-gradient(transparent 60%, #90caf9 60%);
+    color: #1565c0;
+    font-weight: 600;
+  }
+  .highlight-green {
+    background: linear-gradient(transparent 60%, #a5d6a7 60%);
+    color: #2e7d32;
+    font-weight: 600;
+  }
+  .highlight-purple {
+    background: linear-gradient(transparent 60%, #ce93d8 60%);
+    color: #6a1b9a;
+    font-weight: 600;
+  }
+  /* 分析模块 */
+  .analysis-box {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 12px;
+  }
+  .analysis-box h3 {
+    font-size: 15px;
+    color: #333;
+    margin-bottom: 10px;
+  }
+  .analysis-item {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 8px;
+    align-items: flex-start;
+  }
+  .analysis-item .label {
+    background: #c41e3a;
+    color: #fff;
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+    margin-top: 3px;
+  }
+  .analysis-item .label.blue { background: #1976d2; }
+  .analysis-item .text {
+    flex: 1;
+    font-size: 13.5px;
+    color: #555;
+    line-height: 1.72;
+  }
+  /* 考点标签 */
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0;
+  }
+  .tag-item {
+    background: #e8f5e9;
+    color: #2e7d32;
+    font-size: 13px;
+    padding: 4px 12px;
+    border-radius: 16px;
+    border: 1px solid #a5d6a7;
+  }
+  /* 图例 */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 10px 0;
+    padding: 11px;
+    background: #fafafa;
+    border-radius: 8px;
+    font-size: 13px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .legend-color {
+    width: 24px;
+    height: 12px;
+    border-radius: 2px;
+  }
+  .gold { background: #ffe082; }
+  .blue { background: #90caf9; }
+  .green { background: #a5d6a7; }
+  .purple { background: #ce93d8; }
+  .legend-box { background: #fff5f5; border: 1px solid #ffcdd2; }
+  .legend-sub { background: #f0f7ff; border-left: 3px solid #1976d2; }
+  /* 素材卡片 */
+  .material-card {
+    background: #fff8e1;
+    border: 1px solid #ffcc80;
+    border-radius: 8px;
+    padding: 11px 15px;
+    margin: 8px 0;
+  }
+  .material-card .tag-shenlun {
+    display: inline-block;
+    background: #ff9800;
+    color: #fff;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+  .material-card p {
+    font-size: 14.5px;
+    color: #5d4037;
+    margin: 0;
+    text-indent: 0 !important;
+    line-height: 1.72;
+  }
+  /* 写作迁移 */
+  .migration-card {
+    background: #e3f2fd;
+    border-left: 4px solid #1976d2;
+    border-radius: 8px;
+    padding: 11px 15px;
+    margin: 8px 0;
+  }
+  .migration-card .tag-mig {
+    display: inline-block;
+    background: #1976d2;
+    color: #fff;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+  .migration-card p {
+    font-size: 13.5px;
+    color: #0d47a1;
+    margin: 0;
+    text-indent: 0 !important;
+    line-height: 1.72;
+  }
+  .footer {
+    text-align: center;
+    padding: 14px;
+    font-size: 12px;
+    color: #999;
+    border-top: 1px solid #eee;
+  }
+  .speaker { color: #8b0000; font-weight: 600; }
+  .byline { text-align: right; font-size: 13px; color: #888; text-indent: 0 !important; margin-top: 4px; }
+
+  /* 真题自测：答案隐藏 + 展开按钮 */
+  .fx-toggle{display:inline-block;margin:10px 0 4px;padding:7px 15px;background:#c41e3a;color:#fff;border:none;border-radius:9px;font-size:13px;cursor:pointer;}
+  .fx-toggle:hover{background:#a01830;}
+  .fx-answer{display:none;}
+  .fx-answer.show{display:block;}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="tag">📰 人民日报评论精读</div>
+    <h1>解题之中蕴新机</h1>
+    <div class="meta">人民日报·人民时评 | 有解思维·问题导向·系统观念·协同治理·制度创新·新质生产力·激励机制 | 2026年12月2日 | 第05版</div>
+    <div class="meta" style="margin-top:4px;">主题：有解思维／问题导向／系统观念／协同治理／制度创新／新质生产力／激励机制／基层治理／担当作为／资源整合／改革创新／高质量发展</div>
+  </div>
+
+  <div class="content">
+    <!-- ①申论考点标签 -->
+    <div class="section-title">① 申论考点标签</div>
+    <div class="tag-list">
+      <span class="tag-item">有解思维</span>
+      <span class="tag-item">问题导向</span>
+      <span class="tag-item">系统观念</span>
+      <span class="tag-item">协同治理</span>
+      <span class="tag-item">制度创新</span>
+      <span class="tag-item">新质生产力</span>
+      <span class="tag-item">激励机制</span>
+      <span class="tag-item">基层治理</span>
+      <span class="tag-item">担当作为</span>
+      <span class="tag-item">资源整合</span>
+      <span class="tag-item">工作方法创新</span>
+      <span class="tag-item">营商环境</span>
+      <span class="tag-item">政务服务</span>
+      <span class="tag-item">创造性</span>
+      <span class="tag-item">主动性</span>
+      <span class="tag-item">改革创新</span>
+      <span class="tag-item">高质量发展</span>
+      <span class="tag-item">生产要素</span>
+    </div>
+    <div class="analysis-box" style="margin-top:10px;">
+      <h3>🎯 高频命题角度提示</h3>
+        <div class="analysis-item"><span class="label">议论文</span><span class="text">适配“<b>创新思维／担当作为／系统观念／解决问题</b>”等主题；本文以“解题”设喻破题，用“有解思维—整合资源—改变思路”三层递进拆解破解难题的方法论，末段以“激发人的积极性主动性创造性”收束，是写“破题／创新／实干”类作文的高分结构。</span></div>
+        <div class="analysis-item"><span class="label blue">综合分析题</span><span class="text">可提炼“<b>解题之中蕴新机</b>”的内涵——表层是以“有解”思维更新工作方式、打开解题空间，深层是把问题转化为发展机遇、以制度创新释放要素活力，本质是问题导向与系统观念的统一，要求在坚守底线中探索灵活办法。</span></div>
+        <div class="analysis-item"><span class="label blue">归纳概括题</span><span class="text">可要求概括“破解治理难题、创造发展增量的做法”：以“有解”思维转变工作方式、打破壁垒整合资源协同、以制度创新调整权利利益关系、完善激励机制激发人的创造性。</span></div>
+        <div class="analysis-item"><span class="label blue">对策题</span><span class="text">可直接提炼以下对策：<b>坚持问题导向做深调查研究</b>／<b>打破部门壁垒统筹整合资源</b>／<b>以制度创新释放生产要素活力</b>／<b>完善激励机制让创新者分享成果</b>。</span></div>
+        <div class="analysis-item"><span class="label blue">公文写作</span><span class="text">（发言稿／倡议书）可作“以有解思维破解难题”主题的经验交流发言稿或倡议书，介绍转变工作方式、协同整合资源、制度创新创造增量三方面做法。</span></div>
+    </div>
+
+    <!-- ②文章结构拆解 -->
+    <div class="section-title">② 文章结构拆解</div>
+    <div class="analysis-box">
+      <h3>🧩 文章骨架（总—分三：有解思维／整合资源／改变思路—总）</h3>
+        <div class="analysis-item"><span class="label">总领</span><span class="text">以两句提要亮出核心——以“有解”思维破解难题、完善激励机制激发动力（第1—2段）。</span></div>
+        <div class="analysis-item"><span class="label">引入</span><span class="text">以“治理遇到新课题，因循既有模式未必找得到答案”破题，提出解决问题既要有迎难而上的担当、也要有开辟新路的智慧（第3段）。</span></div>
+        <div class="analysis-item"><span class="label">案例铺垫</span><span class="text">北京朝阳区八里庄“暖新”共建、成都国企民企服务平台联手两例，说明工作方式的更新有助于打开新的解题空间（第4—6段）。</span></div>
+        <div class="analysis-item"><span class="label blue">分论一</span><span class="text"><b>以“有解”思维破解难题，从“为什么办不了”转向“怎样才能办成”</b>（坚守底线探索灵活办法、河北食品经营许可细则、坚持问题导向把“有解”信念转化为“求解”行动；第7—9段、前接分论点色块）。</span></div>
+        <div class="analysis-item"><span class="label blue">分论二</span><span class="text"><b>整合资源，敢于突破“各管一段、各守一摊”</b>（北京“多师”协同、长三角科研仪器共享、东西部劳务协作、兼顾局部与整体；第10—12段、前接分论点色块）。</span></div>
+        <div class="analysis-item"><span class="label blue">分论三</span><span class="text"><b>改变思路，解决问题就能创造发展增量</b>（安徽职务科技成果赋权、福建三明林票、深圳知识产权证券化、制度跟上创新需要；第13—15段、前接分论点色块）。</span></div>
+        <div class="analysis-item"><span class="label blue">收束</span><span class="text">以“破解问题，根本在于激发人的积极性、主动性、创造性”收束，回扣“完善激励机制”，点明发展动力之源（第16段）。</span></div>
+        <div class="analysis-item"><span class="label blue">写作技法</span><span class="text">全文“总—分三—总”：以“解题”设喻贯穿，三个分论点按“思维方式—资源整合—思路改变”层层递进，案例覆盖街道、企业、区域、省份多层级，制度术语规范，辩证对仗有力。</span></div>
+    </div>
+
+    <!-- ③原文精读 -->
+    <div class="section-title">③ 原文精读</div>
+    <div class="legend">
+      <div class="legend-item"><span class="legend-color legend-box"></span>总论点色块</div>
+      <div class="legend-item"><span class="legend-color legend-sub"></span>分论点色块</div>
+      <div class="legend-item"><span class="legend-color gold"></span>金色=金句/名言</div>
+      <div class="legend-item"><span class="legend-color blue"></span>蓝色=规范表述/政策术语</div>
+      <div class="legend-item"><span class="legend-color green"></span>绿色=数据/事实论据</div>
+      <div class="legend-item"><span class="legend-color purple"></span>紫色=辩证关系/哲理</div>
+    </div>
+
+    <div class="article-body">
+      <div class="thesis">【总论点】治理遇到新课题，因循既有模式未必找得到答案。解决问题，既要有<span class="highlight-purple">迎难而上的担当</span>，也要有<span class="highlight-purple">开辟新路的智慧</span>。以<span class="highlight-gold">“有解”思维破解难题</span>，从习惯于解释“为什么办不了”转向主动探索<span class="highlight-blue">“怎样才能办成”</span>，通过更新工作方式、整合资源、改变思路，在解题之中创造发展增量、蕴育新机。</div>
+
+      <p><span class="highlight-gold">以“有解”思维破解难题，才能从习惯于解释“为什么办不了”，转向主动探索“怎样才能办成”</span></p>
+
+      <p><span class="highlight-gold">完善激励机制，让创新者分享成果，让有益探索得到激励，为更多人解决问题、干事创业提供条件，发展的动力就能源源不断</span></p>
+
+      <p>治理遇到新课题，因循既有模式未必找得到答案。解决问题，既要有<span class="highlight-purple">迎难而上的担当</span>，也要有<span class="highlight-purple">开辟新路的智慧</span>。</p>
+
+      <p>北京朝阳区，八里庄街道探索<span class="highlight-blue">“暖新”共建工作法</span>，不仅为新就业群体提供就餐充电等服务，还与网约车司机组建“车轮搭把手”志愿服务队，免费接送辖区老人就医。曾经的“城市过客”感受到城市的温度，成长为<span class="highlight-blue">参与社区治理的新生力量</span>。</p>
+
+      <p>四川成都市，两个分别联系民企、国企的服务平台首次联手举办沙龙，让国企的场景、资本、产业配套与民企的科创项目、市场需求相对接。<span class="highlight-purple">一家企业的难题，可能正是另一家企业的商机。</span></p>
+
+      <p>从提供服务到组织共建，从各行其道到共同对接，事实表明，<span class="highlight-blue">工作方式的更新</span>，有助于打开新的解题空间。</p>
+
+      <div class="sub-thesis">【分论点一】以“有解”思维破解难题，才能从习惯于解释“为什么办不了”，转向主动探索“怎样才能办成”。</div>
+
+      <p>比如，以<span class="highlight-purple">坚守原则底线为前提</span>，探索更灵活的治理办法。针对小餐饮商家经营场地有限难以承载多余设备等问题，<span class="highlight-green">《河北省食品经营许可审查实施细则》</span>明确，从事简单制售项目的，应取得相应热食类食品制售、冷食类食品制售、自制饮品制售经营项目许可，但可适当<span class="highlight-blue">简化设施设备、专门区域</span>等许可审查内容。如此，安全要求与经营实际得以更好衔接。</p>
+
+      <p>从<span class="highlight-green">养老托育的供需错位</span>，到<span class="highlight-green">企业经营的堵点卡点</span>，再到<span class="highlight-green">新业态发展遇到的规则空白</span>，<span class="highlight-purple">问题所在，就是工作着力方向</span>。这就需要坚持<span class="highlight-blue">问题导向</span>，做深调查研究，找准症结成因，把“有解”的信念转化为<span class="highlight-blue">“求解”的务实行动</span>。</p>
+
+      <div class="sub-thesis">【分论点二】整合资源，就要敢于突破“各管一段、各守一摊”。</div>
+
+      <p>比如，北京在规划实施中推动<span class="highlight-blue">责任估价师、责任规划师、责任建筑师“多师”协同</span>，共同处理产权关系、资金平衡、风貌保护、后续运营等复杂问题。拆除部门、领域之间的壁垒，把分散的资源和力量统筹起来，让各方面优势相互补充，就能在协同中<span class="highlight-purple">提升整体效能</span>。</p>
+
+      <p>社会分工越精细，就越需要加强整体协作。在<span class="highlight-green">长三角</span>，<span class="highlight-blue">科研仪器实现跨区域共享</span>；<span class="highlight-green">东西部劳务协作</span>更好对接用工需求与劳动力资源……协同越有力，资源整合的效能就越大。坚持<span class="highlight-blue">系统观念</span>，必须兼顾<span class="highlight-purple">局部利益与整体效益</span>，既打通标准，也合理分担成本、共享合作收益。</p>
+
+      <div class="sub-thesis">【分论点三】改变思路，解决问题就能创造发展增量。</div>
+
+      <p><span class="highlight-green">安徽以职务科技成果赋权改革</span>促进成果转化，<span class="highlight-green">福建三明市通过林票等改革</span>盘活生态资源，<span class="highlight-green">广东深圳市推动知识产权证券化</span>支持中小企业创新……实践表明，以<span class="highlight-blue">制度创新</span>调整<span class="highlight-blue">权利与利益关系</span>，有利于释放<span class="highlight-blue">生产要素的活力</span>，使原本被束缚的发展潜能转化为<span class="highlight-purple">现实生产力</span>。</p>
+
+      <p><span class="highlight-gold">创新之所以是引领发展的第一动力，就在于它能突破既有条件限制，创造新的价值。</span>发展<span class="highlight-blue">新质生产力</span>，技术突破要加快，<span class="highlight-blue">产权保护、市场准入、收益分配</span>等制度也要跟上创新需要。</p>
+
+      <p><span class="highlight-gold">破解问题，根本在于激发人的积极性、主动性、创造性。</span>完善激励机制，让创新者分享成果，让有益探索得到激励，为更多人解决问题、干事创业提供条件，发展的动力就能源源不断。</p>
+
+      <p class="byline">（人民日报2026年12月2日 第05版 · 人民时评）</p>
+    </div>
+
+    <!-- ④申论金句素材 -->
+    <div class="section-title">④ 申论金句素材</div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·破题</span>
+      <p><b>以“有解”思维破解难题，才能从习惯于解释“为什么办不了”，转向主动探索“怎样才能办成”。</b>——写‘创新思维／担当作为’的总起金句，正反对举，可作分论点或开头点题。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·总论</span>
+      <p><b>治理遇到新课题，因循既有模式未必找得到答案。解决问题，既要有迎难而上的担当，也要有开辟新路的智慧。</b>——写‘面对新问题／改革创新’的辩证金句，“担当＋智慧”对举，可作开头。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·商机</span>
+      <p><b>一家企业的难题，可能正是另一家企业的商机。</b>——写‘协同发展／资源共享’的短金句，反转句式，适合作分论点或过渡。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·问题导向</span>
+      <p><b>问题所在，就是工作着力方向。这就需要坚持问题导向，做深调查研究，找准症结成因，把“有解”的信念转化为“求解”的务实行动。</b>——写‘问题导向／调查研究’的规范金句，信念—行动对举，可作对策段总起。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·协同</span>
+      <p><b>拆除部门、领域之间的壁垒，把分散的资源和力量统筹起来，让各方面优势相互补充，就能在协同中提升整体效能。</b>——写‘系统观念／协同治理’的对策金句，适合作分论点展开。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·全局</span>
+      <p><b>坚持系统观念，必须兼顾局部利益与整体效益，既打通标准，也合理分担成本、共享合作收益。</b>——写‘局部与整体／系统观念’的辩证金句，对仗规范，可作综合分析深层剖析。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·制度创新</span>
+      <p><b>以制度创新调整权利与利益关系，有利于释放生产要素的活力，使原本被束缚的发展潜能转化为现实生产力。</b>——写‘制度创新／新质生产力’的规范金句，适合作对策或论证段。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·创新</span>
+      <p><b>创新之所以是引领发展的第一动力，就在于它能突破既有条件限制，创造新的价值。</b>——写‘创新第一动力’的哲理金句，可作分论点或结尾升华。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·制度跟上</span>
+      <p><b>技术突破要加快，产权保护、市场准入、收益分配等制度也要跟上创新需要。</b>——写‘科技创新与制度创新’的对策金句，三项制度并列，规范表述。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·激励</span>
+      <p><b>破解问题，根本在于激发人的积极性、主动性、创造性。</b>——写‘人的因素／激励机制’的总括金句，“三性”并列，可作结尾点题。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·收束</span>
+      <p><b>完善激励机制，让创新者分享成果，让有益探索得到激励，为更多人解决问题、干事创业提供条件，发展的动力就能源源不断。</b>——写‘激励机制／干事创业’的收束金句，回扣“解题”，适合作结尾升华。</p>
+    </div>
+
+    <!-- ⑤写作迁移应用 -->
+    <div class="section-title">⑤ 写作迁移应用</div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移一·结构</span>
+      <p>学“总—分三—总”框架：以“解题”设喻破题，三个分论点按“思维方式—资源整合—思路改变”递进，末段以“激发人的积极性主动性创造性”收束，适用于“破题／创新／实干”类作文。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移二·分论点</span>
+      <p>套用“以…破解难题／整合资源，就要…／改变思路，就能…”的动宾式分论点句式，形成“方法—协同—增量”的论证链，句式整齐有气势。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移三·辩证段</span>
+      <p>学“以坚守原则底线为前提，探索更灵活的治理办法”的“原则＋灵活”两段论，写“守住底线又放开手脚”类辩证段落，兼顾安全与发展。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移四·综合分析</span>
+      <p>学“表层—深层”提炼法：表层是工作方式更新打开解题空间，深层是把问题转化为机遇、以制度创新释放要素活力，本质是问题导向与系统观念的统一。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移五·金句迁移</span>
+      <p>“从‘为什么办不了’转向‘怎样才能办成’”可作破题句；“问题所在，就是工作着力方向”可作问题导向段总起；“破解问题，根本在于激发人的积极性、主动性、创造性”可作结尾升华。</p>
+    </div>
+
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 归纳概括题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">给定资料介绍了「解题之中蕴新机」的相关实践。请概括其在工作中的主要做法与成效。（要求：全面、准确、有条理，不超过250字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">一是以“有解”思维破解难题，才能从习惯于解释“为什么办不了”，转向主动探索“怎样才能办成”。<br>二是整合资源，就要敢于突破“各管一段、各守一摊”。<br>三是改变思路，解决问题就能创造发展增量。</span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 综合分析题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">给定资料中强调「治理遇到新课题，因循既有模式未必找得到答案。解决问题，既要有迎难而上的担当，也要有开辟新路的智慧。以“有解”思维破解难题，从习惯于解释“为什么办不了”转向主动探索“怎样才能办成”，通过更新工作方式、整合资源、改变思路，在解题之中创造发展增量、蕴育新机。」。请谈谈你对这一观点的理解。（要求：观点明确，分析透彻，不超过300字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">一是以“有解”思维破解难题，才能从习惯于解释“为什么办不了”，转向主动探索“怎样才能办成”。<br>二是整合资源，就要敢于突破“各管一段、各守一摊”。<br>三是改变思路，解决问题就能创造发展增量。<br>综上，唯有统筹兼顾、系统施策，方能行稳致远。<br>可迁移金句：以“有解”思维破解难题，才能从习惯于解释“为什么办不了”，转向主动探索“怎样才能办成”</span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 对策建议题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">针对「解题之中蕴新机」推进中的难点，请提出切实可行的解决措施。（要求：对策具体、条理清晰，不超过300字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">一是坚持问题导向做深调查研究。<br>二是打破部门壁垒统筹整合资源。<br>三是以制度创新释放生产要素活力。<br>四是完善激励机制让创新者分享成果。<br>通过系统施策、久久为功，推动各项工作落地见效。<br>可迁移金句：以“有解”思维破解难题，才能从习惯于解释“为什么办不了”，转向主动探索“怎样才能办成”</span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 公文写作题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">假如你是相关单位工作人员，请根据给定资料，撰写一份《关于解题之中蕴新机的倡议书》（要求：格式规范、内容完整，不超过400字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text"><span style="display:block;text-align:center;font-weight:bold;font-size:1.1em;margin-bottom:14px;">关于解题之中蕴新机的倡议书</span><span style="display:block;margin-bottom:8px;">各相关单位（或广大市民朋友）：</span><span style="display:block;text-indent:2em;margin-bottom:6px;">为扎实推进解题之中蕴新机，现就有关事项告知如下：</span><span style="display:block;text-indent:2em;margin-bottom:6px;">一、以“有解”思维破解难题，才能从习惯于解释“为什么办不了”，转向主动探索“怎样才能办成”。</span><span style="display:block;text-indent:2em;margin-bottom:6px;">二、整合资源，就要敢于突破“各管一段、各守一摊”。</span><span style="display:block;text-indent:2em;margin-bottom:6px;">三、改变思路，解决问题就能创造发展增量。</span><span style="display:block;text-indent:2em;margin-bottom:6px;">请各单位高度重视、抓好落实，共同推动工作取得实效。</span><span style="display:block;text-align:right;margin-top:18px;">XX单位<br>2026年X月X日</span><span style="display:block;margin-top:14px;color:#5b6b7a;font-size:.92em;">可迁移金句：以“有解”思维破解难题，才能从习惯于解释“为什么办不了”，转向主动探索“怎样才能办成”</span></span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 大作文论证题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">请结合给定资料，以「解题之中蕴新机」为主题，写一篇议论文。（要求：观点鲜明，论据充实，1000字左右）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">标题：解题之中蕴新机<br><br>时代之问，呼唤破题之策。解题之中蕴新机，是发展所需，也是民心所向。可从三个维度展开：以“有解”思维破解难题，才能从习惯于解释“为什么办不了”，转向主动探索“怎样才能办成”、整合资源，就要敢于突破“各管一段、各守一摊”、改变思路，解决问题就能创造发展增量。<br><br>分论点一：以“有解”思维破解难题，才能从习惯于解释“为什么办不了”，转向主动探索“怎样才能办成”。方向对了，路再远也能抵达。以“有解”思维破解难题，才能从习惯于解释“为什么办不了”，转向主动探索“怎样才能办成”。<br><br>分论点二：整合资源，就要敢于突破“各管一段、各守一摊”。方法对了，事再难也能办成。治理遇到新课题，因循既有模式未必找得到答案。解决问题，既要有迎难而上的担当，也要有开辟新路的智慧。<br><br>分论点三：改变思路，解决问题就能创造发展增量。行百里者半九十。一家企业的难题，可能正是另一家企业的商机。保持定力、持续用力，方能把蓝图变为现实。<br><br>行而不辍，未来可期。解题之中蕴新机是一场接力跑，每一棒都要跑出好成绩。让我们干在实处、走在前列，交出无愧于时代的答卷。</span></div>
+      </div>
+
+    <div class="footer">📌 本文精读由人民日报评论原文整理，仅供申论备考积累使用 · 2026-12-05</div>
+  </div>
+</div>
+
+<script>
+(function(){
+  function bindFx(){
+    var btns = document.querySelectorAll('.fx-toggle');
+    for(var i=0;i<btns.length;i++){
+      var btn = btns[i];
+      if(btn.getAttribute('data-fxbound')) continue;
+      btn.setAttribute('data-fxbound','1');
+      btn.addEventListener('click', function(){
+        var ans = this.nextElementSibling;
+        if(ans && ans.className && ans.className.indexOf('fx-answer')>-1){
+          var on = ans.classList.toggle('show');
+          this.textContent = on ? '🙈 收起参考答案' : '👀 显示参考答案（先自己写一遍）';
+        }
+      });
+    }
+  }
+  if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', bindFx); }
+  else { bindFx(); }
+})();
+</script>
+
+</body>
+</html>
