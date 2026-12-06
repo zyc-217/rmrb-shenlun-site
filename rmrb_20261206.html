@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>人民日报评论精读 | 盲从“大结果”，不如干出“好结果”</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: #f5f6f7;
+    color: #333;
+    line-height: 1.8;
+    padding: 10px;
+  }
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    overflow: hidden;
+  }
+  .header {
+    background: linear-gradient(135deg, #c41e3a 0%, #8b0000 100%);
+    color: #fff;
+    padding: 20px 24px;
+    text-align: center;
+  }
+  .header .tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    margin-bottom: 10px;
+  }
+  .header h1 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    line-height: 1.45;
+  }
+  .header .meta {
+    font-size: 13px;
+    opacity: 0.9;
+    margin-top: 6px;
+  }
+  .content {
+    padding: 18px 22px;
+  }
+  .section-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #c41e3a;
+    margin: 18px 0 9px 0;
+    padding-left: 12px;
+    border-left: 4px solid #c41e3a;
+  }
+  .article-body {
+    font-size: 14.5px;
+    line-height: 1.78;
+    text-align: justify;
+  }
+  .article-body p {
+    margin-bottom: 9px;
+    text-indent: 2em;
+  }
+  /* 总论点 */
+  .thesis {
+    background: #fff5f5;
+    border: 1px solid #ffcdd2;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 11px 0;
+    font-weight: 700;
+    color: #8b0000;
+    text-indent: 0 !important;
+  }
+  /* 分论点 */
+  .sub-thesis {
+    background: #f0f7ff;
+    border-left: 4px solid #1976d2;
+    padding: 11px 15px;
+    margin: 11px 0;
+    font-weight: 700;
+    color: #0d47a1;
+    text-indent: 0 !important;
+  }
+  /* 亮点标注 */
+  .highlight-gold {
+    background: linear-gradient(transparent 60%, #ffe082 60%);
+    font-weight: 600;
+  }
+  .highlight-blue {
+    background: linear-gradient(transparent 60%, #90caf9 60%);
+    color: #1565c0;
+    font-weight: 600;
+  }
+  .highlight-green {
+    background: linear-gradient(transparent 60%, #a5d6a7 60%);
+    color: #2e7d32;
+    font-weight: 600;
+  }
+  .highlight-purple {
+    background: linear-gradient(transparent 60%, #ce93d8 60%);
+    color: #6a1b9a;
+    font-weight: 600;
+  }
+  /* 分析模块 */
+  .analysis-box {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 12px;
+  }
+  .analysis-box h3 {
+    font-size: 15px;
+    color: #333;
+    margin-bottom: 10px;
+  }
+  .analysis-item {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 8px;
+    align-items: flex-start;
+  }
+  .analysis-item .label {
+    background: #c41e3a;
+    color: #fff;
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+    margin-top: 3px;
+  }
+  .analysis-item .label.blue { background: #1976d2; }
+  .analysis-item .text {
+    flex: 1;
+    font-size: 13.5px;
+    color: #555;
+    line-height: 1.72;
+  }
+  /* 考点标签 */
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0;
+  }
+  .tag-item {
+    background: #e8f5e9;
+    color: #2e7d32;
+    font-size: 13px;
+    padding: 4px 12px;
+    border-radius: 16px;
+    border: 1px solid #a5d6a7;
+  }
+  /* 图例 */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 10px 0;
+    padding: 11px;
+    background: #fafafa;
+    border-radius: 8px;
+    font-size: 13px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .legend-color {
+    width: 24px;
+    height: 12px;
+    border-radius: 2px;
+  }
+  .gold { background: #ffe082; }
+  .blue { background: #90caf9; }
+  .green { background: #a5d6a7; }
+  .purple { background: #ce93d8; }
+  .legend-box { background: #fff5f5; border: 1px solid #ffcdd2; }
+  .legend-sub { background: #f0f7ff; border-left: 3px solid #1976d2; }
+  /* 素材卡片 */
+  .material-card {
+    background: #fff8e1;
+    border: 1px solid #ffcc80;
+    border-radius: 8px;
+    padding: 11px 15px;
+    margin: 8px 0;
+  }
+  .material-card .tag-shenlun {
+    display: inline-block;
+    background: #ff9800;
+    color: #fff;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+  .material-card p {
+    font-size: 14.5px;
+    color: #5d4037;
+    margin: 0;
+    text-indent: 0 !important;
+    line-height: 1.72;
+  }
+  /* 写作迁移 */
+  .migration-card {
+    background: #e3f2fd;
+    border-left: 4px solid #1976d2;
+    border-radius: 8px;
+    padding: 11px 15px;
+    margin: 8px 0;
+  }
+  .migration-card .tag-mig {
+    display: inline-block;
+    background: #1976d2;
+    color: #fff;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+  .migration-card p {
+    font-size: 13.5px;
+    color: #0d47a1;
+    margin: 0;
+    text-indent: 0 !important;
+    line-height: 1.72;
+  }
+  .footer {
+    text-align: center;
+    padding: 14px;
+    font-size: 12px;
+    color: #999;
+    border-top: 1px solid #eee;
+  }
+  .speaker { color: #8b0000; font-weight: 600; }
+  .byline { text-align: right; font-size: 13px; color: #888; text-indent: 0 !important; margin-top: 4px; }
+
+  /* 真题自测：答案隐藏 + 展开按钮 */
+  .fx-toggle{display:inline-block;margin:10px 0 4px;padding:7px 15px;background:#c41e3a;color:#fff;border:none;border-radius:9px;font-size:13px;cursor:pointer;}
+  .fx-toggle:hover{background:#a01830;}
+  .fx-answer{display:none;}
+  .fx-answer.show{display:block;}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="tag">📰 人民日报评论精读</div>
+    <h1>盲从“大结果”，不如干出“好结果”</h1>
+    <div class="meta">人民日报·青年观 | 青年成长·实干精神·脚踏实地·长期主义·多元评价·价值观 | 2026年12月6日 | 第05版</div>
+    <div class="meta" style="margin-top:4px;">主题：青年成长／价值观／实干精神／脚踏实地／长期主义／多元评价／奋斗精神／拒绝投机取巧／自我深耕／辩证思维／成长成才</div>
+  </div>
+
+  <div class="content">
+    <!-- ①申论考点标签 -->
+    <div class="section-title">① 申论考点标签</div>
+    <div class="tag-list">
+      <span class="tag-item">青年成长</span>
+      <span class="tag-item">价值观</span>
+      <span class="tag-item">实干精神</span>
+      <span class="tag-item">脚踏实地</span>
+      <span class="tag-item">长期主义</span>
+      <span class="tag-item">多元评价</span>
+      <span class="tag-item">奋斗精神</span>
+      <span class="tag-item">拒绝投机取巧</span>
+      <span class="tag-item">自我深耕</span>
+      <span class="tag-item">辩证思维</span>
+      <span class="tag-item">人生选择</span>
+      <span class="tag-item">理想信念</span>
+      <span class="tag-item">行稳致远</span>
+      <span class="tag-item">工匠精神</span>
+      <span class="tag-item">政绩观</span>
+      <span class="tag-item">担当作为</span>
+      <span class="tag-item">平凡与伟大</span>
+      <span class="tag-item">成长成才</span>
+    </div>
+    <div class="analysis-box" style="margin-top:10px;">
+      <h3>🎯 高频命题角度提示</h3>
+        <div class="analysis-item"><span class="label">议论文</span><span class="text">适配“<b>实干精神／青年成长／价值观／长期主义</b>”等主题；本文以“大结果—好结果”概念对举破题，用“多元价值—脚踏实地—深耕长期”三层递进拆解青年成长路径，末段“把根扎牢、把茎伸长”收束，是写“实干／奋斗／拒绝捷径”类作文的高分结构。</span></div>
+        <div class="analysis-item"><span class="label blue">综合分析题</span><span class="text">可提炼“<b>盲从‘大结果’，不如干出‘好结果’</b>”的内涵——表层是反思投机取巧、走捷径的功利主义成功观，深层是倡导多元评价、脚踏实地的价值坐标，本质是青年如何在不确定的成长中把确定性攥在自己手中，校准价值理性与实干精神。</span></div>
+        <div class="analysis-item"><span class="label blue">归纳概括题</span><span class="text">可要求概括“当代青年应树立怎样的成长观”：评价自我价值标准多元、彰显独特价值才是好结果；脚踏实地走正道、靠踏实勤勉锤炼本领；埋头深耕提升自我、在点滴小事中积累确定性。</span></div>
+        <div class="analysis-item"><span class="label blue">对策题</span><span class="text">可直接提炼以下对策：<b>摒弃功利主义预设标准，确立多元价值坐标</b>／<b>脚踏实地走正道，靠踏实勤勉锤炼本领</b>／<b>埋头深耕提升自我，把小事做好积累确定性</b>／<b>拒绝躺平摆烂与资源交换，用实干赢得微小收获</b>。</span></div>
+        <div class="analysis-item"><span class="label blue">公文写作</span><span class="text">（倡议书／演讲稿）可作“拒绝捷径、实干成长”主题倡议书或青年座谈会发言稿，倡导多元价值评价、脚踏实地深耕、在平凡日常中收获好结果。</span></div>
+    </div>
+
+    <!-- ②文章结构拆解 -->
+    <div class="section-title">② 文章结构拆解</div>
+    <div class="analysis-box">
+      <h3>🧩 文章骨架（总—分三：多元价值／脚踏实地／深耕长期—总）</h3>
+        <div class="analysis-item"><span class="label">设问破题</span><span class="text">以“你拿下‘大结果’了吗？”设问开篇，直击青年群体的成长焦虑（第1段）。</span></div>
+        <div class="analysis-item"><span class="label">现象揭示</span><span class="text">揭示网络上鼓吹包装人设、“抱大腿”“跟对人”等走捷径实现跃迁的“大结果”说法（第2段）。</span></div>
+        <div class="analysis-item"><span class="label">危害分析</span><span class="text">点明其盯上青年的原因是不确定性，警示预设功利标准会让“人生的道路就走窄了”（第3段）。</span></div>
+        <div class="analysis-item"><span class="label blue">分论一</span><span class="text"><b>评价自我价值的标准本就多元，真正彰显人生独特价值才是“好结果”</b>（田间地头／“卡脖子”技术／乡村教室三例；第4段、前接分论点色块）。</span></div>
+        <div class="analysis-item"><span class="label blue">分论二</span><span class="text"><b>脚踏实地走正道，才有可能耕耘出真正的“好结果”</b>（升职加薪靠踏实勤勉、婚姻幸福靠付出真情；第5段、前接分论点色块）。</span></div>
+        <div class="analysis-item"><span class="label blue">分论三</span><span class="text"><b>成长的路很长，不妨埋头深耕、提升自我</b>（种子耕耘破土的设喻、把确定性一点点攥在自己手中；第6段、前接分论点色块）。</span></div>
+        <div class="analysis-item"><span class="label">补充论证</span><span class="text">以年轻人玩梗重新定义“大结果”佐证新态度：不躺平、不做资源交换砝码，平凡充实的日常正是“大结果”（第7段）。</span></div>
+        <div class="analysis-item"><span class="label blue">辩证升华</span><span class="text">以“结果不是只有一种形态／没有捷径／更不是终结”三层递进拉长时间维度，点出向下扎根、向上生长（第8段）。</span></div>
+        <div class="analysis-item"><span class="label blue">收束</span><span class="text">以“不必被‘大结果’定义”“把根扎牢、把茎伸长”回扣标题、升华主题（第9段）。</span></div>
+        <div class="analysis-item"><span class="label blue">写作技法</span><span class="text">全文“总—分三—总”：以“大结果—好结果”概念对举贯穿，三个分论点按“价值坐标—行动路径—时间积累”层层递进，设问破题、设喻说理、辩证对仗兼备，金句密集。</span></div>
+    </div>
+
+    <!-- ③原文精读 -->
+    <div class="section-title">③ 原文精读</div>
+    <div class="legend">
+      <div class="legend-item"><span class="legend-color legend-box"></span>总论点色块</div>
+      <div class="legend-item"><span class="legend-color legend-sub"></span>分论点色块</div>
+      <div class="legend-item"><span class="legend-color gold"></span>金色=金句/名言</div>
+      <div class="legend-item"><span class="legend-color blue"></span>蓝色=规范表述/政策术语</div>
+      <div class="legend-item"><span class="legend-color green"></span>绿色=数据/事实论据</div>
+      <div class="legend-item"><span class="legend-color purple"></span>紫色=辩证关系/哲理</div>
+    </div>
+
+    <div class="article-body">
+      <div class="thesis">【总论点】面对鼓吹走捷径的“大结果”说法，年轻人不必被“大结果”定义，更无需幻想投机取巧。人生的路该怎么走，追求不同答案也不同——<span class="highlight-purple">评价自我价值的标准本就多元</span>。唯有<span class="highlight-blue">脚踏实地走正道</span>、<span class="highlight-gold">埋头深耕提升自我</span>，在点滴小事中把确定性一点点攥在自己手中，才能干出真正属于自己的“好结果”。</div>
+
+      <p><span class="highlight-gold">你拿下“大结果”了吗？</span></p>
+
+      <p>最近，网络上出现一种教人走捷径实现快速跃升的“大结果”说法：年轻人通过包装人设、主动提供情绪价值，嫁入或入赘资产更高的家庭就是拿下“大结果”；职场小白业务能力一般，却通过“抱大腿”“跟对人”获得领导赏识和升迁也叫拿下“大结果”。在个别网络博主的口中，人生跃迁可以通过<span class="highlight-purple">投机取巧</span>，以极少的投入撬取极高的回报，拿下“大结果”。</p>
+
+      <p>这种鼓吹走捷径的行为，之所以盯上了成长过程中的年轻人，是因为他们正面临着来自生活、学校、职场上的不确定性。但对于一些并无标准答案的问题，如果先预设好一套<span class="highlight-blue">极具功利主义色彩的标准</span>，<span class="highlight-purple">人生的道路就走窄了</span>。</p>
+
+      <div class="sub-thesis">【分论点一】人生的路该怎么走，追求不同心中就有不同的答案——评价自我价值的标准本就多元，真正彰显人生独特价值才是“好结果”。</div>
+
+      <p>人生的路，该怎么走？追求不同，心中就有不同的答案。青春百态，有人以<span class="highlight-green">埋首田间地头帮助农民增收致富</span>为人生理想，有人为攻克一项<span class="highlight-green">“卡脖子”技术</span>在实验室里反复试错而甘之如饴，也有人把<span class="highlight-green">乡村教室里孩子的琅琅书声</span>视作宝贵的收获。当时代为青年提供<span class="highlight-blue">更多元化的发展机遇</span>，青年评价自我价值的标准也不再单一，<span class="highlight-gold">真正彰显人生独特价值或许才是“好结果”</span>。</p>
+
+      <div class="sub-thesis">【分论点二】脚踏实地走正道，才有可能耕耘出真正的“好结果”。</div>
+
+      <p>年轻人追求更好的生活品质、更稳定的工作收入和更丰裕的物质生活无可厚非，这是对美好生活的真切向往，也是努力工作、认真生活的动力。应该意识到的是，<span class="highlight-purple">得到这些结果从来没有捷径</span>，升职加薪必须要靠<span class="highlight-blue">踏实勤勉地工作</span>，潜心锤炼自身本领方能<span class="highlight-blue">行稳致远</span>；婚姻幸福需要付出真情，打下坚实的感情基础方可携手长久。<span class="highlight-gold">脚踏实地走正道，才有可能耕耘出真正的“好结果”</span>。</p>
+
+      <div class="sub-thesis">【分论点三】成长的路很长，不妨埋头深耕、提升自我——把确定性一点点攥在自己手中，定能收获“好结果”。</div>
+
+      <p>成长的路很长，不妨<span class="highlight-blue">埋头深耕、提升自我</span>。在汉语中，“结果”本就是一件需要长期投入的事，它意味着一粒种子须经过辛勤耕耘才能破土而出，经受风雨洗礼才能开出灿烂的花、结出丰硕的果。把不理想的工作方案一次次推倒重来、在亲密关系里一次次磨合沟通，做好这些点滴小事，<span class="highlight-gold">把确定性一点点攥在自己手中</span>，即便无法迅速获得“大结果”，也定能收获“好结果”。</p>
+
+      <p>如今，很多年轻人通过玩梗的方式重新定义“大结果”，拿到工资、实验成功、方案通过乃至“今晚早睡”，这些生活中的小确幸也被玩笑地称为“大结果”。这正表明了年轻人的态度：<span class="highlight-purple">既不因一时无法取得显著成就而躺平摆烂，也不把自己作为资源交换的砝码</span>，用实实在在的行动把每件小事做好，怀着乐观的心态为每份微小的收获而雀跃，<span class="highlight-gold">平凡充实的日常正是“大结果”</span>。</p>
+
+      <p><span class="highlight-purple">将时间维度拉长，结果不是只有一种形态，每一朵花都有属于自己的果实，或大或小；结果没有捷径，因为破土、抽芽、开花的每一步都有意义；结果更不是终结，它意味着在每一轮生命周期里都要向下扎根、向上生长，才能成就一次又一次的丰收。</span></p>
+
+      <p><span class="highlight-gold">年轻人不必被“大结果”定义，更无需幻想走捷径撷取所谓的“大结果”。把根扎牢、把茎伸长，静待青春的花盛开，自会收获属于自己的“好结果”。</span></p>
+
+      <p class="byline">（人民日报2026年12月6日 第05版 · 青年观）</p>
+    </div>
+
+    <!-- ④申论金句素材 -->
+    <div class="section-title">④ 申论金句素材</div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·设问</span>
+      <p><b>你拿下“大结果”了吗？</b>——写‘青年成长／价值选择’的设问破题句，一句直击焦虑，可作开头钩子。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·警示</span>
+      <p><b>对于一些并无标准答案的问题，如果先预设好一套极具功利主义色彩的标准，人生的道路就走窄了。</b>——写‘拒绝功利／多元评价’的辩证金句，警示预设标准的危害，可作分析段总起。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·多元</span>
+      <p><b>真正彰显人生独特价值或许才是“好结果”。</b>——写‘多元价值／自我实现’的总括金句，短促有力，可作分论点或结尾点题。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·无捷径</span>
+      <p><b>得到这些结果从来没有捷径，升职加薪必须要靠踏实勤勉地工作，潜心锤炼自身本领方能行稳致远。</b>——写‘实干精神／脚踏实地’的规范金句，正反对举，适合作对策段总起。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·正道</span>
+      <p><b>脚踏实地走正道，才有可能耕耘出真正的“好结果”。</b>——写‘实干／走正道’的核心金句，比喻作答，可作分论点。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·确定性</span>
+      <p><b>把确定性一点点攥在自己手中，即便无法迅速获得“大结果”，也定能收获“好结果”。</b>——写‘深耕积累／长期主义’的哲理金句，适合作论证段收束。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·态度</span>
+      <p><b>既不因一时无法取得显著成就而躺平摆烂，也不把自己作为资源交换的砝码。</b>——写‘青年态度／拒绝投机’的辩证金句，“既不…也不…”对举，可作综合分析深层剖析。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·日常</span>
+      <p><b>平凡充实的日常正是“大结果”。</b>——写‘平凡与伟大／小确幸’的短金句，反转定义，适合作分论点或结尾。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·辩证</span>
+      <p><b>每一朵花都有属于自己的果实，或大或小；结果没有捷径，因为破土、抽芽、开花的每一步都有意义。</b>——写‘多元成长／过程价值’的设喻金句，排比递进，可作辩证段。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·扎根</span>
+      <p><b>结果更不是终结，它意味着在每一轮生命周期里都要向下扎根、向上生长，才能成就一次又一次的丰收。</b>——写‘长期主义／持续成长’的哲理金句，“向下扎根、向上生长”对仗，可作结尾升华。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·收束</span>
+      <p><b>把根扎牢、把茎伸长，静待青春的花盛开，自会收获属于自己的“好结果”。</b>——写‘青年奋斗／静待花开’的收束金句，设喻优美，适合作结尾。</p>
+    </div>
+
+    <!-- ⑤写作迁移应用 -->
+    <div class="section-title">⑤ 写作迁移应用</div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移一·结构</span>
+      <p>学“总—分三—总”框架：以“大结果—好结果”概念对举破题，三个分论点按“价值坐标—行动路径—时间积累”递进，末段“把根扎牢、把茎伸长”收束，适用于“实干／奋斗／青年成长”类作文。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移二·分论点</span>
+      <p>套用“评价标准多元／脚踏实地走正道／埋头深耕提升自我”的三段式分论点，形成“价值—行动—时间”的论证链，句式整齐有层次。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移三·辩证段</span>
+      <p>学“结果不是只有一种形态／没有捷径／更不是终结”的“不是—没有—更不是”三层递进，写“多维度看问题”的辩证段落，逻辑张力强。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移四·综合分析</span>
+      <p>学“表层—深层”提炼法：表层是反思走捷径的功利成功观，深层是倡导多元评价与脚踏实地的价值坐标，本质是价值理性与实干精神的统一。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移五·金句迁移</span>
+      <p>“你拿下‘大结果’了吗”可作设问破题；“把确定性一点点攥在自己手中”可作实干段总起；“向下扎根、向上生长”可作结尾升华。</p>
+    </div>
+
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 归纳概括题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">给定资料介绍了「盲从“大结果”，不如干出“好结果”」的相关实践。请概括其在工作中的主要做法与成效。（要求：全面、准确、有条理，不超过250字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">一是人生的路该怎么走，追求不同心中就有不同的答案。评价自我价值的标准本就多元，真正彰显人生独特价值才是“好结果”。<br>二是脚踏实地走正道，才有可能耕耘出真正的“好结果”。<br>三是成长的路很长，不妨埋头深耕、提升自我。把确定性一点点攥在自己手中，定能收获“好结果”。</span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 综合分析题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">给定资料中强调「面对鼓吹走捷径的“大结果”说法，年轻人不必被“大结果”定义，更无需幻想投机取巧。人生的路该怎么走，追求不同答案也不同——评价自我价值的标准本就多元。唯有脚踏实地走正道、埋头深耕提升自我，在点滴小事中把确定性一点点攥在自己手中，才能干出真正属于自己的“好结果”。」。请谈谈你对这一观点的理解。（要求：观点明确，分析透彻，不超过300字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">一是人生的路该怎么走，追求不同心中就有不同的答案——评价自我价值的标准本就多元，真正彰显人生独特价值才是“好结果”。<br>二是脚踏实地走正道，才有可能耕耘出真正的“好结果”。<br>三是成长的路很长，不妨埋头深耕、提升自我——把确定性一点点攥在自己手中，定能收获“好结果”。<br>综上，唯有统筹兼顾、系统施策，方能行稳致远。<br>可迁移金句：你拿下“大结果”了吗？</span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 对策建议题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">针对「盲从“大结果”，不如干出“好结果”」推进中的难点，请提出切实可行的解决措施。（要求：对策具体、条理清晰，不超过300字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">一是摒弃功利主义预设标准，确立多元价值坐标。<br>二是脚踏实地走正道，靠踏实勤勉锤炼本领。<br>三是埋头深耕提升自我，把小事做好积累确定性。<br>四是拒绝躺平摆烂与资源交换，用实干赢得微小收获。<br>通过系统施策、久久为功，推动各项工作落地见效。<br>可迁移金句：你拿下“大结果”了吗？</span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 公文写作题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">假如你是相关单位工作人员，请根据给定资料，撰写一份《关于盲从“大结果”，不如干出“好结果”的倡议书》（要求：格式规范、内容完整，不超过400字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text"><span style="display:block;text-align:center;font-weight:bold;font-size:1.1em;margin-bottom:14px;">关于盲从“大结果”，不如干出“好结果”的倡议书</span><span style="display:block;margin-bottom:8px;">各相关单位（或广大市民朋友）：</span><span style="display:block;text-indent:2em;margin-bottom:6px;">为扎实推进盲从“大结果”，不如干出“好结果”，现就有关事项告知如下：</span><span style="display:block;text-indent:2em;margin-bottom:6px;">一、人生的路该怎么走，追求不同心中就有不同的答案——评价自我价值的标准本就多元，真正彰显人生独特价值才是“好结果”。</span><span style="display:block;text-indent:2em;margin-bottom:6px;">二、脚踏实地走正道，才有可能耕耘出真正的“好结果”。</span><span style="display:block;text-indent:2em;margin-bottom:6px;">三、成长的路很长，不妨埋头深耕、提升自我——把确定性一点点攥在自己手中，定能收获“好结果”。</span><span style="display:block;text-indent:2em;margin-bottom:6px;">请各单位高度重视、抓好落实，共同推动工作取得实效。</span><span style="display:block;text-align:right;margin-top:18px;">XX单位<br>2026年X月X日</span><span style="display:block;margin-top:14px;color:#5b6b7a;font-size:.92em;">可迁移金句：你拿下“大结果”了吗？</span></span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 大作文论证题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">请结合给定资料，以「盲从“大结果”，不如干出“好结果”」为主题，写一篇议论文。（要求：观点鲜明，论据充实，1000字左右）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">标题：盲从“大结果”，不如干出“好结果”<br><br>时代之问，呼唤破题之策。盲从“大结果”，不如干出“好结果”，是发展所需，也是民心所向。可从三个维度展开：人生的路该怎么走，追求不同心中就有不同的答案、脚踏实地走正道，才有可能耕耘出真正的“好结果”、成长的路很长，不妨埋头深耕、提升自我。<br><br>分论点一：人生的路该怎么走，追求不同心中就有不同的答案——评价自我价值的标准本就多元，真正彰显人生独特价值才是“好结果”。方向对了，路再远也能抵达。你拿下“大结果”了吗？。<br><br>分论点二：脚踏实地走正道，才有可能耕耘出真正的“好结果”。方法对了，事再难也能办成。对于一些并无标准答案的问题，如果先预设好一套极具功利主义色彩的标准，人生的道路就走窄了。<br><br>分论点三：成长的路很长，不妨埋头深耕、提升自我——把确定性一点点攥在自己手中，定能收获“好结果”。行百里者半九十。真正彰显人生独特价值或许才是“好结果”。保持定力、持续用力，方能把蓝图变为现实。<br><br>行而不辍，未来可期。盲从“大结果”，不如干出“好结果”是一场接力跑，每一棒都要跑出好成绩。让我们干在实处、走在前列，交出无愧于时代的答卷。</span></div>
+      </div>
+
+    <div class="footer">📌 本文精读由人民日报评论原文整理，仅供申论备考积累使用 · 2026-12-06</div>
+  </div>
+</div>
+
+<script>
+(function(){
+  function bindFx(){
+    var btns = document.querySelectorAll('.fx-toggle');
+    for(var i=0;i<btns.length;i++){
+      var btn = btns[i];
+      if(btn.getAttribute('data-fxbound')) continue;
+      btn.setAttribute('data-fxbound','1');
+      btn.addEventListener('click', function(){
+        var ans = this.nextElementSibling;
+        if(ans && ans.className && ans.className.indexOf('fx-answer')>-1){
+          var on = ans.classList.toggle('show');
+          this.textContent = on ? '🙈 收起参考答案' : '👀 显示参考答案（先自己写一遍）';
+        }
+      });
+    }
+  }
+  if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', bindFx); }
+  else { bindFx(); }
+})();
+</script>
+
+</body>
+</html>
