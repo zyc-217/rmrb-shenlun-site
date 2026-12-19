@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>人民日报评论精读 | 从干部体验送外卖说起</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: #f5f6f7;
+    color: #333;
+    line-height: 1.8;
+    padding: 10px;
+  }
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    overflow: hidden;
+  }
+  .header {
+    background: linear-gradient(135deg, #c41e3a 0%, #8b0000 100%);
+    color: #fff;
+    padding: 20px 24px;
+    text-align: center;
+  }
+  .header .tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    margin-bottom: 10px;
+  }
+  .header h1 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    line-height: 1.45;
+  }
+  .header .meta {
+    font-size: 13px;
+    opacity: 0.9;
+    margin-top: 6px;
+  }
+  .content {
+    padding: 18px 22px;
+  }
+  .section-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #c41e3a;
+    margin: 18px 0 9px 0;
+    padding-left: 12px;
+    border-left: 4px solid #c41e3a;
+  }
+  .article-body {
+    font-size: 14.5px;
+    line-height: 1.78;
+    text-align: justify;
+  }
+  .article-body p {
+    margin-bottom: 9px;
+    text-indent: 2em;
+  }
+  /* 总论点 */
+  .thesis {
+    background: #fff5f5;
+    border: 1px solid #ffcdd2;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 11px 0;
+    font-weight: 700;
+    color: #8b0000;
+    text-indent: 0 !important;
+  }
+  /* 分论点 */
+  .sub-thesis {
+    background: #f0f7ff;
+    border-left: 4px solid #1976d2;
+    padding: 11px 15px;
+    margin: 11px 0;
+    font-weight: 700;
+    color: #0d47a1;
+    text-indent: 0 !important;
+  }
+  /* 亮点标注 */
+  .highlight-gold {
+    background: linear-gradient(transparent 60%, #ffe082 60%);
+    font-weight: 600;
+  }
+  .highlight-blue {
+    background: linear-gradient(transparent 60%, #90caf9 60%);
+    color: #1565c0;
+    font-weight: 600;
+  }
+  .highlight-green {
+    background: linear-gradient(transparent 60%, #a5d6a7 60%);
+    color: #2e7d32;
+    font-weight: 600;
+  }
+  .highlight-purple {
+    background: linear-gradient(transparent 60%, #ce93d8 60%);
+    color: #6a1b9a;
+    font-weight: 600;
+  }
+  /* 分析模块 */
+  .analysis-box {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 12px;
+  }
+  .analysis-box h3 {
+    font-size: 15px;
+    color: #333;
+    margin-bottom: 10px;
+  }
+  .analysis-item {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 8px;
+    align-items: flex-start;
+  }
+  .analysis-item .label {
+    background: #c41e3a;
+    color: #fff;
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+    margin-top: 3px;
+  }
+  .analysis-item .label.blue { background: #1976d2; }
+  .analysis-item .text {
+    flex: 1;
+    font-size: 13.5px;
+    color: #555;
+    line-height: 1.72;
+  }
+  /* 考点标签 */
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0;
+  }
+  .tag-item {
+    background: #e8f5e9;
+    color: #2e7d32;
+    font-size: 13px;
+    padding: 4px 12px;
+    border-radius: 16px;
+    border: 1px solid #a5d6a7;
+  }
+  /* 图例 */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 10px 0;
+    padding: 11px;
+    background: #fafafa;
+    border-radius: 8px;
+    font-size: 13px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .legend-color {
+    width: 24px;
+    height: 12px;
+    border-radius: 2px;
+  }
+  .gold { background: #ffe082; }
+  .blue { background: #90caf9; }
+  .green { background: #a5d6a7; }
+  .purple { background: #ce93d8; }
+  .legend-box { background: #fff5f5; border: 1px solid #ffcdd2; }
+  .legend-sub { background: #f0f7ff; border-left: 3px solid #1976d2; }
+  /* 素材卡片 */
+  .material-card {
+    background: #fff8e1;
+    border: 1px solid #ffcc80;
+    border-radius: 8px;
+    padding: 11px 15px;
+    margin: 8px 0;
+  }
+  .material-card .tag-shenlun {
+    display: inline-block;
+    background: #ff9800;
+    color: #fff;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+  .material-card p {
+    font-size: 14.5px;
+    color: #5d4037;
+    margin: 0;
+    text-indent: 0 !important;
+    line-height: 1.72;
+  }
+  /* 写作迁移 */
+  .migration-card {
+    background: #e3f2fd;
+    border-left: 4px solid #1976d2;
+    border-radius: 8px;
+    padding: 11px 15px;
+    margin: 8px 0;
+  }
+  .migration-card .tag-mig {
+    display: inline-block;
+    background: #1976d2;
+    color: #fff;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+  .migration-card p {
+    font-size: 13.5px;
+    color: #0d47a1;
+    margin: 0;
+    text-indent: 0 !important;
+    line-height: 1.72;
+  }
+  .footer {
+    text-align: center;
+    padding: 14px;
+    font-size: 12px;
+    color: #999;
+    border-top: 1px solid #eee;
+  }
+  .speaker { color: #8b0000; font-weight: 600; }
+  .byline { text-align: right; font-size: 13px; color: #888; text-indent: 0 !important; margin-top: 4px; }
+
+  /* 真题自测：答案隐藏 + 展开按钮 */
+  .fx-toggle{display:inline-block;margin:10px 0 4px;padding:7px 15px;background:#c41e3a;color:#fff;border:none;border-radius:9px;font-size:13px;cursor:pointer;}
+  .fx-toggle:hover{background:#a01830;}
+  .fx-answer{display:none;}
+  .fx-answer.show{display:block;}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="tag">📰 人民日报评论精读</div>
+    <h1>从干部体验送外卖说起</h1>
+    <div class="meta">人民日报·人民时评 | 干部作风·调查研究·基层治理·换位思考·求真务实 | 2026年12月17日 | 第05版</div>
+    <div class="meta" style="margin-top:4px;">主题：调查研究／干部作风／群众路线／基层治理／换位思考／科学决策／问题导向／闭环管理／新业态监管／以人民为中心</div>
+  </div>
+
+  <div class="content">
+    <!-- ①申论考点标签 -->
+    <div class="section-title">① 申论考点标签</div>
+    <div class="tag-list">
+      <span class="tag-item">调查研究</span>
+      <span class="tag-item">干部作风</span>
+      <span class="tag-item">群众路线</span>
+      <span class="tag-item">基层治理</span>
+      <span class="tag-item">换位思考</span>
+      <span class="tag-item">求真务实</span>
+      <span class="tag-item">科学决策</span>
+      <span class="tag-item">问题导向</span>
+      <span class="tag-item">闭环管理</span>
+      <span class="tag-item">新业态监管</span>
+      <span class="tag-item">民生保障</span>
+      <span class="tag-item">年轻干部</span>
+      <span class="tag-item">实干精神</span>
+      <span class="tag-item">系统观念</span>
+      <span class="tag-item">以人民为中心</span>
+      <span class="tag-item">角色互换</span>
+      <span class="tag-item">治理效能</span>
+      <span class="tag-item">切中肯綮</span>
+      <span class="tag-item">把自己摆进去</span>
+      <span class="tag-item">从解决一件事到治理一类事</span>
+    </div>
+    <div class="analysis-box" style="margin-top:10px;">
+      <h3>🎯 高频命题角度提示</h3>
+        <div class="analysis-item"><span class="label">议论文</span><span class="text">适配“<b>干部作风／调查研究／基层治理／新业态监管</b>”等主题；本文以干部体验送外卖的新闻破题，用“换位体察—找准需求—实效闭环”三层递进回答“体验式调研是不是作秀”之问，末段以“把自己摆进去”收束，是写“作风建设／群众路线／科学决策”类作文的时评范本。</span></div>
+        <div class="analysis-item"><span class="label blue">综合分析题</span><span class="text">可谈对“体验式调研”的理解——表层是干部换岗跑单的现象，深层是群众立场与角色互换带来的视角革命，本质是让决策从“应然的逻辑”回到“实然的复杂”，关键在“作秀还是做事，看是否有下文”。</span></div>
+        <div class="analysis-item"><span class="label blue">归纳概括题</span><span class="text">可概括干部体验式调研的做法与成效：滨州10名青年骨干14天跑1148单发现145个问题；洛阳15名机关干部卧底送餐排查食安隐患；两地随后补齐38个老旧小区门牌、修正43家商户地址、建立问题台账销号管理。</span></div>
+        <div class="analysis-item"><span class="label blue">对策题</span><span class="text"><b>下沉一线换位体验——在角色互换中体察群众冷暖</b>／<b>深挖真实需求——从个案体感走向科学决策</b>／<b>健全闭环机制——以整改回访检验调研成色</b>／<b>升级治理层级——从解决一件事到治理一类事</b>。</span></div>
+        <div class="analysis-item"><span class="label blue">公文写作</span><span class="text">（讲话稿／倡议书）可作“改进调查研究、锤炼务实作风”主题讲话稿或倡议书，倡导下沉一线、换位思考、问题导向、闭环整改，号召年轻干部养成“先到现场再下判断”的习惯。</span></div>
+    </div>
+
+    <!-- ②文章结构拆解 -->
+    <div class="section-title">② 文章结构拆解</div>
+    <div class="analysis-box">
+      <h3>🧩 文章骨架（总—分三：体察冷暖／找准需求／检验实效—总）</h3>
+        <div class="analysis-item"><span class="label">新闻破题</span><span class="text">以滨州、洛阳干部体验送外卖的具体新闻切入，点出多地“边跑单边摸底”的体验式调研（第1段）。</span></div>
+        <div class="analysis-item"><span class="label">设问立靶</span><span class="text">以“是不是作秀？究竟能解决多少问题？”设问，亮出“关键在于以调研推动工作、改善治理”的核心判断（第2段）。</span></div>
+        <div class="analysis-item"><span class="label blue">分论一</span><span class="text"><b>尝过百般滋味，才懂一线冷暖</b>（原第3段首句转色块，第3—5段从沉下去的意义、跑单体感写到群众立场）。</span></div>
+        <div class="analysis-item"><span class="label blue">分论二</span><span class="text"><b>穿上对方的鞋，走一遍同样的路，方能看清困境、找准需求</b>（原第7段第2句提炼转色块，第6—7段从年轻干部作风锤炼写到精准发现真问题）。</span></div>
+        <div class="analysis-item"><span class="label blue">分论三</span><span class="text"><b>调研的成色终究要由实效来检验</b>（原第8段首句转色块，第8—9段从“调研—发现—整改—回访”闭环写到“解决一件事”升级为“治理一类事”）。</span></div>
+        <div class="analysis-item"><span class="label">辩证收束</span><span class="text">由网友热议切入，肯定求真务实作风，同时强调体验式调研并非唯一解法、换位思考意识必不可少（第10段）。</span></div>
+        <div class="analysis-item"><span class="label">金句点题</span><span class="text">以“把自己摆进去”收尾，落到多到现场、多体难处，服务暖人心、收实效（第11段）。</span></div>
+        <div class="analysis-item"><span class="label blue">写作技法</span><span class="text">全文“总—分三—总”：以新闻事实破题、以公众质疑立靶、以三层论证作答；段内“案例数据＋体感细节＋总书记话语＋说理”交织，设问与辩证兼备，小切口见大道理。</span></div>
+    </div>
+
+    <!-- ③原文精读 -->
+    <div class="section-title">③ 原文精读</div>
+    <div class="legend">
+      <div class="legend-item"><span class="legend-color legend-box"></span>总论点色块</div>
+      <div class="legend-item"><span class="legend-color legend-sub"></span>分论点色块</div>
+      <div class="legend-item"><span class="legend-color gold"></span>金色=金句/名言</div>
+      <div class="legend-item"><span class="legend-color blue"></span>蓝色=规范表述/政策术语</div>
+      <div class="legend-item"><span class="legend-color green"></span>绿色=数据/事实论据</div>
+      <div class="legend-item"><span class="legend-color purple"></span>紫色=辩证关系/哲理</div>
+    </div>
+
+    <div class="article-body">
+      <div class="thesis">【总论点】干部体验送外卖，价值不在“跑了多少单”，而在以换位思考体察一线冷暖、以真实需求校准决策、以整改闭环检验成效。<span class="highlight-gold">“把自己摆进去”，多到问题生长的现场走一走</span>，把共品酸甜苦辣的体感转化为<span class="highlight-blue">科学决策与有效治理</span>的行动，才能实现从“解决一件事”到“治理一类事”的跃升。<span class="highlight-purple">作秀还是做事，关键看是否“有下文”</span>。</div>
+
+      <p>近来，多地党委社会工作部、市场监管局等部门的干部体验送外卖。山东滨州，<span class="highlight-green">10名青年业务骨干以骑手身份参与配送，14天完成1148单，发现145个问题</span>；河南洛阳，15名机关干部“卧底”送餐，排查食安隐患、倾听骑手诉求……多个省份，干部边跑单边摸底的<span class="highlight-blue">体验式调研</span>，引发关注。</p>
+
+      <p>相关新闻的评论区，有掌声，也不乏质疑：<span class="highlight-purple">是不是作秀？究竟能解决多少问题？</span><span class="highlight-gold">打消这种质疑，关键在于以调研推动工作、改善治理。</span></p>
+
+      <div class="sub-thesis">【分论点一】尝过百般滋味，才懂一线冷暖。</div>
+
+      <p><span class="highlight-gold">尝过百般滋味，才懂一线冷暖。</span>沉下去，这一动作本身便很有意义。座谈走访、问卷发放等调查方式，能收集民情民意。而体验式调研，则可以切身感受<span class="highlight-purple">群众尚未说出口的一些痛点</span>。</p>
+
+      <p>有干部一天跑<span class="highlight-green">12小时只赚了41块钱</span>，收工时直言“这个钱太不好挣了”；有干部凌晨送餐不慎摔倒，疼得直咧嘴却想着先赔付，“<span class="highlight-gold">真切体会到了在算法与时间的夹缝中求生存的滋味</span>”……发自肺腑的感受，化作科学解难题的动力。</p>
+
+      <p>习近平总书记指出，“<span class="highlight-gold">坚定地同人民站在一起、想在一起、干在一起</span>”。这是<span class="highlight-blue">群众立场</span>，也是制胜密码。共品酸甜苦辣，有了这份换位思考，出台监管举措、优化服务方案时，自然会多一份<span class="highlight-purple">将心比心的体谅</span>，也更容易找到痛点所在，提出切中肯綮的办法。</p>
+
+      <div class="sub-thesis">【分论点二】穿上对方的鞋，走一遍同样的路，方能看清困境、找准需求。</div>
+
+      <p>对年轻干部而言，体验式调研如同一堂生动的<span class="highlight-blue">入职培训课、群众路线课</span>，有助于转换视角、锤炼作风。坐在办公室看资料，容易想当然，只看到<span class="highlight-purple">应然的逻辑</span>，看不到<span class="highlight-purple">实然的复杂</span>。当下，无论是各地进行的送外卖调研，还是“下村日”“网约车跟岗”等活动，都是要让干部在做服务者前先当一回服务对象、任治理者前先摸清治理实情，于角色互换中对现实情况形成更立体的认知，养成“<span class="highlight-gold">先到现场再下判断</span>”的习惯。</p>
+
+      <p><span class="highlight-gold">调查研究的过程就是科学决策的过程。</span><span class="highlight-gold">穿上对方的鞋，走一遍同样的路，方能看清困境，找准需求。</span>正是在跑单中，各地干部发现：<span class="highlight-green">公用充电桩使用率低，是因为骑手普遍改用换电模式</span>；“暖蜂驿站”遇冷，根源在于选址绕路、耽误接单……亲身跑几趟，发现真问题，才能有针对性地弥合<span class="highlight-purple">政策设计与现实需求之间的罅隙</span>。</p>
+
+      <div class="sub-thesis">【分论点三】调研的成色终究要由实效来检验。</div>
+
+      <p><span class="highlight-gold">调研的成色终究要由实效来检验，作秀还是做事，关键看是否“有下文”。</span><span class="highlight-purple">老百姓最认实在理，不看你来过多少回，而看事办没办成。</span>调研之后，滨州陆续补齐<span class="highlight-green">38个老旧小区楼号门牌</span>，复核修正<span class="highlight-green">43家商户地址</span>；洛阳将排查出的证照不全、后厨脏乱等问题纳入台账，销号管理。一开始就奔着解决问题去，建立“<span class="highlight-blue">调研—发现—整改—回访</span>”的治理闭环，这样的下沉才有分量，才能赢得群众的信任和叫好。</p>
+
+      <p>体会奔波之苦，只是第一步。以具体场景的体感为起点，进行<span class="highlight-blue">全局层面的分析论证</span>，决策才会更科学。<span class="highlight-purple">跳出个案思维</span>，联动不同利益相关方交叉调研，归纳共性问题、找准病根，才能更好<span class="highlight-gold">从“解决一件事”升级为“治理一类事”</span>，为高质量发展打通堵点。</p>
+
+      <p>网友对干部送外卖的热议，折射出对<span class="highlight-blue">求真务实作风</span>的肯定。今天，<span class="highlight-green">新产业、新业态蓬勃发展</span>，基层治理的“问题域”不断拓宽。面对各类新课题，<span class="highlight-purple">到一线体验式调研并非唯一解法，但换位思考的意识必不可少</span>。</p>
+
+      <p><span class="highlight-gold">“把自己摆进去”</span>，多到问题生长的现场走一走，<span class="highlight-purple">多体会当事人的难处</span>，解难题也就有了新思路，服务更能暖人心、收实效。</p>
+
+      <p class="byline">（人民日报2026年12月17日 第05版 · 人民时评）</p>
+    </div>
+
+    <!-- ④申论金句素材 -->
+    <div class="section-title">④ 申论金句素材</div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·群众立场</span>
+      <p><b>坚定地同人民站在一起、想在一起、干在一起。</b>——写‘群众路线／人民立场’的权威表述，适合作分论点总起或结尾升华。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·换位体察</span>
+      <p><b>尝过百般滋味，才懂一线冷暖。</b>——写‘调查研究／换位思考’的凝练金句，对举工整，可作分论点或段落起句。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·一线体感</span>
+      <p><b>真切体会到了在算法与时间的夹缝中求生存的滋味。</b>——写‘新业态劳动者权益／基层治理’的细节化表达，以小见大，适合作议论文的例证句。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·作风养成</span>
+      <p><b>养成“先到现场再下判断”的习惯。</b>——写‘干部作风／求真务实’的规范表述，短促有力，适合作对策段总起。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·调研决策</span>
+      <p><b>调查研究的过程就是科学决策的过程。</b>——写‘调查研究／科学决策’的方法论金句，判断干脆，可作综合分析的原理句。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·换位方法</span>
+      <p><b>穿上对方的鞋，走一遍同样的路，方能看清困境，找准需求。</b>——写‘换位思考／问题导向’的形象表达，设喻贴切，适合作分论点。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·实效检验</span>
+      <p><b>调研的成色终究要由实效来检验，作秀还是做事，关键看是否“有下文”。</b>——写‘作风建设／实干’的犀利判断句，适合作辩证段或结尾。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·群众标准</span>
+      <p><b>老百姓最认实在理，不看你来过多少回，而看事办没办成。</b>——写‘群众满意／实干实绩’的质朴金句，适合作对策段收束。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·系统治理</span>
+      <p><b>从“解决一件事”升级为“治理一类事”。</b>——写‘由点到面／系统治理’的方法论金句，适合作综合分析深层剖析或对策升华。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·辩证补充</span>
+      <p><b>到一线体验式调研并非唯一解法，但换位思考的意识必不可少。</b>——写‘辩证思维／作风建设’的分寸感表述，避免绝对化，适合作辩证段。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·收束</span>
+      <p><b>“把自己摆进去”，多到问题生长的现场走一走，多体会当事人的难处。</b>——写‘自我革命／群众工作’的收束金句，适合作结尾点题。</p>
+    </div>
+
+    <!-- ⑤写作迁移应用 -->
+    <div class="section-title">⑤ 写作迁移应用</div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移一·结构</span>
+      <p>学“新闻破题—质疑立靶—三层作答—辩证收束”的论证链：先用事实与数据引题，再以公众疑问树靶，继以“换位体察—找准需求—实效闭环”逐层论证，末段补一句“并非唯一解法”的分寸，适用于“作风建设／基层治理”类作文。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移二·分论点</span>
+      <p>套用“体察冷暖／找准需求／检验实效”三段式分论点，形成“情感立场—认知方法—结果导向”的递进链，句式可统一为“……才能……”，直接迁移到“调查研究／为民服务”主题。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移三·辩证段</span>
+      <p>学“并非唯一解法，但……必不可少”的辩证表达，写“体验式调研与传统调研”“形式与实效”“个案与共性”的辩证关系，既肯定创新又避免神化，体现论证分寸。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移四·综合分析</span>
+      <p>学“表层—深层—本质”提炼法：表层是干部跑单体验，深层是角色互换带来的视角革命，本质是群众立场转化为科学决策，用于综合分析题的深挖。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移五·金句迁移</span>
+      <p>“调查研究的过程就是科学决策的过程”可作总论；“穿上对方的鞋，走一遍同样的路”可作分论点；“从解决一件事升级为治理一类事”可作结尾升华。</p>
+    </div>
+
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 归纳概括题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">给定资料介绍了「从干部体验送外卖说起」的相关实践。请概括其在工作中的主要做法与成效。（要求：全面、准确、有条理，不超过250字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">一是尝过百般滋味，才懂一线冷暖。<br>二是穿上对方的鞋，走一遍同样的路，方能看清困境、找准需求。<br>三是调研的成色终究要由实效来检验。</span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 综合分析题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">给定资料中强调「干部体验送外卖，价值不在“跑了多少单”，而在以换位思考体察一线冷暖、以真实需求校准决策、以整改闭环检验成效。“把自己摆进去”，多到问题生长的现场走一走，把共品酸甜苦辣的体感转化为科学决策与有效治理的行动，才能实现从“解决一件事”到“治理一类事”的跃升。作秀还是做事，关键看是否“有下文”。」。请谈谈你对这一观点的理解。（要求：观点明确，分析透彻，不超过300字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">一是尝过百般滋味，才懂一线冷暖。<br>二是穿上对方的鞋，走一遍同样的路，方能看清困境、找准需求。<br>三是调研的成色终究要由实效来检验。<br>综上，唯有统筹兼顾、系统施策，方能行稳致远。<br>可迁移金句：坚定地同人民站在一起、想在一起、干在一起</span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 对策建议题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">针对「从干部体验送外卖说起」推进中的难点，请提出切实可行的解决措施。（要求：对策具体、条理清晰，不超过300字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">一是下沉一线换位体验——在角色互换中体察群众冷暖。<br>二是深挖真实需求——从个案体感走向科学决策。<br>三是健全闭环机制——以整改回访检验调研成色。<br>四是升级治理层级——从解决一件事到治理一类事。<br>通过系统施策、久久为功，推动各项工作落地见效。<br>可迁移金句：坚定地同人民站在一起、想在一起、干在一起</span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 公文写作题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">假如你是相关单位工作人员，请根据给定资料，撰写一份《关于从干部体验送外卖说起的倡议书》（要求：格式规范、内容完整，不超过400字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text"><span style="display:block;text-align:center;font-weight:bold;font-size:1.1em;margin-bottom:14px;">关于从干部体验送外卖说起的倡议书</span><span style="display:block;margin-bottom:8px;">各相关单位（或广大市民朋友）：</span><span style="display:block;text-indent:2em;margin-bottom:6px;">为扎实推进从干部体验送外卖说起，现就有关事项告知如下：</span><span style="display:block;text-indent:2em;margin-bottom:6px;">一、尝过百般滋味，才懂一线冷暖。</span><span style="display:block;text-indent:2em;margin-bottom:6px;">二、穿上对方的鞋，走一遍同样的路，方能看清困境、找准需求。</span><span style="display:block;text-indent:2em;margin-bottom:6px;">三、调研的成色终究要由实效来检验。</span><span style="display:block;text-indent:2em;margin-bottom:6px;">请各单位高度重视、抓好落实，共同推动工作取得实效。</span><span style="display:block;text-align:right;margin-top:18px;">XX单位<br>2026年X月X日</span><span style="display:block;margin-top:14px;color:#5b6b7a;font-size:.92em;">可迁移金句：坚定地同人民站在一起、想在一起、干在一起</span></span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 大作文论证题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">请结合给定资料，以「从干部体验送外卖说起」为主题，写一篇议论文。（要求：观点鲜明，论据充实，1000字左右）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">标题：从干部体验送外卖说起<br><br>时代之问，呼唤破题之策。从干部体验送外卖说起，是发展所需，也是民心所向。可从三个维度展开：尝过百般滋味，才懂一线冷暖、穿上对方的鞋，走一遍同样的路，方能看清困境、找准需求、调研的成色终究要由实效来检验。<br><br>分论点一：尝过百般滋味，才懂一线冷暖。方向对了，路再远也能抵达。坚定地同人民站在一起、想在一起、干在一起。<br><br>分论点二：穿上对方的鞋，走一遍同样的路，方能看清困境、找准需求。方法对了，事再难也能办成。尝过百般滋味，才懂一线冷暖。<br><br>分论点三：调研的成色终究要由实效来检验。行百里者半九十。真切体会到了在算法与时间的夹缝中求生存的滋味。保持定力、持续用力，方能把蓝图变为现实。<br><br>行而不辍，未来可期。从干部体验送外卖说起是一场接力跑，每一棒都要跑出好成绩。让我们干在实处、走在前列，交出无愧于时代的答卷。</span></div>
+      </div>
+
+    <div class="footer">📌 本文精读由人民日报评论原文整理，仅供申论备考积累使用 · 2026-12-19</div>
+  </div>
+</div>
+
+<script>
+(function(){
+  function bindFx(){
+    var btns = document.querySelectorAll('.fx-toggle');
+    for(var i=0;i<btns.length;i++){
+      var btn = btns[i];
+      if(btn.getAttribute('data-fxbound')) continue;
+      btn.setAttribute('data-fxbound','1');
+      btn.addEventListener('click', function(){
+        var ans = this.nextElementSibling;
+        if(ans && ans.className && ans.className.indexOf('fx-answer')>-1){
+          var on = ans.classList.toggle('show');
+          this.textContent = on ? '🙈 收起参考答案' : '👀 显示参考答案（先自己写一遍）';
+        }
+      });
+    }
+  }
+  if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', bindFx); }
+  else { bindFx(); }
+})();
+</script>
+
+</body>
+</html>
