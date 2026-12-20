@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>人民日报评论精读 | 创新既要“造锤子”，也要“找钉子”</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: #f5f6f7;
+    color: #333;
+    line-height: 1.8;
+    padding: 10px;
+  }
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    overflow: hidden;
+  }
+  .header {
+    background: linear-gradient(135deg, #c41e3a 0%, #8b0000 100%);
+    color: #fff;
+    padding: 20px 24px;
+    text-align: center;
+  }
+  .header .tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    margin-bottom: 10px;
+  }
+  .header h1 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    line-height: 1.45;
+  }
+  .header .meta {
+    font-size: 13px;
+    opacity: 0.9;
+    margin-top: 6px;
+  }
+  .content {
+    padding: 18px 22px;
+  }
+  .section-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #c41e3a;
+    margin: 18px 0 9px 0;
+    padding-left: 12px;
+    border-left: 4px solid #c41e3a;
+  }
+  .article-body {
+    font-size: 14.5px;
+    line-height: 1.78;
+    text-align: justify;
+  }
+  .article-body p {
+    margin-bottom: 9px;
+    text-indent: 2em;
+  }
+  /* 总论点 */
+  .thesis {
+    background: #fff5f5;
+    border: 1px solid #ffcdd2;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 11px 0;
+    font-weight: 700;
+    color: #8b0000;
+    text-indent: 0 !important;
+  }
+  /* 分论点 */
+  .sub-thesis {
+    background: #f0f7ff;
+    border-left: 4px solid #1976d2;
+    padding: 11px 15px;
+    margin: 11px 0;
+    font-weight: 700;
+    color: #0d47a1;
+    text-indent: 0 !important;
+  }
+  /* 亮点标注 */
+  .highlight-gold {
+    background: linear-gradient(transparent 60%, #ffe082 60%);
+    font-weight: 600;
+  }
+  .highlight-blue {
+    background: linear-gradient(transparent 60%, #90caf9 60%);
+    color: #1565c0;
+    font-weight: 600;
+  }
+  .highlight-green {
+    background: linear-gradient(transparent 60%, #a5d6a7 60%);
+    color: #2e7d32;
+    font-weight: 600;
+  }
+  .highlight-purple {
+    background: linear-gradient(transparent 60%, #ce93d8 60%);
+    color: #6a1b9a;
+    font-weight: 600;
+  }
+  /* 分析模块 */
+  .analysis-box {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 12px;
+  }
+  .analysis-box h3 {
+    font-size: 15px;
+    color: #333;
+    margin-bottom: 10px;
+  }
+  .analysis-item {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 8px;
+    align-items: flex-start;
+  }
+  .analysis-item .label {
+    background: #c41e3a;
+    color: #fff;
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+    margin-top: 3px;
+  }
+  .analysis-item .label.blue { background: #1976d2; }
+  .analysis-item .text {
+    flex: 1;
+    font-size: 13.5px;
+    color: #555;
+    line-height: 1.72;
+  }
+  /* 考点标签 */
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0;
+  }
+  .tag-item {
+    background: #e8f5e9;
+    color: #2e7d32;
+    font-size: 13px;
+    padding: 4px 12px;
+    border-radius: 16px;
+    border: 1px solid #a5d6a7;
+  }
+  /* 图例 */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 10px 0;
+    padding: 11px;
+    background: #fafafa;
+    border-radius: 8px;
+    font-size: 13px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .legend-color {
+    width: 24px;
+    height: 12px;
+    border-radius: 2px;
+  }
+  .gold { background: #ffe082; }
+  .blue { background: #90caf9; }
+  .green { background: #a5d6a7; }
+  .purple { background: #ce93d8; }
+  .legend-box { background: #fff5f5; border: 1px solid #ffcdd2; }
+  .legend-sub { background: #f0f7ff; border-left: 3px solid #1976d2; }
+  /* 素材卡片 */
+  .material-card {
+    background: #fff8e1;
+    border: 1px solid #ffcc80;
+    border-radius: 8px;
+    padding: 11px 15px;
+    margin: 8px 0;
+  }
+  .material-card .tag-shenlun {
+    display: inline-block;
+    background: #ff9800;
+    color: #fff;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+  .material-card p {
+    font-size: 14.5px;
+    color: #5d4037;
+    margin: 0;
+    text-indent: 0 !important;
+    line-height: 1.72;
+  }
+  /* 写作迁移 */
+  .migration-card {
+    background: #e3f2fd;
+    border-left: 4px solid #1976d2;
+    border-radius: 8px;
+    padding: 11px 15px;
+    margin: 8px 0;
+  }
+  .migration-card .tag-mig {
+    display: inline-block;
+    background: #1976d2;
+    color: #fff;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+  .migration-card p {
+    font-size: 13.5px;
+    color: #0d47a1;
+    margin: 0;
+    text-indent: 0 !important;
+    line-height: 1.72;
+  }
+  .footer {
+    text-align: center;
+    padding: 14px;
+    font-size: 12px;
+    color: #999;
+    border-top: 1px solid #eee;
+  }
+  .speaker { color: #8b0000; font-weight: 600; }
+  .byline { text-align: right; font-size: 13px; color: #888; text-indent: 0 !important; margin-top: 4px; }
+
+  /* 真题自测：答案隐藏 + 展开按钮 */
+  .fx-toggle{display:inline-block;margin:10px 0 4px;padding:7px 15px;background:#c41e3a;color:#fff;border:none;border-radius:9px;font-size:13px;cursor:pointer;}
+  .fx-toggle:hover{background:#a01830;}
+  .fx-answer{display:none;}
+  .fx-answer.show{display:block;}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="tag">📰 人民日报评论精读</div>
+    <h1>创新既要“造锤子”，也要“找钉子”</h1>
+    <div class="meta">人民日报·人民时评 | 科技创新·场景创新·新质生产力·需求导向·协同创新 | 2026年12月10日 | 第05版</div>
+    <div class="meta" style="margin-top:4px;">主题：科技创新／场景创新／新质生产力／需求导向／问题导向／开放性／协同创新／因地制宜／创新链产业链／两创融合／高质量发展</div>
+  </div>
+
+  <div class="content">
+    <!-- ①申论考点标签 -->
+    <div class="section-title">① 申论考点标签</div>
+    <div class="tag-list">
+      <span class="tag-item">科技创新</span>
+      <span class="tag-item">场景创新</span>
+      <span class="tag-item">新质生产力</span>
+      <span class="tag-item">需求导向</span>
+      <span class="tag-item">问题导向</span>
+      <span class="tag-item">开放性</span>
+      <span class="tag-item">协同创新</span>
+      <span class="tag-item">因地制宜</span>
+      <span class="tag-item">创新链产业链</span>
+      <span class="tag-item">精准供给</span>
+      <span class="tag-item">政策工具</span>
+      <span class="tag-item">原始创新</span>
+      <span class="tag-item">技术攻关</span>
+      <span class="tag-item">两创融合</span>
+      <span class="tag-item">高质量发展</span>
+      <span class="tag-item">改革创新</span>
+      <span class="tag-item">系统观念</span>
+      <span class="tag-item">精准施策</span>
+      <span class="tag-item">打通堵点</span>
+      <span class="tag-item">试错空间</span>
+      <span class="tag-item">订单式创新</span>
+      <span class="tag-item">开放赛场</span>
+    </div>
+    <div class="analysis-box" style="margin-top:10px;">
+      <h3>🎯 高频命题角度提示</h3>
+        <div class="analysis-item"><span class="label">议论文</span><span class="text">适配“<b>科技创新／场景创新／新质生产力／高质量发展</b>”等主题；本文以“两张清单”新闻破题，用“找准钉子—锻好锤子—避免同质化”三层递进回答“以场景牵引创新”之问，末段以“涓涓细流汇成浩荡动能”收束，是写“创新驱动／两创融合”类作文的时评范本。</span></div>
+        <div class="analysis-item"><span class="label blue">综合分析题</span><span class="text">可谈对“以场景牵引创新”的理解——表层是各地发布场景供需清单的现象，深层是把创新成果与应用需求精准对接的方法论，本质是让市场在真实场景中检验技术、让需求反向牵引攻关，关键在“打通从创新到转化的链条”。</span></div>
+        <div class="analysis-item"><span class="label blue">归纳概括题</span><span class="text">可概括各地以场景牵引创新的做法成效：浙江发布首批“浙里好场景”供需清单涵盖具身机器人、人工智能、氢能；贵州开放人工智能应用场景覆盖20多个行业；成都高新区发布122项需求清单、454项能力清单；国家发改委推出首批136项标志性重大应用场景项目清单。</span></div>
+        <div class="analysis-item"><span class="label blue">对策题</span><span class="text"><b>找准“钉子”——以需求为导向主动问需深挖卡点</b>／<b>锻好“锤子”——以开放性汇聚多元主体同台竞技</b>／<b>避免同质化——以因地制宜各展其长各尽其能</b>／<b>完善政策工具——从给要素转向给机会给环境给规则</b>。</span></div>
+        <div class="analysis-item"><span class="label blue">公文写作</span><span class="text">（讲话稿／倡议书）可作“以场景牵引创新、加快建设场景创新体系”主题讲话稿或倡议书，倡导主动问需、开放共享、因地制宜，号召各类主体在真实场景中检验能力、产出成果。</span></div>
+    </div>
+
+    <!-- ②文章结构拆解 -->
+    <div class="section-title">② 文章结构拆解</div>
+    <div class="analysis-box">
+      <h3>🧩 文章骨架（总—分三：找准钉子／锻好锤子／避免同质化—总）</h3>
+        <div class="analysis-item"><span class="label">新闻破题</span><span class="text">以“两张清单”（场景机遇清单／场景能力清单）成为多地促进科技创新抓手切入，列举浙江、贵州、成都做法（第1—4段）。</span></div>
+        <div class="analysis-item"><span class="label">提炼命题</span><span class="text">以“两张清单，指向同一个命题：以场景牵引创新”点题，用“场景为何重要”设问引出“锤子—钉子”之喻与两条创新路径（第5—7段）。</span></div>
+        <div class="analysis-item"><span class="label">辩证立意</span><span class="text">指出技术创新的两种单向思维，强调场景建设打通创新与应用堵点，并上升为“新型政策工具”（第8—10段）。</span></div>
+        <div class="analysis-item"><span class="label blue">分论一</span><span class="text"><b>找准“钉子”，不妨以需求为导向</b>（原第11段首句转色块；第11—13段从赞皇红枣企业案例写到深挖真实技术卡点）。</span></div>
+        <div class="analysis-item"><span class="label blue">分论二</span><span class="text"><b>锻好“锤子”，必须坚持开放性</b>（原第14段首句转色块；第14—16段从136项场景清单写到“开放赛场”多元主体共享）。</span></div>
+        <div class="analysis-item"><span class="label blue">分论三</span><span class="text"><b>无论是“拿着锤子找钉子”，还是“看到钉子造锤子”，都必须避免同质化</b>（原第17段转色块；第17—19段从三地差异化布局写到因地制宜发展新质生产力）。</span></div>
+        <div class="analysis-item"><span class="label">金句收束</span><span class="text">以“给新技术一片扎根的土壤，给新产业一片成长的空间，创新的涓涓细流终将汇聚成高质量发展的浩荡动能”作结（第20段）。</span></div>
+        <div class="analysis-item"><span class="label blue">写作技法</span><span class="text">全文“总—分三—总”：以新闻清单破题、以设问与比喻立论、以三层对策作答、以设喻金句收束；段内“案例数据＋概念对举＋政策术语＋说理”交织，辩证贯通，小切口见大道理。</span></div>
+    </div>
+
+    <!-- ③原文精读 -->
+    <div class="section-title">③ 原文精读</div>
+    <div class="legend">
+      <div class="legend-item"><span class="legend-color legend-box"></span>总论点色块</div>
+      <div class="legend-item"><span class="legend-color legend-sub"></span>分论点色块</div>
+      <div class="legend-item"><span class="legend-color gold"></span>金色=金句/名言</div>
+      <div class="legend-item"><span class="legend-color blue"></span>蓝色=规范表述/政策术语</div>
+      <div class="legend-item"><span class="legend-color green"></span>绿色=数据/事实论据</div>
+      <div class="legend-item"><span class="legend-color purple"></span>紫色=辩证关系/哲理</div>
+    </div>
+
+    <div class="article-body">
+      <div class="thesis">【总论点】<span class="highlight-gold">以场景牵引创新</span>，正是要打通创新与应用的堵点——既给前沿技术提供试错空间、让技术有用武之地，也把一线需求找出来、引导创新资源精准汇聚。<span class="highlight-blue">创新既要“造锤子”，也要“找钉子”</span>；路径不分优劣，<span class="highlight-purple">关键在于能否打通从创新到转化的链条</span>，让创新资源在真实场景中精准汇聚、产出成果。</div>
+
+      <p>场景建设，正是要打通创新与应用的堵点，既给前沿技术提供试错空间，让技术有用武之地，也把一线需求找出来，引导创新资源精准汇聚。</p>
+
+      <p>近段时间，“两张清单”成为多地促进科技创新的<span class="highlight-blue">一大抓手</span>。</p>
+
+      <p>一张是<span class="highlight-blue">场景机遇清单</span>，“我有什么场景，需要哪些技术”；一张是<span class="highlight-blue">场景能力清单</span>，“我有哪些技术，能应用到什么场景”。</p>
+
+      <p>比如：浙江发布首批“浙里好场景”供需清单，涵盖<span class="highlight-green">具身机器人、人工智能、氢能</span>等领域；贵州发布第三批人工智能应用场景开放清单，覆盖工业制造、山地农业、文化旅游等<span class="highlight-green">20多个行业</span>；四川成都高新区集中发布2026年场景清单，包括<span class="highlight-green">122项需求清单、454项能力清单</span>……</p>
+
+      <p><span class="highlight-gold">“两张清单”，指向同一个命题：以场景牵引创新。</span></p>
+
+      <p>场景为何重要？</p>
+
+      <p>有人把创新成果比喻成“锤子”，把具体应用比喻成“钉子”，究竟是“拿着锤子找钉子”，还是“看到钉子造锤子”，得看自己有什么。<span class="highlight-purple">这在一定程度上指出了创新的两种路径</span>：一种是从原始创新出发，再到真实环境中去检验实用性、落地可能性；另一种则是从真实需求出发，反向牵引技术攻关，实现创新突破。<span class="highlight-gold">路径不分优劣，关键在于能否打通从创新到转化的链条。</span></p>
+
+      <p>技术创新，忌讳两种单向思维：要么认为只要技术先进，就不愁没有市场；要么短视求稳，只盯眼前问题，不愿投入面向未来的探索。<span class="highlight-purple">前者容易成为“展厅里的创新”，后者则可能止步不前。</span></p>
+
+      <p>场景建设，正是要打通创新与应用的堵点，既给前沿技术提供试错空间，让技术有用武之地，也把一线需求找出来，引导创新资源精准汇聚。</p>
+
+      <p>往深看一层，<span class="highlight-blue">场景建设还是一种新型政策工具</span>。从“划园区”“给要素”到“定场景”“给机会”“给环境”“给规则”，今天的政策不能只盯着提供资金、土地等要素支持，更需要搭建平台、完善规则，让各类主体在真实场景中检验能力、产出成果。场景用得如何，直接关系创新成效。</p>
+
+      <p>如何更好建设和培育场景？</p>
+
+      <div class="sub-thesis">【分论点一】找准“钉子”，不妨以需求为导向。</div>
+
+      <p>找准“钉子”，不妨以需求为导向。<span class="highlight-gold">与其坐等诉求，不如主动问需。</span></p>
+
+      <p>河北石家庄赞皇县一家红枣加工企业，<span class="highlight-green">人工采收损伤大、分拣效率低、劳动力短缺</span>。企业方知道有痛处，但不知道如何用技术解决。<span class="highlight-blue">场景经理人</span>实地调研后，帮企业把“效率低”的模糊痛点，拆解为“AI（人工智能）视觉识别成熟度、多机器人协同采收、高精度多级分拣模型”等<span class="highlight-blue">可量化需求</span>，最终形成“红枣智能采收与分拣协同作业应用场景”。</p>
+
+      <p><span class="highlight-gold">需求不光是收集出来的，更是挖出来的。</span>有技术经理人直言，企业虽然能清晰表述出自身需求，但真正制约发展的技术卡点，需要深入挖掘才能找准。主动作为，用好场景经理人、技术经理人等队伍，用专业的技术“嗅觉”和丰富的产业经验找准企业真实需求，才能唤醒更多沉睡的创新“种子”。</p>
+
+      <div class="sub-thesis">【分论点二】锻好“锤子”，必须坚持开放性。</div>
+
+      <p>锻好“锤子”，必须坚持开放性。<span class="highlight-gold">场景开放力度越大，越能促进技术创新、产品推广。</span></p>
+
+      <p>前不久，国家发展改革委等部门推出首批<span class="highlight-green">136项标志性重大应用场景项目清单</span>。场景项目敞开大门吸引民营企业、中小企业、科研院所等各类主体一同参与建设。</p>
+
+      <p><span class="highlight-gold">场景不应成为“专属资产”，而是各类主体共享的“开放赛场”。</span>把验证的机会、共享的机遇，真正送到更多主体手上，让<span class="highlight-purple">不同规模、不同所有制、不同领域的创新力量</span>在同一场景中同台竞技、协同创新，创新的动能才会更足。</p>
+
+      <div class="sub-thesis">【分论点三】无论是“拿着锤子找钉子”，还是“看到钉子造锤子”，都必须避免同质化。</div>
+
+      <p>无论是“拿着锤子找钉子”，还是“看到钉子造锤子”，都必须避免同质化。</p>
+
+      <p>在首批标志性重大应用场景项目清单中，北京瞄准<span class="highlight-green">6G、脑机接口</span>等技术；浙江聚焦<span class="highlight-green">智慧医疗、智慧港口</span>等领域；广东立足制造业与海洋产业优势，布局<span class="highlight-green">新型储能、深海探测与海底资源开发</span>……</p>
+
+      <p><span class="highlight-gold">坚持有所为有所不为，各展其长、各尽其能，场景建设和培育的过程，就会成为因地制宜发展新质生产力的实践。</span></p>
+
+      <p><span class="highlight-gold">创新既要“造锤子”，也要“找钉子”。给新技术一片扎根的土壤，给新产业一片成长的空间，创新的涓涓细流，终将汇聚成高质量发展的浩荡动能。</span></p>
+
+      <p class="byline">（人民日报2026年12月10日 第05版 · 人民时评）</p>
+    </div>
+
+    <!-- ④申论金句素材 -->
+    <div class="section-title">④ 申论金句素材</div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·点题</span>
+      <p><b>“两张清单”，指向同一个命题：以场景牵引创新。</b>——写‘科技创新／场景创新’的凝练判断句，适合作总论点或分论点总起。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·辩证路径</span>
+      <p><b>路径不分优劣，关键在于能否打通从创新到转化的链条。</b>——写‘创新驱动／两创融合’的方法论金句，分寸感强，适合作综合分析的原理句。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·两种思维</span>
+      <p><b>前者容易成为“展厅里的创新”，后者则可能止步不前。</b>——写‘创新与实践／面向未来’的犀利判断，形象对举，适合作辩证段。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·政策工具</span>
+      <p><b>从“划园区”“给要素”到“定场景”“给机会”“给环境”“给规则”。</b>——写‘政府作为／营商环境’的规范表述，层级递进，适合作对策段总起。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·需求导向</span>
+      <p><b>找准“钉子”，不妨以需求为导向。与其坐等诉求，不如主动问需。</b>——写‘问题导向／精准供给’的对策金句，短促有力，适合作分论点。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·深挖需求</span>
+      <p><b>需求不光是收集出来的，更是挖出来的。</b>——写‘调查研究／主动作为’的哲理句，对举工整，适合作段落起句。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·开放性</span>
+      <p><b>锻好“锤子”，必须坚持开放性。场景开放力度越大，越能促进技术创新、产品推广。</b>——写‘开放合作／协同创新’的判断句，适合作分论点。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·开放赛场</span>
+      <p><b>场景不应成为“专属资产”，而是各类主体共享的“开放赛场”。</b>——写‘公平竞争／多元参与’的形象表达，设喻贴切，适合作议论文的例证句。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·辩证同质化</span>
+      <p><b>无论是“拿着锤子找钉子”，还是“看到钉子造锤子”，都必须避免同质化。</b>——写‘因地制宜／差异化发展’的辩证句，适合作辩证段或分论点。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·因地制宜</span>
+      <p><b>坚持有所为有所不为，各展其长、各尽其能。</b>——写‘因地制宜／各展优势’的规范表述，判断干脆，适合作对策段收束。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·收束</span>
+      <p><b>给新技术一片扎根的土壤，给新产业一片成长的空间，创新的涓涓细流，终将汇聚成高质量发展的浩荡动能。</b>——写‘创新生态／高质量发展’的收束金句，设喻宏大，适合作结尾升华。</p>
+    </div>
+
+    <!-- ⑤写作迁移应用 -->
+    <div class="section-title">⑤ 写作迁移应用</div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移一·结构</span>
+      <p>学“清单破题—设问立论—三层作答—设喻收束”的论证链：先用政策事实与数据引题，再以“场景为何重要”设问、以“锤子—钉子”之喻立论，继以“找准钉子—锻好锤子—避免同质化”逐层论证，末段以“涓涓细流汇成浩荡动能”设喻收束，适用于“科技创新／新质生产力”类作文。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移二·分论点</span>
+      <p>套用“找准钉子／锻好锤子／避免同质化”三段式分论点，形成“需求导向—开放共享—因地制宜”的递进链，句式统一为“……，关键在于……”，直接迁移到“创新驱动／高质量发展”主题。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移三·辩证段</span>
+      <p>学“路径不分优劣，关键在于……”“不应成为……而是……”的辩证表达，写“原始创新与需求牵引”“技术先进与市场转化”“统一布局与因地制宜”的辩证关系，既肯定两面又作出取舍，体现论证分寸。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移四·综合分析</span>
+      <p>学“表层—深层—本质”提炼法：表层是各地发布场景供需清单，深层是创新链与产业链对接的方法论，本质是让市场在真实场景中检验技术、让需求反向牵引攻关，用于综合分析题的深挖。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移五·金句迁移</span>
+      <p>“两张清单，指向同一个命题：以场景牵引创新”可作总论；“需求不光是收集出来的，更是挖出来的”可作分论点；“创新的涓涓细流，终将汇聚成高质量发展的浩荡动能”可作结尾升华。</p>
+    </div>
+
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 归纳概括题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">给定资料介绍了「创新既要“造锤子”，也要“找钉子”」的相关实践。请概括其在工作中的主要做法与成效。（要求：全面、准确、有条理，不超过250字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">一是找准“钉子”，不妨以需求为导向。<br>二是锻好“锤子”，必须坚持开放性。<br>三是无论是“拿着锤子找钉子”，还是“看到钉子造锤子”，都必须避免同质化。</span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 综合分析题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">给定资料中强调「以场景牵引创新，正是要打通创新与应用的堵点——既给前沿技术提供试错空间、让技术有用武之地，也把一线需求找出来、引导创新资源精准汇聚。创新既要“造锤子”，也要“找钉子”；路径不分优劣，关键在于能否打通从创新到转化的链条，让创新资源在真实场景中精准汇聚、产出成果。」。请谈谈你对这一观点的理解。（要求：观点明确，分析透彻，不超过300字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">一是找准“钉子”，不妨以需求为导向。<br>二是锻好“锤子”，必须坚持开放性。<br>三是无论是“拿着锤子找钉子”，还是“看到钉子造锤子”，都必须避免同质化。<br>综上，唯有统筹兼顾、系统施策，方能行稳致远。<br>可迁移金句：“两张清单”，指向同一个命题：以场景牵引创新</span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 对策建议题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">针对「创新既要“造锤子”，也要“找钉子”」推进中的难点，请提出切实可行的解决措施。（要求：对策具体、条理清晰，不超过300字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">一是找准“钉子”——以需求为导向主动问需深挖卡点。<br>二是锻好“锤子”——以开放性汇聚多元主体同台竞技。<br>三是避免同质化——以因地制宜各展其长各尽其能。<br>四是完善政策工具——从给要素转向给机会给环境给规则。<br>通过系统施策、久久为功，推动各项工作落地见效。<br>可迁移金句：“两张清单”，指向同一个命题：以场景牵引创新</span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 公文写作题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">假如你是相关单位工作人员，请根据给定资料，撰写一份《关于创新既要“造锤子”，也要“找钉子”的倡议书》（要求：格式规范、内容完整，不超过400字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text"><span style="display:block;text-align:center;font-weight:bold;font-size:1.1em;margin-bottom:14px;">关于创新既要“造锤子”，也要“找钉子”的倡议书</span><span style="display:block;margin-bottom:8px;">各相关单位（或广大市民朋友）：</span><span style="display:block;text-indent:2em;margin-bottom:6px;">为扎实推进创新既要“造锤子”，也要“找钉子”，现就有关事项告知如下：</span><span style="display:block;text-indent:2em;margin-bottom:6px;">一、找准“钉子”，不妨以需求为导向。</span><span style="display:block;text-indent:2em;margin-bottom:6px;">二、锻好“锤子”，必须坚持开放性。</span><span style="display:block;text-indent:2em;margin-bottom:6px;">三、无论是“拿着锤子找钉子”，还是“看到钉子造锤子”，都必须避免同质化。</span><span style="display:block;text-indent:2em;margin-bottom:6px;">请各单位高度重视、抓好落实，共同推动工作取得实效。</span><span style="display:block;text-align:right;margin-top:18px;">XX单位<br>2026年X月X日</span><span style="display:block;margin-top:14px;color:#5b6b7a;font-size:.92em;">可迁移金句：“两张清单”，指向同一个命题：以场景牵引创新</span></span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 大作文论证题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">请结合给定资料，以「创新既要“造锤子”，也要“找钉子”」为主题，写一篇议论文。（要求：观点鲜明，论据充实，1000字左右）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">标题：创新既要“造锤子”，也要“找钉子”<br><br>时代之问，呼唤破题之策。创新既要“造锤子”，也要“找钉子”，是发展所需，也是民心所向。可从三个维度展开：找准“钉子”，不妨以需求为导向、锻好“锤子”，必须坚持开放性、无论是“拿着锤子找钉子”，还是“看到钉子造锤子”，都必须避免同质化。<br><br>分论点一：找准“钉子”，不妨以需求为导向。方向对了，路再远也能抵达。“两张清单”，指向同一个命题：以场景牵引创新。<br><br>分论点二：锻好“锤子”，必须坚持开放性。方法对了，事再难也能办成。路径不分优劣，关键在于能否打通从创新到转化的链条。<br><br>分论点三：无论是“拿着锤子找钉子”，还是“看到钉子造锤子”，都必须避免同质化。行百里者半九十。前者容易成为“展厅里的创新”，后者则可能止步不前。保持定力、持续用力，方能把蓝图变为现实。<br><br>行而不辍，未来可期。创新既要“造锤子”，也要“找钉子”是一场接力跑，每一棒都要跑出好成绩。让我们干在实处、走在前列，交出无愧于时代的答卷。</span></div>
+      </div>
+
+    <div class="footer">📌 本文精读由人民日报评论原文整理，仅供申论备考积累使用 · 2026-12-20</div>
+  </div>
+</div>
+
+<script>
+(function(){
+  function bindFx(){
+    var btns = document.querySelectorAll('.fx-toggle');
+    for(var i=0;i<btns.length;i++){
+      var btn = btns[i];
+      if(btn.getAttribute('data-fxbound')) continue;
+      btn.setAttribute('data-fxbound','1');
+      btn.addEventListener('click', function(){
+        var ans = this.nextElementSibling;
+        if(ans && ans.className && ans.className.indexOf('fx-answer')>-1){
+          var on = ans.classList.toggle('show');
+          this.textContent = on ? '🙈 收起参考答案' : '👀 显示参考答案（先自己写一遍）';
+        }
+      });
+    }
+  }
+  if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', bindFx); }
+  else { bindFx(); }
+})();
+</script>
+
+</body>
+</html>
