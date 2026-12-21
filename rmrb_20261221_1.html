@@ -1,0 +1,480 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>人民日报评论精读 | 涵养克制使用AI的能力</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: #f5f6f7;
+    color: #333;
+    line-height: 1.8;
+    padding: 10px;
+  }
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    overflow: hidden;
+  }
+  .header {
+    background: linear-gradient(135deg, #c41e3a 0%, #8b0000 100%);
+    color: #fff;
+    padding: 20px 24px;
+    text-align: center;
+  }
+  .header .tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    margin-bottom: 10px;
+  }
+  .header h1 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    line-height: 1.45;
+  }
+  .header .meta {
+    font-size: 13px;
+    opacity: 0.9;
+    margin-top: 6px;
+  }
+  .content {
+    padding: 18px 22px;
+  }
+  .section-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #c41e3a;
+    margin: 18px 0 9px 0;
+    padding-left: 12px;
+    border-left: 4px solid #c41e3a;
+  }
+  .article-body {
+    font-size: 14.5px;
+    line-height: 1.78;
+    text-align: justify;
+  }
+  .article-body p {
+    margin-bottom: 9px;
+    text-indent: 2em;
+  }
+  /* 总论点 */
+  .thesis {
+    background: #fff5f5;
+    border: 1px solid #ffcdd2;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 11px 0;
+    font-weight: 700;
+    color: #8b0000;
+    text-indent: 0 !important;
+  }
+  /* 分论点 */
+  .sub-thesis {
+    background: #f0f7ff;
+    border-left: 4px solid #1976d2;
+    padding: 11px 15px;
+    margin: 11px 0;
+    font-weight: 700;
+    color: #0d47a1;
+    text-indent: 0 !important;
+  }
+  /* 亮点标注 */
+  .highlight-gold {
+    background: linear-gradient(transparent 60%, #ffe082 60%);
+    font-weight: 600;
+  }
+  .highlight-blue {
+    background: linear-gradient(transparent 60%, #90caf9 60%);
+    color: #1565c0;
+    font-weight: 600;
+  }
+  .highlight-green {
+    background: linear-gradient(transparent 60%, #a5d6a7 60%);
+    color: #2e7d32;
+    font-weight: 600;
+  }
+  .highlight-purple {
+    background: linear-gradient(transparent 60%, #ce93d8 60%);
+    color: #6a1b9a;
+    font-weight: 600;
+  }
+  /* 分析模块 */
+  .analysis-box {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 12px;
+  }
+  .analysis-box h3 {
+    font-size: 15px;
+    color: #333;
+    margin-bottom: 10px;
+  }
+  .analysis-item {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 8px;
+    align-items: flex-start;
+  }
+  .analysis-item .label {
+    background: #c41e3a;
+    color: #fff;
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+    margin-top: 3px;
+  }
+  .analysis-item .label.blue { background: #1976d2; }
+  .analysis-item .text {
+    flex: 1;
+    font-size: 13.5px;
+    color: #555;
+    line-height: 1.72;
+  }
+  /* 考点标签 */
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0;
+  }
+  .tag-item {
+    background: #e8f5e9;
+    color: #2e7d32;
+    font-size: 13px;
+    padding: 4px 12px;
+    border-radius: 16px;
+    border: 1px solid #a5d6a7;
+  }
+  /* 图例 */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 10px 0;
+    padding: 11px;
+    background: #fafafa;
+    border-radius: 8px;
+    font-size: 13px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .legend-color {
+    width: 24px;
+    height: 12px;
+    border-radius: 2px;
+  }
+  .gold { background: #ffe082; }
+  .blue { background: #90caf9; }
+  .green { background: #a5d6a7; }
+  .purple { background: #ce93d8; }
+  .legend-box { background: #fff5f5; border: 1px solid #ffcdd2; }
+  .legend-sub { background: #f0f7ff; border-left: 3px solid #1976d2; }
+  /* 素材卡片 */
+  .material-card {
+    background: #fff8e1;
+    border: 1px solid #ffcc80;
+    border-radius: 8px;
+    padding: 11px 15px;
+    margin: 8px 0;
+  }
+  .material-card .tag-shenlun {
+    display: inline-block;
+    background: #ff9800;
+    color: #fff;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+  .material-card p {
+    font-size: 14.5px;
+    color: #5d4037;
+    margin: 0;
+    text-indent: 0 !important;
+    line-height: 1.72;
+  }
+  /* 写作迁移 */
+  .migration-card {
+    background: #e3f2fd;
+    border-left: 4px solid #1976d2;
+    border-radius: 8px;
+    padding: 11px 15px;
+    margin: 8px 0;
+  }
+  .migration-card .tag-mig {
+    display: inline-block;
+    background: #1976d2;
+    color: #fff;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+  .migration-card p {
+    font-size: 13.5px;
+    color: #0d47a1;
+    margin: 0;
+    text-indent: 0 !important;
+    line-height: 1.72;
+  }
+  .footer {
+    text-align: center;
+    padding: 14px;
+    font-size: 12px;
+    color: #999;
+    border-top: 1px solid #eee;
+  }
+  .speaker { color: #8b0000; font-weight: 600; }
+  .byline { text-align: right; font-size: 13px; color: #888; text-indent: 0 !important; margin-top: 4px; }
+
+  /* 真题自测：答案隐藏 + 展开按钮 */
+  .fx-toggle{display:inline-block;margin:10px 0 4px;padding:7px 15px;background:#c41e3a;color:#fff;border:none;border-radius:9px;font-size:13px;cursor:pointer;}
+  .fx-toggle:hover{background:#a01830;}
+  .fx-answer{display:none;}
+  .fx-answer.show{display:block;}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="tag">📰 人民日报评论精读</div>
+    <h1>涵养克制使用AI的能力</h1>
+    <div class="meta">人民日报·人民时评 | 人工智能·科技伦理·教育治理·教育公平·立德树人 | 2026年12月21日 | 第05版</div>
+    <div class="meta" style="margin-top:4px;">主题：人工智能／科技伦理／教育治理／人的主体性／独立思考／教育公平／数字鸿沟／立德树人／问题意识／创新人才</div>
+  </div>
+
+  <div class="content">
+    <!-- ①申论考点标签 -->
+    <div class="section-title">① 申论考点标签</div>
+    <div class="tag-list">
+      <span class="tag-item">人工智能</span>
+      <span class="tag-item">科技伦理</span>
+      <span class="tag-item">教育治理</span>
+      <span class="tag-item">人的主体性</span>
+      <span class="tag-item">认知卸载</span>
+      <span class="tag-item">思维外包</span>
+      <span class="tag-item">独立思考</span>
+      <span class="tag-item">教育公平</span>
+      <span class="tag-item">数字鸿沟</span>
+      <span class="tag-item">立德树人</span>
+      <span class="tag-item">问题意识</span>
+      <span class="tag-item">思辨力</span>
+      <span class="tag-item">创造力</span>
+      <span class="tag-item">算力资源</span>
+      <span class="tag-item">普惠共享</span>
+      <span class="tag-item">教育变革</span>
+      <span class="tag-item">数字素养</span>
+      <span class="tag-item">批判思维</span>
+      <span class="tag-item">创新人才</span>
+      <span class="tag-item">工具理性</span>
+      <span class="tag-item">因材施教</span>
+      <span class="tag-item">高质量发展</span>
+    </div>
+    <div class="analysis-box" style="margin-top:10px;">
+      <h3>🎯 高频命题角度提示</h3>
+        <div class="analysis-item"><span class="label">议论文</span><span class="text">适配“<b>人工智能／教育治理／人的主体性／立德树人</b>”主题；本文以多所高校发放词元破题，用“明确边界—启发问题—公平普惠”三层递进回答“如何涵养克制使用人工智能的能力”之问，末段以“真正重要的是人”收束，是写“科技伦理／教育变革”类作文的时评范本。</span></div>
+        <div class="analysis-item"><span class="label blue">综合分析题</span><span class="text">可谈对“涵养克制使用人工智能的能力”的理解——表层是高校发放算力额度的现象，深层是“把工具作为辅助而非思考替身”的方法论，本质是坚守人的主体性、落实立德树人，关键在既会用工具又不被工具替代。</span></div>
+        <div class="analysis-item"><span class="label blue">归纳概括题</span><span class="text">可概括高校引导理性使用人工智能的做法成效：中国科学技术大学推出“词元计划”每人每天1亿额度；北京邮电大学为近万名新生开通免费算力账户；同济大学每周发放1亿额度；针对400余所高校1953名学生的调查显示使用比例达99.18%，教学转向启发提问、梳理逻辑、形成判断。</span></div>
+        <div class="analysis-item"><span class="label blue">对策题</span><span class="text"><b>明确使用边界——把工具作为学习辅助而非思考替身</b>／<b>转变教学重点——启发提问梳理逻辑形成判断</b>／<b>促进资源公平——以算力普惠弥合数字鸿沟</b>／<b>坚守育人本位——以立德树人塑造健康人格</b>。</span></div>
+        <div class="analysis-item"><span class="label blue">公文写作</span><span class="text">（倡议书／讲话稿）可作“理性使用人工智能、涵养克制能力”主题倡议书，倡导明确边界、勤于思考、维护公平，号召师生把工具用在提升创造力上、不做思维的旁观者。</span></div>
+    </div>
+
+    <!-- ②文章结构拆解 -->
+    <div class="section-title">② 文章结构拆解</div>
+    <div class="analysis-box">
+      <h3>🧩 文章骨架（总—分三：明确边界／启发问题／公平普惠—总）</h3>
+        <div class="analysis-item"><span class="label">现象破题</span><span class="text">以多所大学向师生发放词元切入——中科大“词元计划”每人每天1亿额度、北邮近万名新生免费算力账户、同济每周1亿额度，指出算力额度正成为高校基础配置（第1段）。</span></div>
+        <div class="analysis-item"><span class="label blue">数据立论</span><span class="text">以400余所高校1953名本科生调查、99.18%使用比例引出总论点“不仅要学会协同，更应注重涵养克制使用的能力”（第2段）。</span></div>
+        <div class="analysis-item"><span class="label blue">分论一</span><span class="text"><b>克制使用，不是拒绝使用，而是清醒认识到使用的边界</b>（原第3—4段：制作课件的创意应源于自己、查阅资料不能外包消化，做实验写作业写论文均只作辅助）。</span></div>
+        <div class="analysis-item"><span class="label blue">分论二</span><span class="text"><b>当知识获取变得容易，教学更不应止步于让学生知道，还要启发学生提出问题、构建逻辑、形成判断</b>（原第5—7段：认知捷径弱化求索过程、屠呦呦从古籍获启示、工具无法替代直觉敏感想象反思）。</span></div>
+        <div class="analysis-item"><span class="label blue">分论三</span><span class="text"><b>发放词元不仅着眼效率提升，更立足实现资源的公平分配</b>（原第8—9段：算力维度的新差距、资源向薄弱倾斜、弥合数字鸿沟、成为普惠性资源）。</span></div>
+        <div class="analysis-item"><span class="label">价值收束</span><span class="text">从“把注意力放在智能上面”转到“真正重要的是人——教育的目标是立德树人”，赋能教育的归宿是提升创造能力、文明素养、塑造健康人格（第10段）。</span></div>
+        <div class="analysis-item"><span class="label blue">写作技法</span><span class="text">全文“总—分三—总”，以“发放额度”新闻破题、以调查数据立论、以三层对策作答、以价值判断收束；段内“数据事实＋概念对举＋案例佐证＋哲理金句”交织，小切口见大道理。</span></div>
+    </div>
+
+    <!-- ③原文精读 -->
+    <div class="section-title">③ 原文精读</div>
+    <div class="legend">
+      <div class="legend-item"><span class="legend-color legend-box"></span>总论点色块</div>
+      <div class="legend-item"><span class="legend-color legend-sub"></span>分论点色块</div>
+      <div class="legend-item"><span class="legend-color gold"></span>金色=金句/名言</div>
+      <div class="legend-item"><span class="legend-color blue"></span>蓝色=规范表述/政策术语</div>
+      <div class="legend-item"><span class="legend-color green"></span>绿色=数据/事实论据</div>
+      <div class="legend-item"><span class="legend-color purple"></span>紫色=辩证关系/哲理</div>
+    </div>
+
+    <div class="article-body">
+      <div class="thesis">【总论点】<span class="highlight-gold">当AI广泛渗入大学教育，我们不仅要学会与AI协同，更应注重涵养克制使用AI的能力。</span></div>
+
+      <p>近段时间，多所大学向师生发放词元（Token），引发关注。中国科学技术大学推出<span class="highlight-blue">“词元计划”</span>，向全校师生提供每人每天<span class="highlight-green">1亿Token额度</span>；北京邮电大学为<span class="highlight-green">近万名新生</span>开通免费AI（人工智能）算力账户；同济大学每周向全体师生发放<span class="highlight-green">1亿Token</span>。这意味着<span class="highlight-blue">AI算力使用额度</span>，正在成为高校的一项<span class="highlight-blue">基础配置</span>。</p>
+
+      <p>一项针对全国<span class="highlight-green">400余所高校1953名本科生</span>的调查显示，<span class="highlight-green">99.18%</span>的受访学生使用AI。<span class="highlight-gold">当AI广泛渗入大学教育，我们不仅要学会与AI协同，更应注重涵养克制使用AI的能力。</span></p>
+
+      <div class="sub-thesis">【分论点一】克制使用，不是拒绝使用，而是清醒认识到使用的边界。</div>
+
+      <p><span class="highlight-gold">克制使用AI，不是拒绝使用，而是清醒认识到使用AI的边界</span>：可以把AI作为学习的<span class="highlight-blue">辅助工具</span>，但不能<span class="highlight-blue">“认知卸载”</span>或<span class="highlight-blue">“思维外包”</span>，而要始终保持<span class="highlight-blue">人的主观能动性</span>，并对AI生成的内容保持<span class="highlight-purple">反思和批判</span>。</p>
+
+      <p>比如说，可以让AI帮助制作PPT，但是制作PPT的创意想法应源于自己的思考；可以让AI帮忙查阅文献，但是不能把知识的消化和提炼也交给AI。在做实验、写作业、写论文等各种场景，<span class="highlight-purple">应把AI作为辅助工具，帮助自己实现提升，而不是作为学习的替身或思考的替代</span>。</p>
+
+      <div class="sub-thesis">【分论点二】当知识获取变得容易，教学更应启发学生提出问题、构建逻辑、形成判断。</div>
+
+      <p><span class="highlight-gold">当知识获取变得容易，教学更不应止步于让学生知道，还要启发学生提出问题、构建逻辑、形成判断。</span></p>
+
+      <p>不同于传统搜索引擎，AI能够重新组织素材，生成看似逻辑严密的答案。直接拿来用，不再反复修改论证甚至与同学辩论争议，<span class="highlight-purple">这样的认知捷径，容易弱化学习求索与创新突破这个过程的重要性</span>。</p>
+
+      <p>屠呦呦团队在解决青蒿提取物药效不稳定时，从葛洪的<span class="highlight-green">《肘后备急方》</span>中发现新的提取思路，最终获取具有稳定药效的<span class="highlight-green">青蒿素结构</span>。这个科学发现案例给人启示。<span class="highlight-gold">AI可以从多个角度提供信息，但它无法提供科学家的直觉、敏感、想象和反思。</span>因此，<span class="highlight-purple">当知识不再稀缺</span>，大学应该更加注重培养学生发现问题的能力，让学生具有更强的<span class="highlight-blue">思辨力、想象力和创造力</span>，能够从零散的信息中构建逻辑链路，形成<span class="highlight-blue">系统化的认知</span>。</p>
+
+      <div class="sub-thesis">【分论点三】发放词元不仅着眼效率提升，更立足实现资源公平分配。</div>
+
+      <p><span class="highlight-gold">大学发放Token，不仅着眼于以AI赋能学习的效率提升，更立足于实现AI资源的公平分配。</span></p>
+
+      <p>AI时代，<span class="highlight-purple">教育差距可能会出现在一个新的维度</span>，即谁拥有更多的算力资源、有能力持续调用高质量AI服务，谁就可能获得更强的学习和研究能力。因此，大学面向师生发放Token，有助于促进AI资源的公平普惠，一定程度上弥合教育领域的<span class="highlight-blue">数智鸿沟</span>。以AI驱动<span class="highlight-blue">教学、课程、评价体系</span>等教育变革，要让AI成为提高学习效率的“利器”，更成为保障人自由全面发展的<span class="highlight-blue">普惠性资源</span>。</p>
+
+      <p>人们在谈论人工智能的时候，总是把注意力放在智能上面，希望算力更强大、算法更聪明，能够更好提升效率、提供便利。但从教育的视角出发，<span class="highlight-gold">真正重要的是人——教育的目标是立德树人，人是价值指向。</span>AI赋能教育，最终是要提升人的<span class="highlight-blue">创造能力、文明素养</span>，塑造<span class="highlight-blue">健康人格</span>。</p>
+
+      <p class="byline">（人民日报2026年12月21日 第05版 · 人民时评）</p>
+    </div>
+
+    <!-- ④申论金句素材 -->
+    <div class="section-title">④ 申论金句素材</div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·总论点</span>
+      <p><b>当AI广泛渗入大学教育，我们不仅要学会协同，更应注重涵养克制使用的能力。</b>——写‘科技伦理／人工智能教育’的总论点句，辩证周全，适合作开头点题。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·边界</span>
+      <p><b>克制使用，不是拒绝使用，而是清醒认识到使用的边界。</b>——写‘工具理性／人的主体性’的辩证金句，正反对照，适合作分论点。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·主体性</span>
+      <p><b>可以把工具作为学习的辅助，但不能‘认知卸载’或‘思维外包’，而要始终保持人的主观能动性。</b>——写‘独立思考／主动学习’的规范表述，适合作对策段总起。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·教学</span>
+      <p><b>当知识获取变得容易，教学更不应止步于让学生知道，还要启发学生提出问题、构建逻辑、形成判断。</b>——写‘教育改革／启发式教学’的判断句，适合作分论点。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·捷径</span>
+      <p><b>认知捷径，容易弱化学习求索与创新突破这个过程的重要性。</b>——写‘过程与结果／求真务实’的警醒句，适合作辩证段。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·不可替代</span>
+      <p><b>技术可以从多个角度提供信息，但它无法提供科学家的直觉、敏感、想象和反思。</b>——写‘人的创造力／不可替代性’的金句，适合作论据后升华。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·问题意识</span>
+      <p><b>当知识不再稀缺，大学应该更加注重培养学生发现问题的能力。</b>——写‘问题导向／创新人才’的判断句，适合作对策段。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·公平</span>
+      <p><b>要让技术成为提高学习效率的‘利器’，更成为保障人自由全面发展的普惠性资源。</b>——写‘教育公平／普惠共享’的递进金句，适合作结尾。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·鸿沟</span>
+      <p><b>教育差距可能会出现在一个新的维度。</b>——写‘数字鸿沟／公平议题’的警示句，适合作分析段起句。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·育人</span>
+      <p><b>真正重要的是人——教育的目标是立德树人，人是价值指向。</b>——写‘以人为本／立德树人’的价值金句，适合作总论点或结尾。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·收束</span>
+      <p><b>技术赋能教育，最终是要提升人的创造能力、文明素养，塑造健康人格。</b>——写‘教育现代化的价值归宿’的收束金句，适合作结尾升华。</p>
+    </div>
+
+    <!-- ⑤写作迁移应用 -->
+    <div class="section-title">⑤ 写作迁移应用</div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移一·结构</span>
+      <p>学“新闻破题—数据立论—三层作答—价值收束”的论证链：先以高校发放算力额度引题，再以调查数据点出总论点，继以“明确边界—启发问题—公平普惠”逐层论证，末段以“真正重要的是人”升华，适用于“人工智能治理／教育变革”类作文。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移二·分论点</span>
+      <p>套用“明确边界／启发问题／公平普惠”三段式分论点，形成“会用工具—勤于思考—资源共享”的递进链，句式统一为“不是……而是……”“不仅……更……”，直接迁移到“科技伦理／立德树人”主题。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移三·辩证段</span>
+      <p>学“不是……而是……”“不仅……更……”“看似……实则……”的辩证表达，写“工具与人”“效率与公平”“智能与育人”的辩证关系，既肯定技术价值又守住人的主体性，体现论证分寸。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移四·综合分析</span>
+      <p>学“表层—深层—本质”提炼法：表层是高校发放算力额度，深层是“把工具作为辅助而非思考替身”的方法论，本质是坚守人的主体性、落实立德树人，用于综合分析题的深挖。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移五·金句迁移</span>
+      <p>“克制使用，不是拒绝使用，而是清醒认识到使用的边界”可作分论点；“教育差距可能会出现在一个新的维度”可作分析段起句；“真正重要的是人——教育的目标是立德树人”可作结尾升华。</p>
+    </div>
+
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 归纳概括题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">给定资料介绍了「涵养克制使用AI的能力」的相关实践。请概括其在工作中的主要做法与成效。（要求：全面、准确、有条理，不超过250字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">一是克制使用，不是拒绝使用，而是清醒认识到使用的边界。<br>二是当知识获取变得容易，教学更应启发学生提出问题、构建逻辑、形成判断。<br>三是发放词元不仅着眼效率提升，更立足实现资源公平分配。</span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 综合分析题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">给定资料中强调「当AI广泛渗入大学教育，我们不仅要学会与AI协同，更应注重涵养克制使用AI的能力。」。请谈谈你对这一观点的理解。（要求：观点明确，分析透彻，不超过300字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">一是克制使用，不是拒绝使用，而是清醒认识到使用的边界。<br>二是当知识获取变得容易，教学更应启发学生提出问题、构建逻辑、形成判断。<br>三是发放词元不仅着眼效率提升，更立足实现资源公平分配。<br>综上，唯有统筹兼顾、系统施策，方能行稳致远。<br>可迁移金句：当AI广泛渗入大学教育，我们不仅要学会协同，更应注重涵养克制使用的能力</span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 对策建议题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">针对「涵养克制使用AI的能力」推进中的难点，请提出切实可行的解决措施。（要求：对策具体、条理清晰，不超过300字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">一是明确使用边界——把工具作为学习辅助而非思考替身。<br>二是转变教学重点——启发提问梳理逻辑形成判断。<br>三是促进资源公平——以算力普惠弥合数字鸿沟。<br>四是坚守育人本位——以立德树人塑造健康人格。<br>通过系统施策、久久为功，推动各项工作落地见效。<br>可迁移金句：当AI广泛渗入大学教育，我们不仅要学会协同，更应注重涵养克制使用的能力</span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 公文写作题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">假如你是相关单位工作人员，请根据给定资料，撰写一份《关于涵养克制使用AI的能力的倡议书》（要求：格式规范、内容完整，不超过400字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text"><span style="display:block;text-align:center;font-weight:bold;font-size:1.1em;margin-bottom:14px;">关于涵养克制使用AI的能力的倡议书</span><span style="display:block;margin-bottom:8px;">各相关单位（或广大市民朋友）：</span><span style="display:block;text-indent:2em;margin-bottom:6px;">为扎实推进涵养克制使用AI的能力，现就有关事项告知如下：</span><span style="display:block;text-indent:2em;margin-bottom:6px;">一、克制使用，不是拒绝使用，而是清醒认识到使用的边界。</span><span style="display:block;text-indent:2em;margin-bottom:6px;">二、当知识获取变得容易，教学更应启发学生提出问题、构建逻辑、形成判断。</span><span style="display:block;text-indent:2em;margin-bottom:6px;">三、发放词元不仅着眼效率提升，更立足实现资源公平分配。</span><span style="display:block;text-indent:2em;margin-bottom:6px;">请各单位高度重视、抓好落实，共同推动工作取得实效。</span><span style="display:block;text-align:right;margin-top:18px;">XX单位<br>2026年X月X日</span><span style="display:block;margin-top:14px;color:#5b6b7a;font-size:.92em;">可迁移金句：当AI广泛渗入大学教育，我们不仅要学会协同，更应注重涵养克制使用的能力</span></span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 大作文论证题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">请结合给定资料，以「涵养克制使用AI的能力」为主题，写一篇议论文。（要求：观点鲜明，论据充实，1000字左右）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">标题：涵养克制使用AI的能力<br><br>时代之问，呼唤破题之策。涵养克制使用AI的能力，是发展所需，也是民心所向。可从三个维度展开：克制使用，不是拒绝使用，而是清醒认识到使用的边界、当知识获取变得容易，教学更应启发学生提出问题、构建逻辑、形成判断、发放词元不仅着眼效率提升，更立足实现资源公平分配。<br><br>分论点一：克制使用，不是拒绝使用，而是清醒认识到使用的边界。方向对了，路再远也能抵达。当AI广泛渗入大学教育，我们不仅要学会协同，更应注重涵养克制使用的能力。<br><br>分论点二：当知识获取变得容易，教学更应启发学生提出问题、构建逻辑、形成判断。方法对了，事再难也能办成。克制使用，不是拒绝使用，而是清醒认识到使用的边界。<br><br>分论点三：发放词元不仅着眼效率提升，更立足实现资源公平分配。行百里者半九十。可以把工具作为学习的辅助，但不能‘认知卸载’或‘思维外包’，而要始终保持人的主观能动性。保持定力、持续用力，方能把蓝图变为现实。<br><br>行而不辍，未来可期。涵养克制使用AI的能力是一场接力跑，每一棒都要跑出好成绩。让我们干在实处、走在前列，交出无愧于时代的答卷。</span></div>
+      </div>
+
+    <div class="footer">📌 本文精读由人民日报评论原文整理，仅供申论备考积累使用 · 2026-12-21</div>
+  </div>
+</div>
+
+<script>
+(function(){
+  function bindFx(){
+    var btns = document.querySelectorAll('.fx-toggle');
+    for(var i=0;i<btns.length;i++){
+      var btn = btns[i];
+      if(btn.getAttribute('data-fxbound')) continue;
+      btn.setAttribute('data-fxbound','1');
+      btn.addEventListener('click', function(){
+        var ans = this.nextElementSibling;
+        if(ans && ans.className && ans.className.indexOf('fx-answer')>-1){
+          var on = ans.classList.toggle('show');
+          this.textContent = on ? '🙈 收起参考答案' : '👀 显示参考答案（先自己写一遍）';
+        }
+      });
+    }
+  }
+  if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', bindFx); }
+  else { bindFx(); }
+})();
+</script>
+
+</body>
+</html>

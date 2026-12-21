@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>人民日报评论精读 | 冬灌与冬藏的启示</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: #f5f6f7;
+    color: #333;
+    line-height: 1.8;
+    padding: 10px;
+  }
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    overflow: hidden;
+  }
+  .header {
+    background: linear-gradient(135deg, #c41e3a 0%, #8b0000 100%);
+    color: #fff;
+    padding: 20px 24px;
+    text-align: center;
+  }
+  .header .tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    margin-bottom: 10px;
+  }
+  .header h1 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    line-height: 1.45;
+  }
+  .header .meta {
+    font-size: 13px;
+    opacity: 0.9;
+    margin-top: 6px;
+  }
+  .content {
+    padding: 18px 22px;
+  }
+  .section-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #c41e3a;
+    margin: 18px 0 9px 0;
+    padding-left: 12px;
+    border-left: 4px solid #c41e3a;
+  }
+  .article-body {
+    font-size: 14.5px;
+    line-height: 1.78;
+    text-align: justify;
+  }
+  .article-body p {
+    margin-bottom: 9px;
+    text-indent: 2em;
+  }
+  /* 总论点 */
+  .thesis {
+    background: #fff5f5;
+    border: 1px solid #ffcdd2;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 11px 0;
+    font-weight: 700;
+    color: #8b0000;
+    text-indent: 0 !important;
+  }
+  /* 分论点 */
+  .sub-thesis {
+    background: #f0f7ff;
+    border-left: 4px solid #1976d2;
+    padding: 11px 15px;
+    margin: 11px 0;
+    font-weight: 700;
+    color: #0d47a1;
+    text-indent: 0 !important;
+  }
+  /* 亮点标注 */
+  .highlight-gold {
+    background: linear-gradient(transparent 60%, #ffe082 60%);
+    font-weight: 600;
+  }
+  .highlight-blue {
+    background: linear-gradient(transparent 60%, #90caf9 60%);
+    color: #1565c0;
+    font-weight: 600;
+  }
+  .highlight-green {
+    background: linear-gradient(transparent 60%, #a5d6a7 60%);
+    color: #2e7d32;
+    font-weight: 600;
+  }
+  .highlight-purple {
+    background: linear-gradient(transparent 60%, #ce93d8 60%);
+    color: #6a1b9a;
+    font-weight: 600;
+  }
+  /* 分析模块 */
+  .analysis-box {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 12px;
+  }
+  .analysis-box h3 {
+    font-size: 15px;
+    color: #333;
+    margin-bottom: 10px;
+  }
+  .analysis-item {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 8px;
+    align-items: flex-start;
+  }
+  .analysis-item .label {
+    background: #c41e3a;
+    color: #fff;
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+    margin-top: 3px;
+  }
+  .analysis-item .label.blue { background: #1976d2; }
+  .analysis-item .text {
+    flex: 1;
+    font-size: 13.5px;
+    color: #555;
+    line-height: 1.72;
+  }
+  /* 考点标签 */
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0;
+  }
+  .tag-item {
+    background: #e8f5e9;
+    color: #2e7d32;
+    font-size: 13px;
+    padding: 4px 12px;
+    border-radius: 16px;
+    border: 1px solid #a5d6a7;
+  }
+  /* 图例 */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 10px 0;
+    padding: 11px;
+    background: #fafafa;
+    border-radius: 8px;
+    font-size: 13px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .legend-color {
+    width: 24px;
+    height: 12px;
+    border-radius: 2px;
+  }
+  .gold { background: #ffe082; }
+  .blue { background: #90caf9; }
+  .green { background: #a5d6a7; }
+  .purple { background: #ce93d8; }
+  .legend-box { background: #fff5f5; border: 1px solid #ffcdd2; }
+  .legend-sub { background: #f0f7ff; border-left: 3px solid #1976d2; }
+  /* 素材卡片 */
+  .material-card {
+    background: #fff8e1;
+    border: 1px solid #ffcc80;
+    border-radius: 8px;
+    padding: 11px 15px;
+    margin: 8px 0;
+  }
+  .material-card .tag-shenlun {
+    display: inline-block;
+    background: #ff9800;
+    color: #fff;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+  .material-card p {
+    font-size: 14.5px;
+    color: #5d4037;
+    margin: 0;
+    text-indent: 0 !important;
+    line-height: 1.72;
+  }
+  /* 写作迁移 */
+  .migration-card {
+    background: #e3f2fd;
+    border-left: 4px solid #1976d2;
+    border-radius: 8px;
+    padding: 11px 15px;
+    margin: 8px 0;
+  }
+  .migration-card .tag-mig {
+    display: inline-block;
+    background: #1976d2;
+    color: #fff;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+  .migration-card p {
+    font-size: 13.5px;
+    color: #0d47a1;
+    margin: 0;
+    text-indent: 0 !important;
+    line-height: 1.72;
+  }
+  .footer {
+    text-align: center;
+    padding: 14px;
+    font-size: 12px;
+    color: #999;
+    border-top: 1px solid #eee;
+  }
+  .speaker { color: #8b0000; font-weight: 600; }
+  .byline { text-align: right; font-size: 13px; color: #888; text-indent: 0 !important; margin-top: 4px; }
+
+  /* 真题自测：答案隐藏 + 展开按钮 */
+  .fx-toggle{display:inline-block;margin:10px 0 4px;padding:7px 15px;background:#c41e3a;color:#fff;border:none;border-radius:9px;font-size:13px;cursor:pointer;}
+  .fx-toggle:hover{background:#a01830;}
+  .fx-answer{display:none;}
+  .fx-answer.show{display:block;}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="tag">📰 人民日报评论精读</div>
+    <h1>冬灌与冬藏的启示</h1>
+    <div class="meta">人民日报·评论员观察 | 战略思维·长期主义·厚积薄发·未雨绸缪·辩证思维 | 2026年12月21日 | 第05版</div>
+    <div class="meta" style="margin-top:4px;">主题：战略思维／长期主义／厚积薄发／未雨绸缪／耐心定力／深耕积蓄／先事虑事／辩证思维／高质量发展／未来产业／乡村振兴</div>
+  </div>
+
+  <div class="content">
+    <!-- ①申论考点标签 -->
+    <div class="section-title">① 申论考点标签</div>
+    <div class="tag-list">
+      <span class="tag-item">战略思维</span>
+      <span class="tag-item">长期主义</span>
+      <span class="tag-item">厚积薄发</span>
+      <span class="tag-item">未雨绸缪</span>
+      <span class="tag-item">耐心定力</span>
+      <span class="tag-item">深耕积蓄</span>
+      <span class="tag-item">先事虑事</span>
+      <span class="tag-item">辩证思维</span>
+      <span class="tag-item">沉心静气</span>
+      <span class="tag-item">长远眼光</span>
+      <span class="tag-item">高质量发展</span>
+      <span class="tag-item">新兴产业</span>
+      <span class="tag-item">未来产业</span>
+      <span class="tag-item">传统产业</span>
+      <span class="tag-item">精准帮扶</span>
+      <span class="tag-item">共同富裕</span>
+      <span class="tag-item">乡村振兴</span>
+      <span class="tag-item">千万工程</span>
+      <span class="tag-item">系统观念</span>
+      <span class="tag-item">积蓄势能</span>
+      <span class="tag-item">静水流深</span>
+      <span class="tag-item">战略谋划</span>
+    </div>
+    <div class="analysis-box" style="margin-top:10px;">
+      <h3>🎯 高频命题角度提示</h3>
+        <div class="analysis-item"><span class="label">议论文</span><span class="text">适配“<b>战略思维／长期主义／厚积薄发／高质量发展</b>”等主题；本文以冬灌冬藏农事破题，用“耐心蓄势—储备转化—登高望远”三层递进回答“如何把握发展节奏”之问，末段以“与其观望，何不亲手种下春天”收束，是写“长期主义／战略定力”类作文的时评范本。</span></div>
+        <div class="analysis-item"><span class="label blue">综合分析题</span><span class="text">可谈对“冬灌与冬藏的启示”的理解——表层是农事节律，深层是“沉心静气、先事虑事”的发展方法论，本质是立足一时谋长久、在未来到来之前把事情办好，关键在把既有优势不断强化、以扎实功底拥抱可能性。</span></div>
+        <div class="analysis-item"><span class="label blue">归纳概括题</span><span class="text">可概括由农事及发展的做法成效：冬灌看墒看温看苗、抓准时机做文章；冬藏备下先手棋、把经历化为经验；常态化精准帮扶长出超1.7万亿元产值，“一户一档”化为共富方法，“千万工程”经验铺展“富春山居图”；1000亿元超长期特别国债注入引导基金、开放136项重大应用场景。</span></div>
+        <div class="analysis-item"><span class="label blue">对策题</span><span class="text"><b>耐心蓄势——看墒看温看苗、潜心有为厚积薄发</b>／<b>储备转化——把经历化为经验、让所获生长出所长</b>／<b>登高望远——透视更长周期、统筹近中远期安排</b>／<b>夯实基本盘——以传统产业底子托举未来产业后劲</b>。</span></div>
+        <div class="analysis-item"><span class="label blue">公文写作</span><span class="text">（讲话稿／倡议书）可作“沉心静气谋长远、一步一个脚印向前走”主题讲话稿或倡议书，倡导保持历史耐心、做好先手储备、强化战略谋划，号召各方把既有优势不断强化、以扎实功底拥抱未来。</span></div>
+    </div>
+
+    <!-- ②文章结构拆解 -->
+    <div class="section-title">② 文章结构拆解</div>
+    <div class="analysis-box">
+      <h3>🧩 文章骨架（总—分三：耐心蓄势／储备转化／登高望远—总）</h3>
+        <div class="analysis-item"><span class="label">农事破题</span><span class="text">以冬灌、冬藏时令与村民刘峰耀、姥姥的两处口语切入，引出“冬灌与冬藏是自然的节律，也启示着发展的节奏”（第1—4段）。</span></div>
+        <div class="analysis-item"><span class="label blue">总论点</span><span class="text">以“沉心静气、先事虑事，把既有优势不断强化，以扎实的功底拥抱一切可能性”点题，强调冬蓄地力、静待春生（第12段）。</span></div>
+        <div class="analysis-item"><span class="label blue">分论一</span><span class="text"><b>耐住性子不是无所作为熬日子，而是潜心有为、厚积薄发</b>（原第6—7段：冬灌看墒看温看苗、不急于破土；特高压技术从上世纪80年代立项到领跑世界，靠数十年蓄势）。</span></div>
+        <div class="analysis-item"><span class="label blue">分论二</span><span class="text"><b>冬藏看似是一种收敛，实则是备下先手棋，将收获变为来年的生机</b>（原第8—11段：南繁育种带种子寻春天、把经历化为经验、精准帮扶超1.7万亿元产值、千万工程铺展富春山居图）。</span></div>
+        <div class="analysis-item"><span class="label blue">分论三</span><span class="text"><b>登高望远、未雨绸缪的战略思维，皆是必须拥有的眼光</b>（原第13—17段：1000亿元超长期特别国债注入引导基金、开放136项重大应用场景、以制造业基本盘托举“中国智造”）。</span></div>
+        <div class="analysis-item"><span class="label">金句收束</span><span class="text">以“昂扬的静气、平和的奋进”“立足一时谋长久”“与其观望，何不亲手种下春天”作结（第18—19段）。</span></div>
+        <div class="analysis-item"><span class="label blue">写作技法</span><span class="text">全文“总—分三—总”，以农事设喻贯穿始终；段内“农事实景＋产业例证＋政策术语＋哲理金句”交织，小切口见大道理，适合迁移到“长期主义／战略谋划”类写作。</span></div>
+    </div>
+
+    <!-- ③原文精读 -->
+    <div class="section-title">③ 原文精读</div>
+    <div class="legend">
+      <div class="legend-item"><span class="legend-color legend-box"></span>总论点色块</div>
+      <div class="legend-item"><span class="legend-color legend-sub"></span>分论点色块</div>
+      <div class="legend-item"><span class="legend-color gold"></span>金色=金句/名言</div>
+      <div class="legend-item"><span class="legend-color blue"></span>蓝色=规范表述/政策术语</div>
+      <div class="legend-item"><span class="legend-color green"></span>绿色=数据/事实论据</div>
+      <div class="legend-item"><span class="legend-color purple"></span>紫色=辩证关系/哲理</div>
+    </div>
+
+    <div class="article-body">
+      <div class="thesis">【总论点】<span class="highlight-gold">沉心静气、先事虑事，把既有优势不断强化，以扎实的功底拥抱一切可能性，就会更有定力、满怀希望。</span></div>
+
+      <p>时下，正是冬灌、冬藏的时节。</p>
+
+      <p>“冬天把地浇透了，既能防冻又能保墒，麦苗扎根稳，来年麦子长势肯定好”。在山西长治黎城县西仵镇赵店村的村民刘峰耀心中，冬灌是把来年的收成先“种”进地里。</p>
+
+      <p>儿时，每逢家家户户在墙根堆叠起大白菜，便知道冬日渐深了。“过冬，萝卜白菜保平安”，对姥姥而言，冬藏就是手上有粮、心中不慌。</p>
+
+      <p>当大雪落下，大地盖上棉被，万物仿佛归于沉静。但细看，土地之下、田埂之间，生机仍在跃动。<span class="highlight-purple">冬灌与冬藏是自然的节律，也启示着发展的节奏。</span></p>
+
+      <div class="sub-thesis">【分论点一】耐住性子不是无所作为熬日子，而是潜心有为、厚积薄发。</div>
+
+      <p>冬日亦是农时，嫩芽无法伸展，便让水往深处流下。冬灌不是简单地应时而作，必须看墒、看温、看苗，抓准时机做文章。<span class="highlight-purple">不急于破土，不为严寒所困</span>，如此耐心对待“空白期”，向上生长的力量才会更足。</p>
+
+      <p>对特高压技术的竞逐，不少发达国家都以退出回应鲜有收获的寒冬。从<span class="highlight-green">上世纪80年代研究立项</span>，到<span class="highlight-green">本世纪初首个工程投运</span>，再到如今领跑世界，我国建成纵横四方的电力“高速路”，离不开<span class="highlight-green">数十年蓄势</span>。<span class="highlight-gold">可见，耐住性子不是无所作为熬日子，而是潜心有为、厚积薄发。</span></p>
+
+      <div class="sub-thesis">【分论点二】冬藏看似是一种收敛，实则是备下先手棋，将收获变为来年的生机。</div>
+
+      <p><span class="highlight-gold">冬藏看似是一种收敛，实则是备下先手棋，将收获变为来年的生机。</span>冬季的南繁，科研人员们带着各地的育种材料来此酝酿，让充足的光热缩短选育周期，等到北方入春，再将新种子播向四方。<span class="highlight-gold">带着种子去寻找春天，将收获的希望撒向广袤大地，仓廪实，底气足。</span></p>
+
+      <p><span class="highlight-purple">将一段经历化为一种经验，让所获生长出所长</span>，如此冬藏，便孕育着未来的希望。</p>
+
+      <p>看广袤田野，<span class="highlight-blue">“常态化精准帮扶”</span>延续着精准方略，曾经的帮扶产业长出<span class="highlight-green">超1.7万亿元产值</span>，<span class="highlight-blue">“一户一档”</span>的存档化为<span class="highlight-blue">共富实践</span>的方法，“脱贫战场”已变身“富民沃土”。</p>
+
+      <p>看千村万户，<span class="highlight-blue">“建设美丽乡村”</span>好比日积月累的储蓄，存进生活习惯、存进治理机制……<span class="highlight-blue">“千万工程”经验</span>赋能一个个乡村，<span class="highlight-blue">中国式现代化</span>的“富春山居图”不断铺展。</p>
+
+      <p><span class="highlight-purple">沉甸甸的收获固然值得欣慰，但更重要的是冬蓄地力、静待春生。</span><span class="highlight-gold">沉心静气、先事虑事，把既有优势不断强化，以扎实的功底拥抱一切可能性，就会更有定力、满怀希望。</span></p>
+
+      <div class="sub-thesis">【分论点三】登高望远、未雨绸缪的战略思维，皆是必须拥有的眼光。</div>
+
+      <p>冬灌与冬藏虽是一季的叙事，但都不曾将眼光局限于冬日，而是展望来年的春光。无论是把握农事，还是推动发展，<span class="highlight-gold">登高望远、未雨绸缪的战略思维，皆是必须拥有的眼光。</span></p>
+
+      <p>何以新兴产业蓬勃发展、未来产业拔节生长？</p>
+
+      <p><span class="highlight-gold">“未来产业培育周期长、市场风险大，政策上要支持，政府要做好服务。”</span><span class="highlight-green">1000亿元超长期特别国债资金</span>注入<span class="highlight-blue">国家创业投资引导基金</span>，开放<span class="highlight-green">136项标志性重大应用场景项目</span>……<span class="highlight-purple">把土培厚、养好，产业才能获得持续而丰富的滋养。</span></p>
+
+      <p><span class="highlight-gold">“传统产业底子雄厚，未来产业、新兴产业发展就会有后劲。”</span>从“世界工厂”到<span class="highlight-blue">“创新策源地”</span>，依托于制造业坚实的基本盘，<span class="highlight-blue">“中国智造”</span>成为新的亮丽名片。</p>
+
+      <p><span class="highlight-gold">善于透视更长的周期，勤于做长远的打算，在未来到来之前把事情办好，等到春风至，自会乘风上。</span></p>
+
+      <p><span class="highlight-purple">冬灌与冬藏中，能看到一种昂扬的静气、平和的奋进，蕴含立足一时谋长久的道理。</span>一年的尾巴也是来年的起始，无尽的发展轴线随着我们的脚步不断延伸。<span class="highlight-gold">与其观望，何不亲手种下春天？</span></p>
+
+      <p><span class="highlight-blue">“统筹近中远期问题”</span>，一步一步坚定走，向着无尽曦光。</p>
+
+      <p class="byline">（人民日报2026年12月21日 第05版 · 评论员观察）</p>
+    </div>
+
+    <!-- ④申论金句素材 -->
+    <div class="section-title">④ 申论金句素材</div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·总论点</span>
+      <p><b>沉心静气、先事虑事，把既有优势不断强化，以扎实的功底拥抱一切可能性。</b>——写‘战略定力／长期主义’的总论点句，沉稳有力，适合作开头点题。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·耐心</span>
+      <p><b>耐住性子不是无所作为熬日子，而是潜心有为、厚积薄发。</b>——写‘久久为功／厚积薄发’的辩证金句，正反对照，适合作分论点或段落起句。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·先手棋</span>
+      <p><b>冬藏看似是一种收敛，实则是备下先手棋，将收获变为来年的生机。</b>——写‘积蓄势能／未雨绸缪’的设喻金句，适合作分论点。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·转化</span>
+      <p><b>将一段经历化为一种经验，让所获生长出所长。</b>——写‘总结提升／经验转化’的规范表述，对举工整，适合作过渡句。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·底气</span>
+      <p><b>带着种子去寻找春天，将收获的希望撒向广袤大地，仓廪实，底气足。</b>——写‘夯实基础／增强底气’的形象表达，适合作论据后升华。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·辩证收获</span>
+      <p><b>沉甸甸的收获固然值得欣慰，但更重要的是冬蓄地力、静待春生。</b>——写‘当前与长远’的辩证句，分寸感强，适合作辩证段。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·战略眼光</span>
+      <p><b>登高望远、未雨绸缪的战略思维，皆是必须拥有的眼光。</b>——写‘战略谋划／前瞻布局’的判断句，适合作分论点。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·厚植</span>
+      <p><b>把土培厚、养好，产业才能获得持续而丰富的滋养。</b>——写‘夯实基础／培育产业’的设喻金句，适合作对策段收束。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·后劲</span>
+      <p><b>传统产业底子雄厚，未来产业、新兴产业发展就会有后劲。</b>——写‘新旧动能转换’的规范判断，适合作论证段总起。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·长远</span>
+      <p><b>善于透视更长的周期，勤于做长远的打算，在未来到来之前把事情办好，等到春风至，自会乘风上。</b>——写‘长期主义／提前布局’的收束金句，适合作结尾。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·收束</span>
+      <p><b>与其观望，何不亲手种下春天？</b>——写‘担当作为／实干争先’的反问式金句，短促有力，适合作结尾升华。</p>
+    </div>
+
+    <!-- ⑤写作迁移应用 -->
+    <div class="section-title">⑤ 写作迁移应用</div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移一·结构</span>
+      <p>学“农事设喻—总论点点题—三层递进—反问收束”的论证链：先以冬灌冬藏实景破题，再以“沉心静气、先事虑事”立论，继以“耐心蓄势—储备转化—登高望远”逐层论证，末段以“与其观望，何不亲手种下春天”反问收束，适用于“长期主义／战略谋划”类作文。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移二·分论点</span>
+      <p>套用“耐心蓄势／储备转化／登高望远”三段式分论点，形成“沉住气—备好棋—看长远”的递进链，句式统一为“不是……而是……”“看似……实则……”，直接迁移到“战略定力／高质量发展”主题。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移三·辩证段</span>
+      <p>学“不是……而是……”“看似……实则……”“固然……但更重要的是……”的辩证表达，写“当前与长远”“静与动”“藏与长”的辩证关系，既肯定两面又作出取舍，体现论证分寸。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移四·综合分析</span>
+      <p>学“由农事及发展”的类比提炼法：表层是冬灌冬藏的节律，深层是“沉心静气、先事虑事”的发展方法论，本质是立足一时谋长久、以扎实功底拥抱可能性，用于综合分析题的深挖。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移五·金句迁移</span>
+      <p>“耐住性子不是无所作为熬日子，而是潜心有为、厚积薄发”可作分论点；“沉甸甸的收获固然值得欣慰，但更重要的是冬蓄地力、静待春生”可作辩证段；“与其观望，何不亲手种下春天”可作结尾升华。</p>
+    </div>
+
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 归纳概括题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">给定资料介绍了「冬灌与冬藏的启示」的相关实践。请概括其在工作中的主要做法与成效。（要求：全面、准确、有条理，不超过250字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">一是耐住性子不是无所作为熬日子，而是潜心有为、厚积薄发。<br>二是冬藏看似是一种收敛，实则是备下先手棋，将收获变为来年的生机。<br>三是登高望远、未雨绸缪的战略思维，皆是必须拥有的眼光。</span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 综合分析题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">给定资料中强调「沉心静气、先事虑事，把既有优势不断强化，以扎实的功底拥抱一切可能性，就会更有定力、满怀希望。」。请谈谈你对这一观点的理解。（要求：观点明确，分析透彻，不超过300字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">一是耐住性子不是无所作为熬日子，而是潜心有为、厚积薄发。<br>二是冬藏看似是一种收敛，实则是备下先手棋，将收获变为来年的生机。<br>三是登高望远、未雨绸缪的战略思维，皆是必须拥有的眼光。<br>综上，唯有统筹兼顾、系统施策，方能行稳致远。<br>可迁移金句：沉心静气、先事虑事，把既有优势不断强化，以扎实的功底拥抱一切可能性</span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 对策建议题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">针对「冬灌与冬藏的启示」推进中的难点，请提出切实可行的解决措施。（要求：对策具体、条理清晰，不超过300字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">一是耐心蓄势——看墒看温看苗、潜心有为厚积薄发。<br>二是储备转化——把经历化为经验、让所获生长出所长。<br>三是登高望远——透视更长周期、统筹近中远期安排。<br>四是夯实基本盘——以传统产业底子托举未来产业后劲。<br>通过系统施策、久久为功，推动各项工作落地见效。<br>可迁移金句：沉心静气、先事虑事，把既有优势不断强化，以扎实的功底拥抱一切可能性</span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 公文写作题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">假如你是相关单位工作人员，请根据给定资料，撰写一份《关于冬灌与冬藏的启示的倡议书》（要求：格式规范、内容完整，不超过400字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text"><span style="display:block;text-align:center;font-weight:bold;font-size:1.1em;margin-bottom:14px;">关于冬灌与冬藏的启示的倡议书</span><span style="display:block;margin-bottom:8px;">各相关单位（或广大市民朋友）：</span><span style="display:block;text-indent:2em;margin-bottom:6px;">为扎实推进冬灌与冬藏的启示，现就有关事项告知如下：</span><span style="display:block;text-indent:2em;margin-bottom:6px;">一、耐住性子不是无所作为熬日子，而是潜心有为、厚积薄发。</span><span style="display:block;text-indent:2em;margin-bottom:6px;">二、冬藏看似是一种收敛，实则是备下先手棋，将收获变为来年的生机。</span><span style="display:block;text-indent:2em;margin-bottom:6px;">三、登高望远、未雨绸缪的战略思维，皆是必须拥有的眼光。</span><span style="display:block;text-indent:2em;margin-bottom:6px;">请各单位高度重视、抓好落实，共同推动工作取得实效。</span><span style="display:block;text-align:right;margin-top:18px;">XX单位<br>2026年X月X日</span><span style="display:block;margin-top:14px;color:#5b6b7a;font-size:.92em;">可迁移金句：沉心静气、先事虑事，把既有优势不断强化，以扎实的功底拥抱一切可能性</span></span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 大作文论证题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">请结合给定资料，以「冬灌与冬藏的启示」为主题，写一篇议论文。（要求：观点鲜明，论据充实，1000字左右）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">标题：冬灌与冬藏的启示<br><br>时代之问，呼唤破题之策。冬灌与冬藏的启示，是发展所需，也是民心所向。可从三个维度展开：耐住性子不是无所作为熬日子，而是潜心有为、厚积薄发、冬藏看似是一种收敛，实则是备下先手棋，将收获变为来年的生机、登高望远、未雨绸缪的战略思维，皆是必须拥有的眼光。<br><br>分论点一：耐住性子不是无所作为熬日子，而是潜心有为、厚积薄发。方向对了，路再远也能抵达。沉心静气、先事虑事，把既有优势不断强化，以扎实的功底拥抱一切可能性。<br><br>分论点二：冬藏看似是一种收敛，实则是备下先手棋，将收获变为来年的生机。方法对了，事再难也能办成。耐住性子不是无所作为熬日子，而是潜心有为、厚积薄发。<br><br>分论点三：登高望远、未雨绸缪的战略思维，皆是必须拥有的眼光。行百里者半九十。冬藏看似是一种收敛，实则是备下先手棋，将收获变为来年的生机。保持定力、持续用力，方能把蓝图变为现实。<br><br>行而不辍，未来可期。冬灌与冬藏的启示是一场接力跑，每一棒都要跑出好成绩。让我们干在实处、走在前列，交出无愧于时代的答卷。</span></div>
+      </div>
+
+    <div class="footer">📌 本文精读由人民日报评论原文整理，仅供申论备考积累使用 · 2026-12-21</div>
+  </div>
+</div>
+
+<script>
+(function(){
+  function bindFx(){
+    var btns = document.querySelectorAll('.fx-toggle');
+    for(var i=0;i<btns.length;i++){
+      var btn = btns[i];
+      if(btn.getAttribute('data-fxbound')) continue;
+      btn.setAttribute('data-fxbound','1');
+      btn.addEventListener('click', function(){
+        var ans = this.nextElementSibling;
+        if(ans && ans.className && ans.className.indexOf('fx-answer')>-1){
+          var on = ans.classList.toggle('show');
+          this.textContent = on ? '🙈 收起参考答案' : '👀 显示参考答案（先自己写一遍）';
+        }
+      });
+    }
+  }
+  if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', bindFx); }
+  else { bindFx(); }
+})();
+</script>
+
+</body>
+</html>
