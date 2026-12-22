@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>人民日报评论精读 | 因地制宜，方得发展活水</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: #f5f6f7;
+    color: #333;
+    line-height: 1.8;
+    padding: 10px;
+  }
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    overflow: hidden;
+  }
+  .header {
+    background: linear-gradient(135deg, #c41e3a 0%, #8b0000 100%);
+    color: #fff;
+    padding: 20px 24px;
+    text-align: center;
+  }
+  .header .tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    margin-bottom: 10px;
+  }
+  .header h1 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    line-height: 1.45;
+  }
+  .header .meta {
+    font-size: 13px;
+    opacity: 0.9;
+    margin-top: 6px;
+  }
+  .content {
+    padding: 18px 22px;
+  }
+  .section-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #c41e3a;
+    margin: 18px 0 9px 0;
+    padding-left: 12px;
+    border-left: 4px solid #c41e3a;
+  }
+  .article-body {
+    font-size: 14.5px;
+    line-height: 1.78;
+    text-align: justify;
+  }
+  .article-body p {
+    margin-bottom: 9px;
+    text-indent: 2em;
+  }
+  /* 总论点 */
+  .thesis {
+    background: #fff5f5;
+    border: 1px solid #ffcdd2;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 11px 0;
+    font-weight: 700;
+    color: #8b0000;
+    text-indent: 0 !important;
+  }
+  /* 分论点 */
+  .sub-thesis {
+    background: #f0f7ff;
+    border-left: 4px solid #1976d2;
+    padding: 11px 15px;
+    margin: 11px 0;
+    font-weight: 700;
+    color: #0d47a1;
+    text-indent: 0 !important;
+  }
+  /* 亮点标注 */
+  .highlight-gold {
+    background: linear-gradient(transparent 60%, #ffe082 60%);
+    font-weight: 600;
+  }
+  .highlight-blue {
+    background: linear-gradient(transparent 60%, #90caf9 60%);
+    color: #1565c0;
+    font-weight: 600;
+  }
+  .highlight-green {
+    background: linear-gradient(transparent 60%, #a5d6a7 60%);
+    color: #2e7d32;
+    font-weight: 600;
+  }
+  .highlight-purple {
+    background: linear-gradient(transparent 60%, #ce93d8 60%);
+    color: #6a1b9a;
+    font-weight: 600;
+  }
+  /* 分析模块 */
+  .analysis-box {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 12px;
+  }
+  .analysis-box h3 {
+    font-size: 15px;
+    color: #333;
+    margin-bottom: 10px;
+  }
+  .analysis-item {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 8px;
+    align-items: flex-start;
+  }
+  .analysis-item .label {
+    background: #c41e3a;
+    color: #fff;
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+    margin-top: 3px;
+  }
+  .analysis-item .label.blue { background: #1976d2; }
+  .analysis-item .text {
+    flex: 1;
+    font-size: 13.5px;
+    color: #555;
+    line-height: 1.72;
+  }
+  /* 考点标签 */
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0;
+  }
+  .tag-item {
+    background: #e8f5e9;
+    color: #2e7d32;
+    font-size: 13px;
+    padding: 4px 12px;
+    border-radius: 16px;
+    border: 1px solid #a5d6a7;
+  }
+  /* 图例 */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 10px 0;
+    padding: 11px;
+    background: #fafafa;
+    border-radius: 8px;
+    font-size: 13px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .legend-color {
+    width: 24px;
+    height: 12px;
+    border-radius: 2px;
+  }
+  .gold { background: #ffe082; }
+  .blue { background: #90caf9; }
+  .green { background: #a5d6a7; }
+  .purple { background: #ce93d8; }
+  .legend-box { background: #fff5f5; border: 1px solid #ffcdd2; }
+  .legend-sub { background: #f0f7ff; border-left: 3px solid #1976d2; }
+  /* 素材卡片 */
+  .material-card {
+    background: #fff8e1;
+    border: 1px solid #ffcc80;
+    border-radius: 8px;
+    padding: 11px 15px;
+    margin: 8px 0;
+  }
+  .material-card .tag-shenlun {
+    display: inline-block;
+    background: #ff9800;
+    color: #fff;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+  .material-card p {
+    font-size: 14.5px;
+    color: #5d4037;
+    margin: 0;
+    text-indent: 0 !important;
+    line-height: 1.72;
+  }
+  /* 写作迁移 */
+  .migration-card {
+    background: #e3f2fd;
+    border-left: 4px solid #1976d2;
+    border-radius: 8px;
+    padding: 11px 15px;
+    margin: 8px 0;
+  }
+  .migration-card .tag-mig {
+    display: inline-block;
+    background: #1976d2;
+    color: #fff;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+  .migration-card p {
+    font-size: 13.5px;
+    color: #0d47a1;
+    margin: 0;
+    text-indent: 0 !important;
+    line-height: 1.72;
+  }
+  .footer {
+    text-align: center;
+    padding: 14px;
+    font-size: 12px;
+    color: #999;
+    border-top: 1px solid #eee;
+  }
+  .speaker { color: #8b0000; font-weight: 600; }
+  .byline { text-align: right; font-size: 13px; color: #888; text-indent: 0 !important; margin-top: 4px; }
+
+  /* 真题自测：答案隐藏 + 展开按钮 */
+  .fx-toggle{display:inline-block;margin:10px 0 4px;padding:7px 15px;background:#c41e3a;color:#fff;border:none;border-radius:9px;font-size:13px;cursor:pointer;}
+  .fx-toggle:hover{background:#a01830;}
+  .fx-answer{display:none;}
+  .fx-answer.show{display:block;}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="tag">📰 人民日报评论精读</div>
+    <h1>因地制宜，方得发展活水</h1>
+    <div class="meta">人民日报·评论员观察 | 因地制宜·因时制宜·高质量发展·新质生产力·系统观念·全局观念 | 2026年12月22日 | 第05版</div>
+    <div class="meta" style="margin-top:4px;">主题：因地制宜／因时制宜／高质量发展／新质生产力／从实际出发／系统观念／全局观念／战略思维／辩证思维／比较优势／错位发展／量水而行／顺势而为</div>
+  </div>
+
+  <div class="content">
+    <!-- ①申论考点标签 -->
+    <div class="section-title">① 申论考点标签</div>
+    <div class="tag-list">
+      <span class="tag-item">因地制宜</span>
+      <span class="tag-item">因时制宜</span>
+      <span class="tag-item">高质量发展</span>
+      <span class="tag-item">新质生产力</span>
+      <span class="tag-item">从实际出发</span>
+      <span class="tag-item">实事求是</span>
+      <span class="tag-item">系统观念</span>
+      <span class="tag-item">全局观念</span>
+      <span class="tag-item">战略思维</span>
+      <span class="tag-item">辩证思维</span>
+      <span class="tag-item">比较优势</span>
+      <span class="tag-item">错位发展</span>
+      <span class="tag-item">各尽其能</span>
+      <span class="tag-item">各展所长</span>
+      <span class="tag-item">量水而行</span>
+      <span class="tag-item">顺势而为</span>
+      <span class="tag-item">水资源禀赋</span>
+      <span class="tag-item">生态保护</span>
+      <span class="tag-item">绿色发展</span>
+      <span class="tag-item">全国一盘棋</span>
+      <span class="tag-item">一域与全局</span>
+      <span class="tag-item">现代化产业体系</span>
+      <span class="tag-item">统筹方法</span>
+      <span class="tag-item">发展活力</span>
+      <span class="tag-item">一盘棋</span>
+    </div>
+    <div class="analysis-box" style="margin-top:10px;">
+      <h3>🎯 高频命题角度提示</h3>
+        <div class="analysis-item"><span class="label">议论文</span><span class="text">适配“<b>因地制宜／高质量发展／系统观念／辩证思维</b>”等主题；本文以“橘与桔”“橘生淮南则为橘”破题，用“绣进肌理—读水识发展—胸怀全局”三层递进回答“怎样推动一方发展”之问，末段以“让万千特色支流同向汇聚”收束，是写“因地制宜／全局与一域”类作文的时评范本。</span></div>
+        <div class="analysis-item"><span class="label blue">综合分析题</span><span class="text">可谈对“因地制宜，方得发展活水”的理解——表层是万物各宜水土的自然之理，深层是“从实际出发、实事求是”的工作方法，本质是既立足一域禀赋扬长避短，又胸怀全国一盘棋精准落子，关键在把一地潜力转化为发展动能。</span></div>
+        <div class="analysis-item"><span class="label blue">归纳概括题</span><span class="text">可概括各地因地制宜的做法成效：浙江“千万工程”不搞千村一面、宜游则游宜农则农；山西阳泉以技改赋能阀门产业抢占氢能赛道；福建南平“巡河交水制”完成全国首笔河湖碳汇交易；宁夏“四水四定”全过程管理；内蒙古乌兰察布以节水拓出算力产业空间；贵州毕节跳出“一煤独大”构建现代化产业体系；云南金沙江沿线共抓大保护。</span></div>
+        <div class="analysis-item"><span class="label blue">对策题</span><span class="text"><b>立足禀赋——绣进一地一域肌理、扬长避短错位发展</b>／<b>量水而行——按资源承载力布局产业、顺势而为</b>／<b>胸怀全局——在全国一盘棋中找准坐标、多打大算盘算大账</b>／<b>实事求是——看清长短板、兼顾一域特色与全局所需</b>。</span></div>
+        <div class="analysis-item"><span class="label blue">公文写作</span><span class="text">（讲话稿／倡议书）可作“坚持因地制宜、推动高质量发展”主题讲话稿或工作倡议，倡导立足本地实际、尊重客观规律、增强大局观念，号召各地各展所长、同向汇聚，把潜力转化为发展动能。</span></div>
+    </div>
+
+    <!-- ②文章结构拆解 -->
+    <div class="section-title">② 文章结构拆解</div>
+    <div class="analysis-box">
+      <h3>🧩 文章骨架（总—分三：绣进肌理／读水识发展／胸怀全局—总）</h3>
+        <div class="analysis-item"><span class="label">字辨破题</span><span class="text">以“橘”与“桔”写法之辨引出“橘生淮南则为橘，生于淮北则为枳”，点出万物生长离不开特定水土与气候条件，推动发展贵在因地制宜、因时制宜（第1—4段）。</span></div>
+        <div class="analysis-item"><span class="label blue">总论点</span><span class="text">提要句即立论：“坚持因地制宜，从来不是闭门搞‘一地之策’，而是胸怀全局、精准落子，创造性开展工作”，末段再以“兼顾一域特色与全局所需”呼应收束。</span></div>
+        <div class="analysis-item"><span class="label blue">分论一</span><span class="text"><b>坚持因地制宜，须把规划蓝图绣进一地一域的发展肌理，推动发展在水土相适中落地生根</b>（原第5—7段：浙江千万工程、山西阳泉阀门技改抢占氢能赛道，东部沿海／内陆腹地／高寒草原／黄土高原各尽其能）。</span></div>
+        <div class="analysis-item"><span class="label blue">分论二</span><span class="text"><b>不妨读水识发展，人水相宜、量水而行，根据水资源禀赋布局产业、跟着水的承载力谋划发展</b>（原第8—12段：福建南平“巡河交水制”、宁夏“四水四定”、乌兰察布以节水拓出“东数西算”算力空间）。</span></div>
+        <div class="analysis-item"><span class="label blue">分论三</span><span class="text"><b>坚持因地制宜从来不是闭门搞“一地之策”，而是胸怀全局、精准落子，创造性开展工作</b>（原第13—17段：贵州毕节跳出“一煤独大”、金沙江沿江共抓大保护，增强大局观念和战略思维）。</span></div>
+        <div class="analysis-item"><span class="label">金句收束</span><span class="text">以“把一地的潜力转化为发展动能，让万千特色支流同向汇聚，就能推动高质量发展行稳致远”作结（第18段）。</span></div>
+        <div class="analysis-item"><span class="label blue">写作技法</span><span class="text">全文“总—分三—总”，以“橘枳之喻”“读水识发展”两重设喻贯穿；段内“地方实景＋政策术语＋哲理金句＋辩证取舍”交织，小切口见大道理，适合迁移到“因地制宜／全局与一域”类写作。</span></div>
+    </div>
+
+    <!-- ③原文精读 -->
+    <div class="section-title">③ 原文精读</div>
+    <div class="legend">
+      <div class="legend-item"><span class="legend-color legend-box"></span>总论点色块</div>
+      <div class="legend-item"><span class="legend-color legend-sub"></span>分论点色块</div>
+      <div class="legend-item"><span class="legend-color gold"></span>金色=金句/名言</div>
+      <div class="legend-item"><span class="legend-color blue"></span>蓝色=规范表述/政策术语</div>
+      <div class="legend-item"><span class="legend-color green"></span>绿色=数据/事实论据</div>
+      <div class="legend-item"><span class="legend-color purple"></span>紫色=辩证关系/哲理</div>
+    </div>
+
+    <div class="article-body">
+      <div class="thesis">【总论点】<span class="highlight-gold">坚持因地制宜，从来不是闭门搞“一地之策”，而是胸怀全局、精准落子，创造性开展工作</span></div>
+
+      <p>近来，“橘”与“桔”的区别引发热议。有学者辨析后认为，这是写法、读音、意思完全不同的两个字，只因易书写、易辨认，“桔”便成了“橘”的民间流行俗体字。</p>
+
+      <p>这两个看似相近却不同的字，让人想起一句古语，<span class="highlight-purple">“橘生淮南则为橘，生于淮北则为枳”</span>。</p>
+
+      <p><span class="highlight-purple">万物生长，离不开特定水土与气候条件。</span><span class="highlight-gold">推动发展也同此理，贵在因地制宜、因时制宜。</span></p>
+
+      <p>从实际出发、因地制宜，也是我们党一贯倡导的工作方法。习近平总书记指出，<span class="highlight-gold">“要紧密结合实际，因地制宜，主动作为”</span>。不久前召开的中央经济工作会议也强调，<span class="highlight-blue">“因地制宜发展新质生产力”</span>。</p>
+
+      <div class="sub-thesis">【分论点一】坚持因地制宜，须把规划蓝图绣进一地一域的发展肌理，推动发展在水土相适中落地生根。</div>
+
+      <p><span class="highlight-green">浙江</span>推进<span class="highlight-blue">“千万工程”</span>，不搞千村一面，宜游则游、宜农则农；<span class="highlight-green">山西阳泉</span>立足阀门产业根基，以技改赋能，抢占氢能赛道先机，老产业长出新质生产力……<span class="highlight-purple">既扬长避短，又取长补短，既发挥比较优势，又善于错位发展</span>，才能走出符合本地区实际的发展之路。</p>
+
+      <p><span class="highlight-gold">推动高质量发展，要懂得各尽其能、各展所长。</span>东部沿海有临港开放的优势，内陆腹地有资源算力的潜力，高寒草原筑牢生态屏障，黄土高原深耕旱作农业。<span class="highlight-purple">东西南北中，各有章法</span>，有助于发展活力竞相迸发。</p>
+
+      <div class="sub-thesis">【分论点二】不妨读水识发展。一方水土养一方人，一地水量定用水边界。“有多少汤泡多少馍”，要求人水相宜、量水而行。</div>
+
+      <p><span class="highlight-green">福建南平</span>创新<span class="highlight-blue">“巡河交水制”</span>，治水从<span class="highlight-blue">“分治”</span>走向<span class="highlight-blue">“共治”</span>，由此实现水清带动业兴，不仅完成<span class="highlight-green">全国首笔河湖碳汇交易</span>，还开创<span class="highlight-blue">“生态保护—碳汇开发—市场交易”</span>的良性循环。<span class="highlight-green">宁夏</span>实施<span class="highlight-blue">“四水四定”</span>改革，开展从“水源头”到“水龙头”再到“水市场”的全过程管理，实现水安全有效保障、水资源高效利用、水生态明显改善。</p>
+
+      <p>丰水之地，重在护好水生态；缺水区域，重在精打细算用好每一滴水。<span class="highlight-blue">根据水资源禀赋布局产业，跟着水的承载力谋划发展</span>，<span class="highlight-purple">符合实情、顺应规律，便不会跑偏、不会失序</span>。</p>
+
+      <p><span class="highlight-gold">水无定势，发展需顺势。</span><span class="highlight-green">内蒙古乌兰察布</span>，雨少水紧，却成为<span class="highlight-blue">“东数西算”</span>枢纽节点。从充分利用再生水到采用高功率密度液冷机柜技术，节水为当地算力产业拓出新空间。<span class="highlight-gold">戈壁之上，数据奔腾，不与草木争水，守住的是生态底线，打开的是未来机遇。</span></p>
+
+      <p><span class="highlight-purple">看清自身长短板，明晰本地优劣势，该培优的培优，该固本的固本，该保护的保护，该转型的转型</span>，才能因地制宜做好发展决策、产业布局。</p>
+
+      <div class="sub-thesis">【分论点三】进一步看，坚持因地制宜，从来不是闭门搞“一地之策”，而是胸怀全局、精准落子，创造性开展工作。</div>
+
+      <p><span class="highlight-purple">一城与一江，映照胸有全局、谋好一域的统筹方法。</span></p>
+
+      <p><span class="highlight-green">贵州毕节</span>，肩负建设<span class="highlight-blue">“贯彻新发展理念的示范区”</span>重任。山区底子薄、基础弱，却跳出<span class="highlight-blue">“一煤独大”</span>旧路径，依托能矿资源富集、人力资源充沛、气候条件宜人、区位持续改善的家底，加快构建<span class="highlight-blue">现代化产业体系</span>，谱写转型发展的新篇。</p>
+
+      <p><span class="highlight-green">金沙江</span>在云南境内绵延千里，是长江上游重要生态屏障。<span class="highlight-green">丽江石鼓镇</span>守护一湾碧水，<span class="highlight-green">元谋干热河谷</span>重披绿装，<span class="highlight-green">昭通水富港</span>联通长江黄金水道……<span class="highlight-blue">共抓大保护、不搞大开发</span>，沿江铺展生态美、产业兴、百姓富的画卷。</p>
+
+      <p><span class="highlight-gold">“各级各部门要增强大局观念和战略思维”</span>，不搞自行其是，而是在<span class="highlight-blue">全国一盘棋</span>中找准坐标，<span class="highlight-gold">多打大算盘、算大账</span>，“为什么要这么做”的思路会更清晰，“我们该怎么做”的规划会更科学。</p>
+
+      <p><span class="highlight-purple">全面客观认识经济发展的实际状况，坚持实事求是、顺势而为，兼顾一域特色与全局所需</span>，把一地的潜力转化为发展动能，<span class="highlight-gold">让万千特色支流同向汇聚，就能推动高质量发展行稳致远。</span></p>
+
+      <p class="byline">（人民日报2026年12月22日 第05版 · 评论员观察）</p>
+    </div>
+
+    <!-- ④申论金句素材 -->
+    <div class="section-title">④ 申论金句素材</div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·总论点</span>
+      <p><b>坚持因地制宜，从来不是闭门搞“一地之策”，而是胸怀全局、精准落子，创造性开展工作。</b>——写‘因地制宜／全局与一域’的总论点句，破立结合，适合作开头点题。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·古语</span>
+      <p><b>橘生淮南则为橘，生于淮北则为枳。</b>——写‘因地制宜／尊重客观条件’的经典引语，适合作破题或设喻起句。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·方法论</span>
+      <p><b>推动发展也同此理，贵在因地制宜、因时制宜。</b>——写‘从实际出发’的规范判断，简洁有力，适合作过渡句。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·各展所长</span>
+      <p><b>推动高质量发展，要懂得各尽其能、各展所长。</b>——写‘比较优势／错位发展’的判断句，适合作分论点或段首总起。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·辩证</span>
+      <p><b>既扬长避短，又取长补短，既发挥比较优势，又善于错位发展。</b>——写‘优势转化／协同发展’的对举句，分寸感强，适合作论证段收束。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·顺势</span>
+      <p><b>水无定势，发展需顺势。</b>——写‘顺势而为／尊重规律’的短句，设喻凝练，适合作分论点。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·生态与发展</span>
+      <p><b>戈壁之上，数据奔腾，不与草木争水，守住的是生态底线，打开的是未来机遇。</b>——写‘绿色发展／生态优先’的形象金句，适合作论据后升华。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·禀赋</span>
+      <p><b>根据水资源禀赋布局产业，跟着水的承载力谋划发展。</b>——写‘量水而行／资源约束’的规范表述，适合作对策句。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·长短板</span>
+      <p><b>看清自身长短板，明晰本地优劣势，该培优的培优，该固本的固本，该保护的保护，该转型的转型。</b>——写‘分类施策／精准决策’的排比句，适合作对策段。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·统筹</span>
+      <p><b>一城与一江，映照胸有全局、谋好一域的统筹方法。</b>——写‘一域与全局’的凝练判断，适合作过渡或分论点起句。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·大局</span>
+      <p><b>多打大算盘、算大账。</b>——写‘大局观念／战略思维’的群众化表达，短促有力，适合作论证段收束。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·收束</span>
+      <p><b>把一地的潜力转化为发展动能，让万千特色支流同向汇聚，就能推动高质量发展行稳致远。</b>——写‘因地制宜／汇聚合力’的收束金句，适合作结尾升华。</p>
+    </div>
+
+    <!-- ⑤写作迁移应用 -->
+    <div class="section-title">⑤ 写作迁移应用</div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移一·结构</span>
+      <p>学“字辨破题—总论点点题—三层递进—汇流收束”的论证链：先以“橘”与“桔”辨析和“橘生淮南”古语破题，再以“绣进肌理—读水识发展—胸怀全局”逐层论证，末段以“万千特色支流同向汇聚”收束，适用于“因地制宜／全局与一域”类作文。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移二·分论点</span>
+      <p>套用“立足禀赋绣进肌理／量水而行顺势而为／胸怀全局精准落子”三段式分论点，形成“识一域—循规律—谋全局”的递进链，句式统一为“须把……”“不妨……”“从来不是……而是……”，直接迁移到“高质量发展／系统观念”主题。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移三·设喻</span>
+      <p>学“橘枳之喻”“读水识发展”“有多少汤泡多少馍”的设喻与俗语化表达，把抽象方法论落到可感的自然现象与生活经验上，使“资源禀赋约束”“顺势而为”等道理通俗有力，适合开头破题与辩证段。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移四·综合分析</span>
+      <p>学“由物及理、由一域及全局”的提炼法：表层是万物各宜水土，深层是“从实际出发、实事求是”的工作方法，本质是既立足本地禀赋扬长避短、又在全国一盘棋中找准坐标，用于综合分析题的层层深挖。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移五·金句迁移</span>
+      <p>“推动高质量发展，要懂得各尽其能、各展所长”可作分论点；“既扬长避短，又取长补短”可作辩证段；“守住的是生态底线，打开的是未来机遇”可作论据后升华；“让万千特色支流同向汇聚，就能推动高质量发展行稳致远”可作结尾升华。</p>
+    </div>
+
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 归纳概括题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">给定资料介绍了「因地制宜，方得发展活水」的相关实践。请概括其在工作中的主要做法与成效。（要求：全面、准确、有条理，不超过250字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">一是坚持因地制宜，须把规划蓝图绣进一地一域的发展肌理，推动发展在水土相适中落地生根。<br>二是不妨读水识发展。一方水土养一方人，一地水量定用水边界。“有多少汤泡多少馍”，要求人水相宜、量水而行。<br>三是进一步看，坚持因地制宜，从来不是闭门搞“一地之策”，而是胸怀全局、精准落子，创造性开展工作。</span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 综合分析题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">给定资料中强调「坚持因地制宜，从来不是闭门搞“一地之策”，而是胸怀全局、精准落子，创造性开展工作」。请谈谈你对这一观点的理解。（要求：观点明确，分析透彻，不超过300字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">一是坚持因地制宜，须把规划蓝图绣进一地一域的发展肌理，推动发展在水土相适中落地生根。<br>二是不妨读水识发展。一方水土养一方人，一地水量定用水边界。“有多少汤泡多少馍”，要求人水相宜、量水而行。<br>三是进一步看，坚持因地制宜，从来不是闭门搞“一地之策”，而是胸怀全局、精准落子，创造性开展工作。<br>综上，唯有统筹兼顾、系统施策，方能行稳致远。<br>可迁移金句：坚持因地制宜，从来不是闭门搞“一地之策”，而是胸怀全局、精准落子，创造性开展工作</span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 对策建议题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">针对「因地制宜，方得发展活水」推进中的难点，请提出切实可行的解决措施。（要求：对策具体、条理清晰，不超过300字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">一是立足禀赋——绣进一地一域肌理、扬长避短错位发展。<br>二是量水而行——按资源承载力布局产业、顺势而为。<br>三是胸怀全局——在全国一盘棋中找准坐标、多打大算盘算大账。<br>四是实事求是——看清长短板、兼顾一域特色与全局所需。<br>通过系统施策、久久为功，推动各项工作落地见效。<br>可迁移金句：坚持因地制宜，从来不是闭门搞“一地之策”，而是胸怀全局、精准落子，创造性开展工作</span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 公文写作题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">假如你是相关单位工作人员，请根据给定资料，撰写一份《关于因地制宜，方得发展活水的倡议书》（要求：格式规范、内容完整，不超过400字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text"><span style="display:block;text-align:center;font-weight:bold;font-size:1.1em;margin-bottom:14px;">关于因地制宜，方得发展活水的倡议书</span><span style="display:block;margin-bottom:8px;">各相关单位（或广大市民朋友）：</span><span style="display:block;text-indent:2em;margin-bottom:6px;">为扎实推进因地制宜，方得发展活水，现就有关事项告知如下：</span><span style="display:block;text-indent:2em;margin-bottom:6px;">一、坚持因地制宜，须把规划蓝图绣进一地一域的发展肌理，推动发展在水土相适中落地生根。</span><span style="display:block;text-indent:2em;margin-bottom:6px;">二、不妨读水识发展。一方水土养一方人，一地水量定用水边界。“有多少汤泡多少馍”，要求人水相宜、量水而行。</span><span style="display:block;text-indent:2em;margin-bottom:6px;">三、进一步看，坚持因地制宜，从来不是闭门搞“一地之策”，而是胸怀全局、精准落子，创造性开展工作。</span><span style="display:block;text-indent:2em;margin-bottom:6px;">请各单位高度重视、抓好落实，共同推动工作取得实效。</span><span style="display:block;text-align:right;margin-top:18px;">XX单位<br>2026年X月X日</span><span style="display:block;margin-top:14px;color:#5b6b7a;font-size:.92em;">可迁移金句：坚持因地制宜，从来不是闭门搞“一地之策”，而是胸怀全局、精准落子，创造性开展工作</span></span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 大作文论证题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">请结合给定资料，以「因地制宜，方得发展活水」为主题，写一篇议论文。（要求：观点鲜明，论据充实，1000字左右）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">标题：因地制宜，方得发展活水<br><br>时代之问，呼唤破题之策。因地制宜，方得发展活水，是发展所需，也是民心所向。可从三个维度展开：坚持因地制宜，须把规划蓝图绣进一地一域的发展肌理，推动发展在水土相适中落地生根、不妨读水识发展。一方水土养一方人，一地水量定用水边界。“有多少汤泡多少馍”，要求人水相宜、量水而行、进一步看，坚持因地制宜，从来不是闭门搞“一地之策”，而是胸怀全局、精准落子，创造性开展工作。<br><br>分论点一：坚持因地制宜，须把规划蓝图绣进一地一域的发展肌理，推动发展在水土相适中落地生根。方向对了，路再远也能抵达。坚持因地制宜，从来不是闭门搞“一地之策”，而是胸怀全局、精准落子，创造性开展工作。<br><br>分论点二：不妨读水识发展。一方水土养一方人，一地水量定用水边界。“有多少汤泡多少馍”，要求人水相宜、量水而行。方法对了，事再难也能办成。橘生淮南则为橘，生于淮北则为枳。<br><br>分论点三：进一步看，坚持因地制宜，从来不是闭门搞“一地之策”，而是胸怀全局、精准落子，创造性开展工作。行百里者半九十。推动发展也同此理，贵在因地制宜、因时制宜。保持定力、持续用力，方能把蓝图变为现实。<br><br>行而不辍，未来可期。因地制宜，方得发展活水是一场接力跑，每一棒都要跑出好成绩。让我们干在实处、走在前列，交出无愧于时代的答卷。</span></div>
+      </div>
+
+    <div class="footer">📌 本文精读由人民日报评论原文整理，仅供申论备考积累使用 · 2026-12-22</div>
+  </div>
+</div>
+
+<script>
+(function(){
+  function bindFx(){
+    var btns = document.querySelectorAll('.fx-toggle');
+    for(var i=0;i<btns.length;i++){
+      var btn = btns[i];
+      if(btn.getAttribute('data-fxbound')) continue;
+      btn.setAttribute('data-fxbound','1');
+      btn.addEventListener('click', function(){
+        var ans = this.nextElementSibling;
+        if(ans && ans.className && ans.className.indexOf('fx-answer')>-1){
+          var on = ans.classList.toggle('show');
+          this.textContent = on ? '🙈 收起参考答案' : '👀 显示参考答案（先自己写一遍）';
+        }
+      });
+    }
+  }
+  if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', bindFx); }
+  else { bindFx(); }
+})();
+</script>
+
+</body>
+</html>
