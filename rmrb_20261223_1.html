@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>人民日报评论精读 | 斩断恶意差评的“黑手”</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: #f5f6f7;
+    color: #333;
+    line-height: 1.8;
+    padding: 10px;
+  }
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    overflow: hidden;
+  }
+  .header {
+    background: linear-gradient(135deg, #c41e3a 0%, #8b0000 100%);
+    color: #fff;
+    padding: 20px 24px;
+    text-align: center;
+  }
+  .header .tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    margin-bottom: 10px;
+  }
+  .header h1 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    line-height: 1.45;
+  }
+  .header .meta {
+    font-size: 13px;
+    opacity: 0.9;
+    margin-top: 6px;
+  }
+  .content {
+    padding: 18px 22px;
+  }
+  .section-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #c41e3a;
+    margin: 18px 0 9px 0;
+    padding-left: 12px;
+    border-left: 4px solid #c41e3a;
+  }
+  .article-body {
+    font-size: 14.5px;
+    line-height: 1.78;
+    text-align: justify;
+  }
+  .article-body p {
+    margin-bottom: 9px;
+    text-indent: 2em;
+  }
+  /* 总论点 */
+  .thesis {
+    background: #fff5f5;
+    border: 1px solid #ffcdd2;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 11px 0;
+    font-weight: 700;
+    color: #8b0000;
+    text-indent: 0 !important;
+  }
+  /* 分论点 */
+  .sub-thesis {
+    background: #f0f7ff;
+    border-left: 4px solid #1976d2;
+    padding: 11px 15px;
+    margin: 11px 0;
+    font-weight: 700;
+    color: #0d47a1;
+    text-indent: 0 !important;
+  }
+  /* 亮点标注 */
+  .highlight-gold {
+    background: linear-gradient(transparent 60%, #ffe082 60%);
+    font-weight: 600;
+  }
+  .highlight-blue {
+    background: linear-gradient(transparent 60%, #90caf9 60%);
+    color: #1565c0;
+    font-weight: 600;
+  }
+  .highlight-green {
+    background: linear-gradient(transparent 60%, #a5d6a7 60%);
+    color: #2e7d32;
+    font-weight: 600;
+  }
+  .highlight-purple {
+    background: linear-gradient(transparent 60%, #ce93d8 60%);
+    color: #6a1b9a;
+    font-weight: 600;
+  }
+  /* 分析模块 */
+  .analysis-box {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 12px;
+  }
+  .analysis-box h3 {
+    font-size: 15px;
+    color: #333;
+    margin-bottom: 10px;
+  }
+  .analysis-item {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 8px;
+    align-items: flex-start;
+  }
+  .analysis-item .label {
+    background: #c41e3a;
+    color: #fff;
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+    margin-top: 3px;
+  }
+  .analysis-item .label.blue { background: #1976d2; }
+  .analysis-item .text {
+    flex: 1;
+    font-size: 13.5px;
+    color: #555;
+    line-height: 1.72;
+  }
+  /* 考点标签 */
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0;
+  }
+  .tag-item {
+    background: #e8f5e9;
+    color: #2e7d32;
+    font-size: 13px;
+    padding: 4px 12px;
+    border-radius: 16px;
+    border: 1px solid #a5d6a7;
+  }
+  /* 图例 */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 10px 0;
+    padding: 11px;
+    background: #fafafa;
+    border-radius: 8px;
+    font-size: 13px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .legend-color {
+    width: 24px;
+    height: 12px;
+    border-radius: 2px;
+  }
+  .gold { background: #ffe082; }
+  .blue { background: #90caf9; }
+  .green { background: #a5d6a7; }
+  .purple { background: #ce93d8; }
+  .legend-box { background: #fff5f5; border: 1px solid #ffcdd2; }
+  .legend-sub { background: #f0f7ff; border-left: 3px solid #1976d2; }
+  /* 素材卡片 */
+  .material-card {
+    background: #fff8e1;
+    border: 1px solid #ffcc80;
+    border-radius: 8px;
+    padding: 11px 15px;
+    margin: 8px 0;
+  }
+  .material-card .tag-shenlun {
+    display: inline-block;
+    background: #ff9800;
+    color: #fff;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+  .material-card p {
+    font-size: 14.5px;
+    color: #5d4037;
+    margin: 0;
+    text-indent: 0 !important;
+    line-height: 1.72;
+  }
+  /* 写作迁移 */
+  .migration-card {
+    background: #e3f2fd;
+    border-left: 4px solid #1976d2;
+    border-radius: 8px;
+    padding: 11px 15px;
+    margin: 8px 0;
+  }
+  .migration-card .tag-mig {
+    display: inline-block;
+    background: #1976d2;
+    color: #fff;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+  .migration-card p {
+    font-size: 13.5px;
+    color: #0d47a1;
+    margin: 0;
+    text-indent: 0 !important;
+    line-height: 1.72;
+  }
+  .footer {
+    text-align: center;
+    padding: 14px;
+    font-size: 12px;
+    color: #999;
+    border-top: 1px solid #eee;
+  }
+  .speaker { color: #8b0000; font-weight: 600; }
+  .byline { text-align: right; font-size: 13px; color: #888; text-indent: 0 !important; margin-top: 4px; }
+
+  /* 真题自测：答案隐藏 + 展开按钮 */
+  .fx-toggle{display:inline-block;margin:10px 0 4px;padding:7px 15px;background:#c41e3a;color:#fff;border:none;border-radius:9px;font-size:13px;cursor:pointer;}
+  .fx-toggle:hover{background:#a01830;}
+  .fx-answer{display:none;}
+  .fx-answer.show{display:block;}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="tag">📰 人民日报评论精读</div>
+    <h1>斩断恶意差评的“黑手”</h1>
+    <div class="meta">人民日报·人民时评 | 平台治理·法治保障·社会信用体系·网络消费·公平竞争 | 2026年12月23日 | 第05版</div>
+    <div class="meta" style="margin-top:4px;">主题：平台治理／法治保障／社会信用体系／网络消费／公平竞争／黑灰产业／人工智能治理／源头治理／协同共治</div>
+  </div>
+
+  <div class="content">
+    <!-- ①申论考点标签 -->
+    <div class="section-title">① 申论考点标签</div>
+    <div class="tag-list">
+      <span class="tag-item">平台治理</span>
+      <span class="tag-item">法治保障</span>
+      <span class="tag-item">社会信用体系</span>
+      <span class="tag-item">网络消费</span>
+      <span class="tag-item">公平竞争</span>
+      <span class="tag-item">营商环境</span>
+      <span class="tag-item">数字经济</span>
+      <span class="tag-item">信用生成</span>
+      <span class="tag-item">消费评价权利</span>
+      <span class="tag-item">权利滥用</span>
+      <span class="tag-item">黑灰产业</span>
+      <span class="tag-item">组织化造假</span>
+      <span class="tag-item">人工智能治理</span>
+      <span class="tag-item">深度伪造</span>
+      <span class="tag-item">算法权重</span>
+      <span class="tag-item">真实消费核验</span>
+      <span class="tag-item">异常评价复核</span>
+      <span class="tag-item">源头治理</span>
+      <span class="tag-item">协同共治</span>
+      <span class="tag-item">诚信经营</span>
+      <span class="tag-item">市场基础设施</span>
+      <span class="tag-item">清朗网络空间</span>
+      <span class="tag-item">消费者权益保护</span>
+      <span class="tag-item">系统观念</span>
+      <span class="tag-item">多元共治</span>
+      <span class="tag-item">诚信体系</span>
+    </div>
+    <div class="analysis-box" style="margin-top:10px;">
+      <h3>🎯 高频命题角度提示</h3>
+        <div class="analysis-item"><span class="label">议论文</span><span class="text">适配“<b>平台治理／法治与信用／网络空间治理／公平竞争</b>”等主题；本文以恶意差评两起案例破题，剖析组织化产业化与技术造假叠加的新变化，用“平台把关—法治斩链—信用固本”三层展开，末段以“守护正当权利、公平竞争和社会信用”收束，是写“新业态治理”的时评范本。</span></div>
+        <div class="analysis-item"><span class="label blue">综合分析题</span><span class="text">可谈对“斩断恶意差评的‘黑手’”的理解——表层是制止凭空捏造、抹黑商誉的失信行为，深层是个体失信、组织操纵与技术造假叠加对信用生成机制的侵蚀，本质是守护消费者真实评价权与商家正当经营权，夯实数字时代网络消费的关键基础设施。</span></div>
+        <div class="analysis-item"><span class="label blue">归纳概括题</span><span class="text">可概括恶意差评的新变化与治理思路：从零星行为走向组织化、产业化，成为新型黑灰产业；与人工智能技术结合，借虚假信息、深度伪造批量生成文字图片与伪造票据病历；治理上须压实平台责任、完善真实消费核验与异常评价复核，依法追究委托者、组织者、实施者和获利者责任，并加强社会信用体系建设。</span></div>
+        <div class="analysis-item"><span class="label blue">对策题</span><span class="text"><b>平台把关——完善真实消费核验与异常评价复核、加强人工智能生成内容识别和风险提示</b>／<b>法治斩链——查清需求、账号、佣金与获利链条，追究委托者、组织者、实施者和获利者责任</b>／<b>信用固本——在虚假评价与市场交易间建立防火墙，让诚信经营成为可积累可转化的市场资产</b>／<b>协同共治——平台、法治、信用三方发力，守护正当权利与公平竞争</b>。</span></div>
+        <div class="analysis-item"><span class="label blue">公文写作</span><span class="text">（倡议书／公开信）可作“抵制恶意差评、共建诚信网络消费环境”主题倡议，倡议消费者理性如实评价、商家依法维权、平台守好算法与复核关口，共同维护公平清朗的网络消费空间。</span></div>
+    </div>
+
+    <!-- ②文章结构拆解 -->
+    <div class="section-title">② 文章结构拆解</div>
+    <div class="analysis-box">
+      <h3>🧩 文章骨架（总—分三：平台把关／法治斩链／信用固本—总）</h3>
+        <div class="analysis-item"><span class="label">案例破题</span><span class="text">由网络购物中恶意差评屡屡引发关注切入，列自动床垫网店收到多条差评、商家驱车200多公里发现买家连包装都未拆，以及茶饮店开业不久收到20余条差评几近闭店两例，点明损害商誉、影响经营的危害（第1—2段）。</span></div>
+        <div class="analysis-item"><span class="label">变化剖析</span><span class="text">界定恶意差评是对消费评价权利的滥用，往往凭空捏造、歪曲事实以抹黑甚至索利；进而剖析两大新变化：一是从零星行为走向组织化、产业化，成为新型黑灰产业；二是与人工智能技术结合，通过虚假信息、深度伪造批量生成，从“编一段话”升级为“造一整套假”（第3—5段）。</span></div>
+        <div class="analysis-item"><span class="label blue">总论点</span><span class="text">提出总论点：“面对个体失信、组织操纵与技术造假叠加的复杂情形，要斩断恶意差评的‘黑手’，不能止于删除几条评论、处置几个账号，还须从平台治理、法治保障和社会信用体系建设上共同发力”（第6段）。</span></div>
+        <div class="analysis-item"><span class="label blue">分论一</span><span class="text"><b>平台应主动担起责任、守好关口</b>（第7段：针对差评在算法里权重更大、影响易被放大，完善真实消费核验和异常评价复核，加强人工智能生成内容识别和风险提示，避免谣言“一键生成”、维权“步步闯关”）。</span></div>
+        <div class="analysis-item"><span class="label blue">分论二</span><span class="text"><b>用法治利剑斩断黑灰链条</b>（第8段：针对跨平台隐匿、链条化运作带来的识别难、取证难、定损难、定性难，查清谁提出需求、谁组织账号、谁支付佣金、谁实际获利，依法追究委托者、组织者、实施者和获利者责任）。</span></div>
+        <div class="analysis-item"><span class="label blue">分论三</span><span class="text"><b>消费评价体系是社会信用体系在网络消费空间的延伸，是数字时代网络消费的关键基础设施</b>（第9—10段：在虚假评价、虚假信息与信用建设、市场交易之间建立防火墙，让诚信经营成为可积累、可转化的市场资产；三方发力守护正当权利、公平竞争和社会信用，让供需顺畅对接、市场更有效率更有活力）。</span></div>
+        <div class="analysis-item"><span class="label blue">写作技法</span><span class="text">全文“现象—成因—总论—分三—价值收束”，分论点均为“主体＋动作”的规范短判断句，对策段采取“指出症结—说明为何不够—给出具体路径”的写法，适合迁移到“平台经济治理／新业态监管”类写作。</span></div>
+    </div>
+
+    <!-- ③原文精读 -->
+    <div class="section-title">③ 原文精读</div>
+    <div class="legend">
+      <div class="legend-item"><span class="legend-color legend-box"></span>总论点色块</div>
+      <div class="legend-item"><span class="legend-color legend-sub"></span>分论点色块</div>
+      <div class="legend-item"><span class="legend-color gold"></span>金色=金句/名言</div>
+      <div class="legend-item"><span class="legend-color blue"></span>蓝色=规范表述/政策术语</div>
+      <div class="legend-item"><span class="legend-color green"></span>绿色=数据/事实论据</div>
+      <div class="legend-item"><span class="legend-color purple"></span>紫色=辩证关系/哲理</div>
+    </div>
+
+    <div class="article-body">
+      <div class="thesis">【总论点】<span class="highlight-gold">面对个体失信、组织操纵与技术造假叠加的复杂情形，要斩断恶意差评的“黑手”，不能止于删除几条评论、处置几个账号，还须从平台治理、法治保障和社会信用体系建设上共同发力。</span></div>
+
+      <p>对习惯于网络购物的人们来说，恶意差评并非新鲜事。近期，恶意差评又屡屡引发关注。</p>
+
+      <p>一家自动床垫网店连续收到多条差评，商家<span class="highlight-green">驱车200多公里</span>却发现买家连包装都未拆；一家茶饮店开业不久就收到<span class="highlight-green">20余条差评</span>，导致生意惨淡、几乎闭店……<span class="highlight-purple">损害商誉、影响经营，恶意差评的危害不容忽视。</span></p>
+
+      <p><span class="highlight-blue">恶意差评是对消费评价权利的滥用</span>，往往通过凭空捏造、歪曲事实达到抹黑目的，甚至索取不当利益。随着数字经济和<span class="highlight-blue">人工智能</span>发展，恶意差评又出现新变化。</p>
+
+      <p>一是恶意差评正从零星行为走向<span class="highlight-blue">组织化、产业化</span>，成为<span class="highlight-blue">新型黑灰产业</span>。<span class="highlight-purple">当评价可以按需购买、信用被无端诋毁，恶意差评便不再是个体诚信问题，而成为扰乱信用生成、侵蚀公平竞争的社会问题。</span></p>
+
+      <p>二是恶意差评与<span class="highlight-blue">人工智能技术</span>结合，通过<span class="highlight-blue">虚假信息、深度伪造</span>等批量生成。人工智能使恶意差评从“编一段话”升级为“造一整套假”——文字可以批量生成，图片可以移花接木，伪造的票据、病历等也能以假乱真。</p>
+
+      <p><span class="highlight-gold">面对个体失信、组织操纵与技术造假叠加的复杂情形，要斩断恶意差评的“黑手”，不能止于删除几条评论、处置几个账号，还须从平台治理、法治保障和社会信用体系建设上共同发力。</span></p>
+
+      <div class="sub-thesis">【分论点一】平台应主动担起责任、守好关口。</div>
+
+      <p>恶意差评滋生的原因之一，就在于<span class="highlight-blue">差评在平台算法里权重更大</span>，影响容易被放大。因此，平台不能只享受评价机制带来的商业价值，却把<span class="highlight-purple">评价失真和算法误伤的代价</span>转嫁给商家与消费者。完善<span class="highlight-blue">真实消费核验和异常评价复核</span>，加强<span class="highlight-blue">人工智能生成内容识别和风险提示</span>，才能避免谣言“一键生成”、维权“步步闯关”。</p>
+
+      <div class="sub-thesis">【分论点二】用法治利剑斩断黑灰链条。</div>
+
+      <p>组织化恶意差评通常是<span class="highlight-blue">跨平台隐匿、链条化运作</span>，带来<span class="highlight-blue">识别难、取证难、定损难、定性难</span>等一系列治理难题。实现<span class="highlight-blue">源头治理</span>，不能只审查一条评论写了什么，还要查清<span class="highlight-purple">谁提出需求、谁组织账号、谁支付佣金、谁实际获利</span>。不仅依法处置违法账号，更追究<span class="highlight-blue">委托者、组织者、实施者和获利者</span>责任，才能营造公平清朗的网络消费空间。</p>
+
+      <div class="sub-thesis">【分论点三】消费评价体系是社会信用体系在网络消费空间的延伸，是数字时代网络消费的关键基础设施。</div>
+
+      <p>在虚假评价、虚假信息与信用建设、市场交易之间<span class="highlight-blue">建立防火墙</span>，让<span class="highlight-gold">诚信经营成为可积累、可转化的市场资产</span>，才能防止“黑手”作恶。</p>
+
+      <p>平台把好关口，法治斩断黑灰链条，信用建设厚植诚信，都是为了<span class="highlight-purple">守护正当权利、公平竞争和社会信用</span>。让消费者真实评价、放心选择，让商家安心经营、凭质量取胜，供需才能更加顺畅对接，<span class="highlight-gold">市场运行才能更有效率、更有活力。</span></p>
+
+      <p class="byline">（人民日报2026年12月23日 第05版 · 人民时评）</p>
+    </div>
+
+    <!-- ④申论金句素材 -->
+    <div class="section-title">④ 申论金句素材</div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·总论点</span>
+      <p><b>面对个体失信、组织操纵与技术造假叠加的复杂情形，要斩断恶意差评的“黑手”，不能止于删除几条评论、处置几个账号，还须从平台治理、法治保障和社会信用体系建设上共同发力。</b>——写‘系统治理／多元共治’的总论点句，破立结合，适合作开头点题。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·定性</span>
+      <p><b>恶意差评是对消费评价权利的滥用。</b>——写‘权利边界／权利滥用’的规范判断，简洁有力，适合作分析段起句。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·辩证</span>
+      <p><b>当评价可以按需购买、信用被无端诋毁，恶意差评便不再是个体诚信问题，而成为扰乱信用生成、侵蚀公平竞争的社会问题。</b>——写‘由个体及社会’的递进辨析，适合作综合分析题的深层剖析。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·技术</span>
+      <p><b>人工智能使恶意差评从“编一段话”升级为“造一整套假”。</b>——写‘人工智能治理／技术风险’的形象表达，对比鲜明，适合作背景分析。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·平台</span>
+      <p><b>平台不能只享受评价机制带来的商业价值，却把评价失真和算法误伤的代价转嫁给商家与消费者。</b>——写‘平台责任／权责对等’的判断句，适合作对策段论证。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·法治</span>
+      <p><b>不能只审查一条评论写了什么，还要查清谁提出需求、谁组织账号、谁支付佣金、谁实际获利。</b>——写‘源头治理／全链条追责’的排比追问，适合作法治对策段。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·基础设施</span>
+      <p><b>消费评价体系是社会信用体系在网络消费空间的延伸，是数字时代网络消费的关键基础设施。</b>——写‘信用体系／数字治理’的规范定义句，适合作分论点或理论支撑。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·资产</span>
+      <p><b>让诚信经营成为可积累、可转化的市场资产。</b>——写‘信用价值／营商环境’的凝练表达，适合作论证段收束。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·共治</span>
+      <p><b>平台把好关口，法治斩断黑灰链条，信用建设厚植诚信。</b>——写‘三方协同’的三字排比，适合作对策总括或结尾铺陈。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·价值</span>
+      <p><b>守护正当权利、公平竞争和社会信用。</b>——写‘治理目标／价值归核’的短判断，适合作结尾点题。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·收束</span>
+      <p><b>让消费者真实评价、放心选择，让商家安心经营、凭质量取胜，供需才能更加顺畅对接，市场运行才能更有效率、更有活力。</b>——写‘放心消费／市场活力’的收束金句，适合作结尾升华。</p>
+    </div>
+
+    <!-- ⑤写作迁移应用 -->
+    <div class="section-title">⑤ 写作迁移应用</div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移一·结构</span>
+      <p>学“案例破题—变化剖析—总论立意—三主体分论—价值收束”的论证链：先以两起差评案例引出危害，再归纳组织化产业化与技术造假两大新变化，继而由平台、法治、信用三层展开，末段回扣权利与公平竞争，适用于“新业态治理／平台经济”类作文。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移二·分论点</span>
+      <p>套用“平台主动担责守关口／法治利剑斩断黑灰链条／信用体系厚植诚信”三段式分论点，形成“主体责任—法律惩戒—制度固本”的治理闭环，均为“主体＋动作”的规范判断句，可直接迁移到“网络治理／市场监管”主题。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移三·对策写法</span>
+      <p>学“指出症结—说明为何止于表层不够—给出具体路径”的对策段结构：如先点出差评算法权重更大，再批驳成本转嫁，最后落到真实消费核验、异常评价复核与生成内容识别，使对策有针对性而非空喊口号。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移四·综合分析</span>
+      <p>学“由个体及社会、由现象及机制”的提炼法：表层是几条虚假差评，深层是信用生成机制被扰动、公平竞争被侵蚀，本质是数字时代网络消费基础设施的守护，用于综合分析题的层层深挖。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移五·金句迁移</span>
+      <p>“让诚信经营成为可积累、可转化的市场资产”可作信用主题论证句；“不能只审查一条评论写了什么，还要查清谁提出需求、谁组织账号、谁支付佣金、谁实际获利”可作源头治理对策；“守护正当权利、公平竞争和社会信用”可作结尾升华。</p>
+    </div>
+
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 归纳概括题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">给定资料介绍了「斩断恶意差评的“黑手”」的相关实践。请概括其在工作中的主要做法与成效。（要求：全面、准确、有条理，不超过250字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">一是平台应主动担起责任、守好关口。<br>二是用法治利剑斩断黑灰链条。<br>三是消费评价体系是社会信用体系在网络消费空间的延伸，是数字时代网络消费的关键基础设施。</span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 综合分析题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">给定资料中强调「面对个体失信、组织操纵与技术造假叠加的复杂情形，要斩断恶意差评的“黑手”，不能止于删除几条评论、处置几个账号，还须从平台治理、法治保障和社会信用体系建设上共同发力。」。请谈谈你对这一观点的理解。（要求：观点明确，分析透彻，不超过300字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">一是平台应主动担起责任、守好关口。<br>二是用法治利剑斩断黑灰链条。<br>三是消费评价体系是社会信用体系在网络消费空间的延伸，是数字时代网络消费的关键基础设施。<br>综上，唯有统筹兼顾、系统施策，方能行稳致远。<br>可迁移金句：面对个体失信、组织操纵与技术造假叠加的复杂情形，要斩断恶意差评的“黑手”，不能止于删除几条评论、处置几个账号，还须从平台治理、法治保障和社会信用体系建设上共同发力</span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 对策建议题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">针对「斩断恶意差评的“黑手”」推进中的难点，请提出切实可行的解决措施。（要求：对策具体、条理清晰，不超过300字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">一是平台把关——完善真实消费核验与异常评价复核、加强人工智能生成内容识别和风险提示。<br>二是法治斩链——查清需求、账号、佣金与获利链条，追究委托者、组织者、实施者和获利者责任。<br>三是信用固本——在虚假评价与市场交易间建立防火墙，让诚信经营成为可积累可转化的市场资产。<br>四是协同共治——平台、法治、信用三方发力，守护正当权利与公平竞争。<br>通过系统施策、久久为功，推动各项工作落地见效。<br>可迁移金句：面对个体失信、组织操纵与技术造假叠加的复杂情形，要斩断恶意差评的“黑手”，不能止于删除几条评论、处置几个账号，还须从平台治理、法治保障和社会信用体系建设上共同发力</span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 公文写作题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">假如你是相关单位工作人员，请根据给定资料，撰写一份《关于斩断恶意差评的“黑手”的倡议书》（要求：格式规范、内容完整，不超过400字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text"><span style="display:block;text-align:center;font-weight:bold;font-size:1.1em;margin-bottom:14px;">关于斩断恶意差评的“黑手”的倡议书</span><span style="display:block;margin-bottom:8px;">各相关单位（或广大市民朋友）：</span><span style="display:block;text-indent:2em;margin-bottom:6px;">为扎实推进斩断恶意差评的“黑手”，现就有关事项告知如下：</span><span style="display:block;text-indent:2em;margin-bottom:6px;">一、平台应主动担起责任、守好关口。</span><span style="display:block;text-indent:2em;margin-bottom:6px;">二、用法治利剑斩断黑灰链条。</span><span style="display:block;text-indent:2em;margin-bottom:6px;">三、消费评价体系是社会信用体系在网络消费空间的延伸，是数字时代网络消费的关键基础设施。</span><span style="display:block;text-indent:2em;margin-bottom:6px;">请各单位高度重视、抓好落实，共同推动工作取得实效。</span><span style="display:block;text-align:right;margin-top:18px;">XX单位<br>2026年X月X日</span><span style="display:block;margin-top:14px;color:#5b6b7a;font-size:.92em;">可迁移金句：面对个体失信、组织操纵与技术造假叠加的复杂情形，要斩断恶意差评的“黑手”，不能止于删除几条评论、处置几个账号，还须从平台治理、法治保障和社会信用体系建设上共同发力</span></span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 大作文论证题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">请结合给定资料，以「斩断恶意差评的“黑手”」为主题，写一篇议论文。（要求：观点鲜明，论据充实，1000字左右）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">标题：斩断恶意差评的“黑手”<br><br>时代之问，呼唤破题之策。斩断恶意差评的“黑手”，是发展所需，也是民心所向。可从三个维度展开：平台应主动担起责任、守好关口、用法治利剑斩断黑灰链条、消费评价体系是社会信用体系在网络消费空间的延伸，是数字时代网络消费的关键基础设施。<br><br>分论点一：平台应主动担起责任、守好关口。方向对了，路再远也能抵达。面对个体失信、组织操纵与技术造假叠加的复杂情形，要斩断恶意差评的“黑手”，不能止于删除几条评论、处置几个账号，还须从平台治理、法治保障和社会信用体系建设上共同发力。<br><br>分论点二：用法治利剑斩断黑灰链条。方法对了，事再难也能办成。恶意差评是对消费评价权利的滥用。<br><br>分论点三：消费评价体系是社会信用体系在网络消费空间的延伸，是数字时代网络消费的关键基础设施。行百里者半九十。当评价可以按需购买、信用被无端诋毁，恶意差评便不再是个体诚信问题，而成为扰乱信用生成、侵蚀公平竞争的社会问题。保持定力、持续用力，方能把蓝图变为现实。<br><br>行而不辍，未来可期。斩断恶意差评的“黑手”是一场接力跑，每一棒都要跑出好成绩。让我们干在实处、走在前列，交出无愧于时代的答卷。</span></div>
+      </div>
+
+    <div class="footer">📌 本文精读由人民日报评论原文整理，仅供申论备考积累使用 · 2026-12-23</div>
+  </div>
+</div>
+
+<script>
+(function(){
+  function bindFx(){
+    var btns = document.querySelectorAll('.fx-toggle');
+    for(var i=0;i<btns.length;i++){
+      var btn = btns[i];
+      if(btn.getAttribute('data-fxbound')) continue;
+      btn.setAttribute('data-fxbound','1');
+      btn.addEventListener('click', function(){
+        var ans = this.nextElementSibling;
+        if(ans && ans.className && ans.className.indexOf('fx-answer')>-1){
+          var on = ans.classList.toggle('show');
+          this.textContent = on ? '🙈 收起参考答案' : '👀 显示参考答案（先自己写一遍）';
+        }
+      });
+    }
+  }
+  if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', bindFx); }
+  else { bindFx(); }
+})();
+</script>
+
+</body>
+</html>
