@@ -1,0 +1,483 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>人民日报评论精读 | 公交专用道里的精细治理</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: #f5f6f7;
+    color: #333;
+    line-height: 1.8;
+    padding: 10px;
+  }
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    overflow: hidden;
+  }
+  .header {
+    background: linear-gradient(135deg, #c41e3a 0%, #8b0000 100%);
+    color: #fff;
+    padding: 20px 24px;
+    text-align: center;
+  }
+  .header .tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    margin-bottom: 10px;
+  }
+  .header h1 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    line-height: 1.45;
+  }
+  .header .meta {
+    font-size: 13px;
+    opacity: 0.9;
+    margin-top: 6px;
+  }
+  .content {
+    padding: 18px 22px;
+  }
+  .section-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #c41e3a;
+    margin: 18px 0 9px 0;
+    padding-left: 12px;
+    border-left: 4px solid #c41e3a;
+  }
+  .article-body {
+    font-size: 14.5px;
+    line-height: 1.78;
+    text-align: justify;
+  }
+  .article-body p {
+    margin-bottom: 9px;
+    text-indent: 2em;
+  }
+  /* 总论点 */
+  .thesis {
+    background: #fff5f5;
+    border: 1px solid #ffcdd2;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 11px 0;
+    font-weight: 700;
+    color: #8b0000;
+    text-indent: 0 !important;
+  }
+  /* 分论点 */
+  .sub-thesis {
+    background: #f0f7ff;
+    border-left: 4px solid #1976d2;
+    padding: 11px 15px;
+    margin: 11px 0;
+    font-weight: 700;
+    color: #0d47a1;
+    text-indent: 0 !important;
+  }
+  /* 亮点标注 */
+  .highlight-gold {
+    background: linear-gradient(transparent 60%, #ffe082 60%);
+    font-weight: 600;
+  }
+  .highlight-blue {
+    background: linear-gradient(transparent 60%, #90caf9 60%);
+    color: #1565c0;
+    font-weight: 600;
+  }
+  .highlight-green {
+    background: linear-gradient(transparent 60%, #a5d6a7 60%);
+    color: #2e7d32;
+    font-weight: 600;
+  }
+  .highlight-purple {
+    background: linear-gradient(transparent 60%, #ce93d8 60%);
+    color: #6a1b9a;
+    font-weight: 600;
+  }
+  /* 分析模块 */
+  .analysis-box {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 12px;
+  }
+  .analysis-box h3 {
+    font-size: 15px;
+    color: #333;
+    margin-bottom: 10px;
+  }
+  .analysis-item {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 8px;
+    align-items: flex-start;
+  }
+  .analysis-item .label {
+    background: #c41e3a;
+    color: #fff;
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+    margin-top: 3px;
+  }
+  .analysis-item .label.blue { background: #1976d2; }
+  .analysis-item .text {
+    flex: 1;
+    font-size: 13.5px;
+    color: #555;
+    line-height: 1.72;
+  }
+  /* 考点标签 */
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0;
+  }
+  .tag-item {
+    background: #e8f5e9;
+    color: #2e7d32;
+    font-size: 13px;
+    padding: 4px 12px;
+    border-radius: 16px;
+    border: 1px solid #a5d6a7;
+  }
+  /* 图例 */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 10px 0;
+    padding: 11px;
+    background: #fafafa;
+    border-radius: 8px;
+    font-size: 13px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .legend-color {
+    width: 24px;
+    height: 12px;
+    border-radius: 2px;
+  }
+  .gold { background: #ffe082; }
+  .blue { background: #90caf9; }
+  .green { background: #a5d6a7; }
+  .purple { background: #ce93d8; }
+  .legend-box { background: #fff5f5; border: 1px solid #ffcdd2; }
+  .legend-sub { background: #f0f7ff; border-left: 3px solid #1976d2; }
+  /* 素材卡片 */
+  .material-card {
+    background: #fff8e1;
+    border: 1px solid #ffcc80;
+    border-radius: 8px;
+    padding: 11px 15px;
+    margin: 8px 0;
+  }
+  .material-card .tag-shenlun {
+    display: inline-block;
+    background: #ff9800;
+    color: #fff;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+  .material-card p {
+    font-size: 14.5px;
+    color: #5d4037;
+    margin: 0;
+    text-indent: 0 !important;
+    line-height: 1.72;
+  }
+  /* 写作迁移 */
+  .migration-card {
+    background: #e3f2fd;
+    border-left: 4px solid #1976d2;
+    border-radius: 8px;
+    padding: 11px 15px;
+    margin: 8px 0;
+  }
+  .migration-card .tag-mig {
+    display: inline-block;
+    background: #1976d2;
+    color: #fff;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+  .migration-card p {
+    font-size: 13.5px;
+    color: #0d47a1;
+    margin: 0;
+    text-indent: 0 !important;
+    line-height: 1.72;
+  }
+  .footer {
+    text-align: center;
+    padding: 14px;
+    font-size: 12px;
+    color: #999;
+    border-top: 1px solid #eee;
+  }
+  .speaker { color: #8b0000; font-weight: 600; }
+  .byline { text-align: right; font-size: 13px; color: #888; text-indent: 0 !important; margin-top: 4px; }
+
+  /* 真题自测：答案隐藏 + 展开按钮 */
+  .fx-toggle{display:inline-block;margin:10px 0 4px;padding:7px 15px;background:#c41e3a;color:#fff;border:none;border-radius:9px;font-size:13px;cursor:pointer;}
+  .fx-toggle:hover{background:#a01830;}
+  .fx-answer{display:none;}
+  .fx-answer.show{display:block;}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="tag">📰 人民日报评论精读</div>
+    <h1>公交专用道里的精细治理</h1>
+    <div class="meta">人民日报·人民时评 | 城市精细治理·存量提质增效·系统思维·人民城市 | 2026年12月16日 | 第05版</div>
+    <div class="meta" style="margin-top:4px;">主题：城市精细治理／存量提质增效／路权分配／系统观念／分类施策／公交优先／以人民为中心／现代化人民城市</div>
+  </div>
+
+  <div class="content">
+    <!-- ①申论考点标签 -->
+    <div class="section-title">① 申论考点标签</div>
+    <div class="tag-list">
+      <span class="tag-item">城市精细治理</span>
+      <span class="tag-item">人民城市</span>
+      <span class="tag-item">存量提质增效</span>
+      <span class="tag-item">路权分配</span>
+      <span class="tag-item">出行结构</span>
+      <span class="tag-item">资源错配</span>
+      <span class="tag-item">动态校准</span>
+      <span class="tag-item">系统思维</span>
+      <span class="tag-item">统筹兼顾</span>
+      <span class="tag-item">分类施策</span>
+      <span class="tag-item">最大公约数</span>
+      <span class="tag-item">路径依赖</span>
+      <span class="tag-item">绣花功</span>
+      <span class="tag-item">盘活存量</span>
+      <span class="tag-item">公共服务适配度</span>
+      <span class="tag-item">需求导向</span>
+      <span class="tag-item">动态路权分配</span>
+      <span class="tag-item">数字信号控制</span>
+      <span class="tag-item">车路协同</span>
+      <span class="tag-item">公交优先</span>
+      <span class="tag-item">以人民为中心</span>
+      <span class="tag-item">现代化人民城市</span>
+      <span class="tag-item">进退有度</span>
+      <span class="tag-item">改革创新</span>
+      <span class="tag-item">治理精度</span>
+      <span class="tag-item">民生温度</span>
+    </div>
+    <div class="analysis-box" style="margin-top:10px;">
+      <h3>🎯 高频命题角度提示</h3>
+        <div class="analysis-item"><span class="label">议论文</span><span class="text">适配“<b>城市精细化治理／存量提质增效／人民城市／系统观念</b>”等主题；本文以公交专用道闲置与社会车道拥堵的现实矛盾破题，用“历史维度—当下坐标—价值落脚点”三层展开，末段以“随时代而动、应需求而变、求最优之解”收束，是写“治理精度与民生温度”的时评范本。</span></div>
+        <div class="analysis-item"><span class="label blue">综合分析题</span><span class="text">可谈对“公交专用道里的精细治理”的理解——表层是一条地面标线、一段运行时段的调整，深层是城市由增量扩张转入存量提质增效后对路权分配、出行结构、资源投入的再平衡，本质是以系统思维统筹效率与公平、当下与长远，让有限道路资源服务更多人，建设现代化人民城市。</span></div>
+        <div class="analysis-item"><span class="label blue">归纳概括题</span><span class="text">可概括城市交通精细治理的做法与经验：上海针对客流萎缩、闲置率较高、矛盾突出的专用道探索建立退出机制；北京优化使用时间使相关道路通行效率提升20%，济南调整运行时段使平峰时段公交通行效率提升约35%；郑州推出首条HOV（多乘员）车道与快速公交专用车道共用，允许承载2人以上社会车辆通行；运用数字信号控制、车路协同，通过路口信号优先、动态路权分配提升关键时段通行效率；政策调整中该托举的底线毫不松动、该共享的空间有序放开、该退出的部分适时调整。</span></div>
+        <div class="analysis-item"><span class="label blue">对策题</span><span class="text"><b>盘活存量——打破思维惯性、跳出路径依赖，通过调整既有资源使用规则释放新增量</b>／<b>分类施策——秉持统筹兼顾、整体施策的系统思维，从不同诉求中寻求最大公约数，避免“一刀切”</b>／<b>技术赋能——运用数字信号控制、车路协同、动态路权分配，丰富精细治理解法</b>／<b>为民校准——让服务供给跟着需求节拍动态适配，托举底线、有序放开、适时退出，做到进退有度、兼顾各方</b>。</span></div>
+        <div class="analysis-item"><span class="label blue">公文写作</span><span class="text">（建议书／讲话稿）可作“优化城市路权配置、提升治理精细化水平”主题建议书或讲话稿，建议深入调研不同片区时段群体需求、分类调整专用道规则、依托技术动态校准、坚守公交优先底线，把群众舒适感融入每一个治理细节。</span></div>
+    </div>
+
+    <!-- ②文章结构拆解 -->
+    <div class="section-title">② 文章结构拆解</div>
+    <div class="analysis-box">
+      <h3>🧩 文章骨架（总—分三：历史维度／当下坐标／价值落脚点—总）</h3>
+        <div class="analysis-item"><span class="label">矛盾破题</span><span class="text">由早晚高峰社会车道排长队、公交专用道却没几辆公交车且乘客不多的普遍现象切入，引上海市针对“客流萎缩、闲置率较高、与社会车道矛盾特别突出”的专用道探索建立退出机制，点出公交专用道牵动路权分配、出行结构、资源投入等治理命题（第1—3段）。</span></div>
+        <div class="analysis-item"><span class="label blue">总论点</span><span class="text">提出总论点：“一条地面标线的调整，看似影响的只是交通细节，实则切中了超大型城市交通精细治理的主要矛盾……常态化地解决资源错配问题，需要更好统筹效率与公平、当下与长远，进行动态校准”；末段以“随时代而动、应需求而变、求最优之解……才能更好建设现代化人民城市”作结（第4、14段）。</span></div>
+        <div class="analysis-item"><span class="label blue">分论一</span><span class="text"><b>从历史的维度看，推进服务供给精细化，关键是顺应时代发展和需求变化，不断革新技术手段、调整供给结构，促进资源配置效率全面提升</b>（第5—7段：城市发展告别大规模增量扩张、转入存量提质增效为主的新阶段；北京优化使用时间通行效率提升20%、济南调整运行时段平峰通行效率提升约35%，不铺新路不增新车即释放新潜力）。</span></div>
+        <div class="analysis-item"><span class="label blue">分论二</span><span class="text"><b>从当下的坐标看，提升服务供给适配度，应秉持统筹兼顾、整体施策的系统思维，分类把握不断分化的群众需求，作为精细施策的靶向依据</b>（第8—11段：城市出行需求多元交织，不能“一刀切”；郑州首条HOV多乘员车道与快速公交专用车道共用，允许承载2人以上社会车辆通行，跳出非此即彼的二元对立思维；数字信号控制、车路协同、路口信号优先、动态路权分配）。</span></div>
+        <div class="analysis-item"><span class="label blue">分论三</span><span class="text"><b>精细治理的落脚点，在于更好满足人民群众对于安全、便利、幸福等的需求。公交优先的本质，是让有限的道路资源服务于更多的人</b>（第12段：该托举的底线毫不松动，该共享的空间有序放开，该退出的部分适时调整，让服务供给跟着需求节拍动态适配，治理才能进退有度、兼顾各方）。</span></div>
+        <div class="analysis-item"><span class="label blue">写作技法</span><span class="text">全文“现象—总论—历史维度／当下坐标／价值落脚点—收束”，以“时间轴＋空间轴＋价值轴”搭建论证框架，分论点分别以“从历史的维度看”“从当下的坐标看”“落脚点在于”领起，层次分明；段内“精确数据＋正反对照＋技术例证”交织，适合迁移到“基层治理／公共服务优化／存量资源盘活”类写作。</span></div>
+    </div>
+
+    <!-- ③原文精读 -->
+    <div class="section-title">③ 原文精读</div>
+    <div class="legend">
+      <div class="legend-item"><span class="legend-color legend-box"></span>总论点色块</div>
+      <div class="legend-item"><span class="legend-color legend-sub"></span>分论点色块</div>
+      <div class="legend-item"><span class="legend-color gold"></span>金色=金句/名言</div>
+      <div class="legend-item"><span class="legend-color blue"></span>蓝色=规范表述/政策术语</div>
+      <div class="legend-item"><span class="legend-color green"></span>绿色=数据/事实论据</div>
+      <div class="legend-item"><span class="legend-color purple"></span>紫色=辩证关系/哲理</div>
+    </div>
+
+    <div class="article-body">
+      <div class="thesis">【总论点】<span class="highlight-gold">常态化地解决资源错配问题，需要更好统筹效率与公平、当下与长远，进行动态校准。</span><span class="highlight-purple">随时代而动、应需求而变、求最优之解，把让群众生活更舒适这一理念融入规划建设的蓝图里、体现在每一个治理细节中，才能更好建设现代化人民城市。</span></div>
+
+      <p><span class="highlight-gold">随时代而动、应需求而变、求最优之解，把让群众生活更舒适这一理念融入规划建设的蓝图里、体现在每一个治理细节中</span></p>
+
+      <p>早晚高峰，社会车道上车辆排起长队，一旁的公交专用道上却没几辆公交车，车里乘客也不多……这样的情形，如今在不少城市出现。</p>
+
+      <p>有限的道路资源，如何更好地用在刀刃上？前不久，上海市相关部门表示，针对<span class="highlight-blue">“客流萎缩、闲置率较高、与社会车道矛盾特别突出”</span>的公交专用道，将<span class="highlight-blue">探索建立退出机制</span>，以提升现有道路资源利用率。</p>
+
+      <p>在城市交通系统中，公交专用道是一个支点，牵动着<span class="highlight-blue">路权分配、出行结构、资源投入</span>等一系列治理命题。</p>
+
+      <p>一条地面标线的调整，看似影响的只是交通细节，实则切中了<span class="highlight-blue">超大型城市交通精细治理</span>的主要矛盾：<span class="highlight-purple">城市路网格局基本定型，新增空间极为有限，但人们的出行方式、需求结构却在快速变化。</span><span class="highlight-gold">常态化地解决资源错配问题，需要更好统筹效率与公平、当下与长远，进行动态校准。</span></p>
+
+      <div class="sub-thesis">【分论点一】从历史的维度看，推进服务供给精细化，关键是顺应时代发展和需求变化，不断革新技术手段、调整供给结构，促进资源配置效率全面提升。</div>
+
+      <p>我国经历了<span class="highlight-green">世界历史上规模最大、速度最快的城镇化进程</span>，城市发展已经告别<span class="highlight-blue">大规模增量扩张</span>，转入<span class="highlight-blue">存量提质增效</span>为主的新阶段。<span class="highlight-blue">着力盘活存量</span>，将闲置、低效资源重新配置到更高效、更急需的领域，成为提升城市治理精细化水平的重要突破口。</p>
+
+      <p><span class="highlight-purple">打破思维惯性，跳出路径依赖，重新审视存量资源，创新思路、换个用法，可以找到新的增量。</span>比如，<span class="highlight-green">北京优化公交专用道使用时间，相关道路通行效率提升20%；山东济南调整专用道运行时段，平峰时段公交通行效率提升约35%。</span><span class="highlight-purple">不铺新路、不增新车，只调整既有资源的使用规则，就释放出新的潜力，改善了出行体验，体现了下好“绣花功”的重要价值。</span></p>
+
+      <div class="sub-thesis">【分论点二】从当下的坐标看，提升服务供给适配度，应秉持统筹兼顾、整体施策的系统思维，分类把握不断分化的群众需求，作为精细施策的靶向依据。</div>
+
+      <p>城市出行需求本就多元交织，不同片区、不同时段、不同群体的诉求差异显著。城市路权再平衡，<span class="highlight-purple">不能“一刀切”、一套办法用到底，而要善于从不同诉求中寻求最大公约数</span>。</p>
+
+      <p>以公交专用道的调整为例，<span class="highlight-purple">并非只有“进”或“退”这两种选择。</span>前不久，<span class="highlight-green">河南郑州推出首条HOV（多乘员）车道，与快速公交专用车道共用，允许承载2人以上的社会机动车辆通行。</span><span class="highlight-purple">这种精细化设置，跳出非此即彼的二元对立思维，既满足了多重出行需求，也提升了资源利用效率。</span></p>
+
+      <p>事实上，得益于技术进步，这道题的解法正不断丰富。比如，随着<span class="highlight-blue">数字信号控制、车路协同</span>等技术应用，通过<span class="highlight-blue">路口信号优先、动态路权分配</span>，无需锁定车道，公交车也能在关键时段实现更高的通行效率。</p>
+
+      <div class="sub-thesis">【分论点三】精细治理的落脚点，在于更好满足人民群众对于安全、便利、幸福等的需求。公交优先的本质，是让有限的道路资源服务于更多的人。</div>
+
+      <p>政策调整过程中，<span class="highlight-gold">该托举的底线毫不松动，该共享的空间有序放开，该退出的部分适时调整</span>，让服务供给跟着需求节拍<span class="highlight-blue">动态适配</span>，治理才能<span class="highlight-purple">进退有度、兼顾各方</span>。</p>
+
+      <p><span class="highlight-gold">城市治理的生命力在于顺应变化、回应人心。</span><span class="highlight-gold">随时代而动、应需求而变、求最优之解，把让群众生活更舒适这一理念融入规划建设的蓝图里、体现在每一个治理细节中，才能更好建设现代化人民城市。</span></p>
+
+      <p class="byline">（人民日报2026年12月16日 第05版 · 人民时评）</p>
+    </div>
+
+    <!-- ④申论金句素材 -->
+    <div class="section-title">④ 申论金句素材</div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·总论点</span>
+      <p><b>常态化地解决资源错配问题，需要更好统筹效率与公平、当下与长远，进行动态校准。</b>——写‘精细治理／动态适配’的总论点句，四组关系并举，适合作开头立论或综合分析题破题。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·方法论</span>
+      <p><b>随时代而动、应需求而变、求最优之解，把让群众生活更舒适这一理念融入规划建设的蓝图里、体现在每一个治理细节中。</b>——写‘人民城市／民生导向’的规范金句，适合作结尾升华或对策段总起。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·辩证</span>
+      <p><b>城市路网格局基本定型，新增空间极为有限，但人们的出行方式、需求结构却在快速变化。</b>——写‘存量时代／供需变化’的矛盾判断句，适合作背景分析或问题剖析。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·改革</span>
+      <p><b>打破思维惯性，跳出路径依赖，重新审视存量资源，创新思路、换个用法，可以找到新的增量。</b>——写‘盘活存量／解放思想’的方法论金句，适合作分论点总起。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·绣花功</span>
+      <p><b>不铺新路、不增新车，只调整既有资源的使用规则，就释放出新的潜力，改善了出行体验，体现了下好“绣花功”的重要价值。</b>——写‘精细治理／制度微调’的对照金句，适合作例证后点题。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·系统思维</span>
+      <p><b>不能“一刀切”、一套办法用到底，而要善于从不同诉求中寻求最大公约数。</b>——写‘分类施策／统筹兼顾’的规范判断句，适合作对策段总起。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·辩证</span>
+      <p><b>并非只有“进”或“退”这两种选择……跳出非此即彼的二元对立思维，既满足了多重出行需求，也提升了资源利用效率。</b>——写‘辩证思维／柔性治理’的辨析句，适合作综合分析题深层论证。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·价值</span>
+      <p><b>公交优先的本质，是让有限的道路资源服务于更多的人。</b>——写‘以人民为中心／公共资源分配’的本质判断句，适合作分论点或价值升华。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·进退</span>
+      <p><b>该托举的底线毫不松动，该共享的空间有序放开，该退出的部分适时调整。</b>——写‘政策调整／守正创新’的三分对举句，节奏明快，适合作对策段收束。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·收束</span>
+      <p><b>城市治理的生命力在于顺应变化、回应人心。</b>——写‘人民城市／治理现代化’的凝练金句，适合作结尾点题。</p>
+    </div>
+
+    <!-- ⑤写作迁移应用 -->
+    <div class="section-title">⑤ 写作迁移应用</div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移一·结构</span>
+      <p>学“现实矛盾破题—提炼治理主要矛盾—历史维度／当下坐标／价值落脚点三层展开—民生价值收束”的论证链，以时间轴、空间轴、价值轴搭建框架，适用于“基层治理／公共服务优化／资源盘活”类作文。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移二·分论点</span>
+      <p>套用“顺应需求变化盘活存量／秉持系统思维分类施策／站稳人民立场动态适配”三段式，形成“历史—当下—价值”的递进结构，可迁移到“城市更新／治理精度／民生供给”主题。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移三·辩证</span>
+      <p>学“并非只有‘进’或‘退’这两种选择”“跳出非此即彼的二元对立思维”的辨析笔法，以及“该托举…该共享…该退出…”的三分寸表达，避免一刀切立论，适合综合分析题与对策题。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移四·综合分析</span>
+      <p>学“由一条标线及一套治理命题、由数据及制度价值”的提炼法：表层是专用道时段与路权调整，深层是存量时代资源错配的常态化解决机制，本质是让公共服务跟着需求节拍动态适配，用于由表及里深挖。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移五·金句迁移</span>
+      <p>“打破思维惯性，跳出路径依赖”可作对策段总起；“从不同诉求中寻求最大公约数”可作统筹协调类分论点；“城市治理的生命力在于顺应变化、回应人心”可作结尾升华。</p>
+    </div>
+
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 归纳概括题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">给定资料介绍了「公交专用道里的精细治理」的相关实践。请概括其在工作中的主要做法与成效。（要求：全面、准确、有条理，不超过250字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">一是从历史的维度看，推进服务供给精细化，关键是顺应时代发展和需求变化，不断革新技术手段、调整供给结构，促进资源配置效率全面提升。<br>二是从当下的坐标看，提升服务供给适配度，应秉持统筹兼顾、整体施策的系统思维，分类把握不断分化的群众需求，作为精细施策的靶向依据。<br>三是精细治理的落脚点，在于更好满足人民群众对于安全、便利、幸福等的需求。公交优先的本质，是让有限的道路资源服务于更多的人。</span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 综合分析题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">给定资料中强调「常态化地解决资源错配问题，需要更好统筹效率与公平、当下与长远，进行动态校准。随时代而动、应需求而变、求最优之解，把让群众生活更舒适这一理念融入规划建设的蓝图里、体现在每一个治理细节中，才能更好建设现代化人民城市。」。请谈谈你对这一观点的理解。（要求：观点明确，分析透彻，不超过300字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">一是从历史的维度看，推进服务供给精细化，关键是顺应时代发展和需求变化，不断革新技术手段、调整供给结构，促进资源配置效率全面提升。<br>二是从当下的坐标看，提升服务供给适配度，应秉持统筹兼顾、整体施策的系统思维，分类把握不断分化的群众需求，作为精细施策的靶向依据。<br>三是精细治理的落脚点，在于更好满足人民群众对于安全、便利、幸福等的需求。公交优先的本质，是让有限的道路资源服务于更多的人。<br>综上，唯有统筹兼顾、系统施策，方能行稳致远。<br>可迁移金句：常态化地解决资源错配问题，需要更好统筹效率与公平、当下与长远，进行动态校准</span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 对策建议题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">针对「公交专用道里的精细治理」推进中的难点，请提出切实可行的解决措施。（要求：对策具体、条理清晰，不超过300字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">一是盘活存量——打破思维惯性、跳出路径依赖，通过调整既有资源使用规则释放新增量。<br>二是分类施策——秉持统筹兼顾、整体施策的系统思维，从不同诉求中寻求最大公约数，避免“一刀切”。<br>三是技术赋能——运用数字信号控制、车路协同、动态路权分配，丰富精细治理解法。<br>四是为民校准——让服务供给跟着需求节拍动态适配，托举底线、有序放开、适时退出，做到进退有度、兼顾各方。<br>通过系统施策、久久为功，推动各项工作落地见效。<br>可迁移金句：常态化地解决资源错配问题，需要更好统筹效率与公平、当下与长远，进行动态校准</span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 公文写作题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">假如你是相关单位工作人员，请根据给定资料，撰写一份《关于公交专用道里的精细治理的倡议书》（要求：格式规范、内容完整，不超过400字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text"><span style="display:block;text-align:center;font-weight:bold;font-size:1.1em;margin-bottom:14px;">关于公交专用道里的精细治理的倡议书</span><span style="display:block;margin-bottom:8px;">各相关单位（或广大市民朋友）：</span><span style="display:block;text-indent:2em;margin-bottom:6px;">为扎实推进公交专用道里的精细治理，现就有关事项告知如下：</span><span style="display:block;text-indent:2em;margin-bottom:6px;">一、从历史的维度看，推进服务供给精细化，关键是顺应时代发展和需求变化，不断革新技术手段、调整供给结构，促进资源配置效率全面提升。</span><span style="display:block;text-indent:2em;margin-bottom:6px;">二、从当下的坐标看，提升服务供给适配度，应秉持统筹兼顾、整体施策的系统思维，分类把握不断分化的群众需求，作为精细施策的靶向依据。</span><span style="display:block;text-indent:2em;margin-bottom:6px;">三、精细治理的落脚点，在于更好满足人民群众对于安全、便利、幸福等的需求。公交优先的本质，是让有限的道路资源服务于更多的人。</span><span style="display:block;text-indent:2em;margin-bottom:6px;">请各单位高度重视、抓好落实，共同推动工作取得实效。</span><span style="display:block;text-align:right;margin-top:18px;">XX单位<br>2026年X月X日</span><span style="display:block;margin-top:14px;color:#5b6b7a;font-size:.92em;">可迁移金句：常态化地解决资源错配问题，需要更好统筹效率与公平、当下与长远，进行动态校准</span></span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 大作文论证题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">请结合给定资料，以「公交专用道里的精细治理」为主题，写一篇议论文。（要求：观点鲜明，论据充实，1000字左右）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">标题：公交专用道里的精细治理<br><br>时代之问，呼唤破题之策。公交专用道里的精细治理，是发展所需，也是民心所向。可从三个维度展开：从历史的维度看，推进服务供给精细化，关键是顺应时代发展和需求变化，不断革新技术手段、调整供给结构，促进资源配置效率全面提升、从当下的坐标看，提升服务供给适配度，应秉持统筹兼顾、整体施策的系统思维，分类把握不断分化的群众需求，作为精细施策的靶向依据、精细治理的落脚点，在于更好满足人民群众对于安全、便利、幸福等的需求。公交优先的本质，是让有限的道路资源服务于更多的人。<br><br>分论点一：从历史的维度看，推进服务供给精细化，关键是顺应时代发展和需求变化，不断革新技术手段、调整供给结构，促进资源配置效率全面提升。方向对了，路再远也能抵达。常态化地解决资源错配问题，需要更好统筹效率与公平、当下与长远，进行动态校准。<br><br>分论点二：从当下的坐标看，提升服务供给适配度，应秉持统筹兼顾、整体施策的系统思维，分类把握不断分化的群众需求，作为精细施策的靶向依据。方法对了，事再难也能办成。随时代而动、应需求而变、求最优之解，把让群众生活更舒适这一理念融入规划建设的蓝图里、体现在每一个治理细节中。<br><br>分论点三：精细治理的落脚点，在于更好满足人民群众对于安全、便利、幸福等的需求。公交优先的本质，是让有限的道路资源服务于更多的人。行百里者半九十。城市路网格局基本定型，新增空间极为有限，但人们的出行方式、需求结构却在快速变化。保持定力、持续用力，方能把蓝图变为现实。<br><br>行而不辍，未来可期。公交专用道里的精细治理是一场接力跑，每一棒都要跑出好成绩。让我们干在实处、走在前列，交出无愧于时代的答卷。</span></div>
+      </div>
+
+    <div class="footer">📌 本文精读由人民日报评论原文整理，仅供申论备考积累使用 · 2026-12-26</div>
+  </div>
+</div>
+
+<script>
+(function(){
+  function bindFx(){
+    var btns = document.querySelectorAll('.fx-toggle');
+    for(var i=0;i<btns.length;i++){
+      var btn = btns[i];
+      if(btn.getAttribute('data-fxbound')) continue;
+      btn.setAttribute('data-fxbound','1');
+      btn.addEventListener('click', function(){
+        var ans = this.nextElementSibling;
+        if(ans && ans.className && ans.className.indexOf('fx-answer')>-1){
+          var on = ans.classList.toggle('show');
+          this.textContent = on ? '🙈 收起参考答案' : '👀 显示参考答案（先自己写一遍）';
+        }
+      });
+    }
+  }
+  if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', bindFx); }
+  else { bindFx(); }
+})();
+</script>
+
+</body>
+</html>
