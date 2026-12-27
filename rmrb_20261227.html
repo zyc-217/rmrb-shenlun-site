@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>人民日报评论精读 | “把潜力变为势能”</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: #f5f6f7;
+    color: #333;
+    line-height: 1.8;
+    padding: 10px;
+  }
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    overflow: hidden;
+  }
+  .header {
+    background: linear-gradient(135deg, #c41e3a 0%, #8b0000 100%);
+    color: #fff;
+    padding: 20px 24px;
+    text-align: center;
+  }
+  .header .tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    margin-bottom: 10px;
+  }
+  .header h1 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    line-height: 1.45;
+  }
+  .header .meta {
+    font-size: 13px;
+    opacity: 0.9;
+    margin-top: 6px;
+  }
+  .content {
+    padding: 18px 22px;
+  }
+  .section-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #c41e3a;
+    margin: 18px 0 9px 0;
+    padding-left: 12px;
+    border-left: 4px solid #c41e3a;
+  }
+  .article-body {
+    font-size: 14.5px;
+    line-height: 1.78;
+    text-align: justify;
+  }
+  .article-body p {
+    margin-bottom: 9px;
+    text-indent: 2em;
+  }
+  /* 总论点 */
+  .thesis {
+    background: #fff5f5;
+    border: 1px solid #ffcdd2;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 11px 0;
+    font-weight: 700;
+    color: #8b0000;
+    text-indent: 0 !important;
+  }
+  /* 分论点 */
+  .sub-thesis {
+    background: #f0f7ff;
+    border-left: 4px solid #1976d2;
+    padding: 11px 15px;
+    margin: 11px 0;
+    font-weight: 700;
+    color: #0d47a1;
+    text-indent: 0 !important;
+  }
+  /* 亮点标注 */
+  .highlight-gold {
+    background: linear-gradient(transparent 60%, #ffe082 60%);
+    font-weight: 600;
+  }
+  .highlight-blue {
+    background: linear-gradient(transparent 60%, #90caf9 60%);
+    color: #1565c0;
+    font-weight: 600;
+  }
+  .highlight-green {
+    background: linear-gradient(transparent 60%, #a5d6a7 60%);
+    color: #2e7d32;
+    font-weight: 600;
+  }
+  .highlight-purple {
+    background: linear-gradient(transparent 60%, #ce93d8 60%);
+    color: #6a1b9a;
+    font-weight: 600;
+  }
+  /* 分析模块 */
+  .analysis-box {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 12px;
+  }
+  .analysis-box h3 {
+    font-size: 15px;
+    color: #333;
+    margin-bottom: 10px;
+  }
+  .analysis-item {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 8px;
+    align-items: flex-start;
+  }
+  .analysis-item .label {
+    background: #c41e3a;
+    color: #fff;
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+    margin-top: 3px;
+  }
+  .analysis-item .label.blue { background: #1976d2; }
+  .analysis-item .text {
+    flex: 1;
+    font-size: 13.5px;
+    color: #555;
+    line-height: 1.72;
+  }
+  /* 考点标签 */
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0;
+  }
+  .tag-item {
+    background: #e8f5e9;
+    color: #2e7d32;
+    font-size: 13px;
+    padding: 4px 12px;
+    border-radius: 16px;
+    border: 1px solid #a5d6a7;
+  }
+  /* 图例 */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 10px 0;
+    padding: 11px;
+    background: #fafafa;
+    border-radius: 8px;
+    font-size: 13px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .legend-color {
+    width: 24px;
+    height: 12px;
+    border-radius: 2px;
+  }
+  .gold { background: #ffe082; }
+  .blue { background: #90caf9; }
+  .green { background: #a5d6a7; }
+  .purple { background: #ce93d8; }
+  .legend-box { background: #fff5f5; border: 1px solid #ffcdd2; }
+  .legend-sub { background: #f0f7ff; border-left: 3px solid #1976d2; }
+  /* 素材卡片 */
+  .material-card {
+    background: #fff8e1;
+    border: 1px solid #ffcc80;
+    border-radius: 8px;
+    padding: 11px 15px;
+    margin: 8px 0;
+  }
+  .material-card .tag-shenlun {
+    display: inline-block;
+    background: #ff9800;
+    color: #fff;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+  .material-card p {
+    font-size: 14.5px;
+    color: #5d4037;
+    margin: 0;
+    text-indent: 0 !important;
+    line-height: 1.72;
+  }
+  /* 写作迁移 */
+  .migration-card {
+    background: #e3f2fd;
+    border-left: 4px solid #1976d2;
+    border-radius: 8px;
+    padding: 11px 15px;
+    margin: 8px 0;
+  }
+  .migration-card .tag-mig {
+    display: inline-block;
+    background: #1976d2;
+    color: #fff;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+  .migration-card p {
+    font-size: 13.5px;
+    color: #0d47a1;
+    margin: 0;
+    text-indent: 0 !important;
+    line-height: 1.72;
+  }
+  .footer {
+    text-align: center;
+    padding: 14px;
+    font-size: 12px;
+    color: #999;
+    border-top: 1px solid #eee;
+  }
+  .speaker { color: #8b0000; font-weight: 600; }
+  .byline { text-align: right; font-size: 13px; color: #888; text-indent: 0 !important; margin-top: 4px; }
+
+  /* 真题自测：答案隐藏 + 展开按钮 */
+  .fx-toggle{display:inline-block;margin:10px 0 4px;padding:7px 15px;background:#c41e3a;color:#fff;border:none;border-radius:9px;font-size:13px;cursor:pointer;}
+  .fx-toggle:hover{background:#a01830;}
+  .fx-answer{display:none;}
+  .fx-answer.show{display:block;}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="tag">📰 人民日报评论精读</div>
+    <h1>“把潜力变为势能”</h1>
+    <div class="meta">人民日报·人民论坛 | 潜力转化·破除卡点堵点·系统观念·长期主义 | 2026年12月24日 | 第04版</div>
+    <div class="meta" style="margin-top:4px;">主题：高质量发展／新质生产力／动态适配／破除卡点堵点／扩大内需／系统观念／长期主义／实干精神／发展主动权</div>
+  </div>
+
+  <div class="content">
+    <!-- ①申论考点标签 -->
+    <div class="section-title">① 申论考点标签</div>
+    <div class="tag-list">
+      <span class="tag-item">高质量发展</span>
+      <span class="tag-item">新质生产力</span>
+      <span class="tag-item">中央经济工作会议</span>
+      <span class="tag-item">破除卡点堵点</span>
+      <span class="tag-item">潜力转化为势能</span>
+      <span class="tag-item">动态适配</span>
+      <span class="tag-item">因地制宜</span>
+      <span class="tag-item">实事求是</span>
+      <span class="tag-item">系统观念</span>
+      <span class="tag-item">主要矛盾</span>
+      <span class="tag-item">抓关键环节</span>
+      <span class="tag-item">要素流动</span>
+      <span class="tag-item">区域协同</span>
+      <span class="tag-item">扩大内需</span>
+      <span class="tag-item">扩大消费</span>
+      <span class="tag-item">长期主义</span>
+      <span class="tag-item">战略之举</span>
+      <span class="tag-item">场景培育</span>
+      <span class="tag-item">制度供给</span>
+      <span class="tag-item">辩证思维</span>
+      <span class="tag-item">实干精神</span>
+      <span class="tag-item">发展主动权</span>
+      <span class="tag-item">经济高质量发展</span>
+      <span class="tag-item">产业链协同</span>
+      <span class="tag-item">有效市场和有为政府</span>
+      <span class="tag-item">一张蓝图绘到底</span>
+      <span class="tag-item">政绩观</span>
+    </div>
+    <div class="analysis-box" style="margin-top:10px;">
+      <h3>🎯 高频命题角度提示</h3>
+        <div class="analysis-item"><span class="label">议论文</span><span class="text">适配“<b>高质量发展／新质生产力／破除卡点堵点／系统观念与长期主义</b>”等主题；本文以具身智能训练场机器人抓空重来破题，引出“潜力不等于能力”，再以“要有眼力—贵在破壁—成于耐心”三层展开如何把潜力变为势能，末段以“激发潜力，积蓄势能”收束，是写“发展条件如何转化为发展实效”的时评范本。</span></div>
+        <div class="analysis-item"><span class="label blue">综合分析题</span><span class="text">可谈对“把潜力变为势能”的理解——表层是将资源禀赋、产业基础等潜在优势转化为现实竞争力，深层是坚持动态适配、破除体制机制与配套堵点、以长期主义涵养生态，本质是贯彻中央经济工作会议部署、把发展潜力转化为推动高质量发展的强劲动能，彰显主动识变应变求变的战略自觉。</span></div>
+        <div class="analysis-item"><span class="label blue">归纳概括题</span><span class="text">可概括把潜力变为势能的主要路径与支撑：一是动态识势，新疆借力水质调控和品种选育让冰雪融水、盐碱环境彰显为高端水产优势，荒滩变“渔乡”，同时警惕忽视补能短板导致补贴撬动效应不及预期；二是破壁疏堵，扩大消费抓住“能消费、敢消费、愿消费”关键环节，长三角沪苏浙皖集成电路各有侧重、串珠成链；三是涵养耐心，上海白名单、四川“有假难休”专项执法优化内需环境，浙江“千万工程”接续迭代把美丽环境转化为美丽经济。</span></div>
+        <div class="analysis-item"><span class="label blue">对策题</span><span class="text"><b>眼力识势——坚持动态适配、实事求是、因地制宜，在场景与需求中准确识别本地潜力</b>／<b>破壁疏堵——抓主要矛盾、牵住“牛鼻子”，以系统观念促进要素流动和资源整合、形成优势叠加</b>／<b>耐心涵养——坚持长期主义，在场景培育、环境优化、制度建设上下慢功夫，注重涵养而不只是刺激</b>／<b>统筹近远——既盯眼下攻坚克难，也为长远夯基垒石，把发展潜力持续转化为发展势能</b>。</span></div>
+        <div class="analysis-item"><span class="label blue">公文写作</span><span class="text">（讲话稿／倡议书）可作“激发发展潜力、积蓄发展势能”主题发言或工作倡议，号召干部树立动态识势的眼光、敢于破壁的担当和久久为功的耐心，以积极姿态作铺垫、除梗阻，推动高质量发展行稳致远。</span></div>
+    </div>
+
+    <!-- ②文章结构拆解 -->
+    <div class="section-title">② 文章结构拆解</div>
+    <div class="analysis-box">
+      <h3>🧩 文章骨架（总—分三：要有眼力识势／贵在破壁疏堵／成于耐心涵养—总）</h3>
+        <div class="analysis-item"><span class="label">设喻破题</span><span class="text">以具身智能训练场里机器人因快了零点几秒手指抓空、完成简单动作需成百上千次有效数据收集的细节切入，引出“潜力不等于能力”，点出兑现潜力须下“如琢如磨”的功夫（第1—2段）。</span></div>
+        <div class="analysis-item"><span class="label blue">政策立论</span><span class="text">引中央经济工作会议“破除卡点堵点，把潜力变为势能”的要求，为全篇提供政策坐标与工作启示（第3段）；末段以“长期向好的支撑条件和基本趋势没有变”“激发潜力，积蓄势能”作总括收束（第22段）。</span></div>
+        <div class="analysis-item"><span class="label blue">分论一</span><span class="text"><b>变潜力为势能，要有眼力</b>（第4—8段：潜力不是静态优势而是动态适配关系；新疆借冰雪融水与盐碱环境发展高端水产“无中生有”；反面例证——忽视补能基础设施短板使新能源汽车补贴撬动效应难达预期，一叶障目就会错估潜力）。</span></div>
+        <div class="analysis-item"><span class="label blue">分论二</span><span class="text"><b>变潜力为势能，贵在破壁</b>（第9—15段：技术需应用场景、产品需市场需求、单项优势需配套支撑；抓主要矛盾，以“能消费／敢消费／愿消费”拆解扩大消费卡点；坚持系统观念，上海、江苏、浙江、安徽集成电路“串珠成链”；“不做‘祈雨者’，勇当‘挖井人’”）。</span></div>
+        <div class="analysis-item"><span class="label blue">分论三</span><span class="text"><b>变潜力为势能，成于耐心</b>（第16—21段：培育产业生态、积累市场信任、探索制度建设都要长期主义；引习近平总书记“扩大内需不是权宜之计，而是战略之举”；上海进口首发消费品白名单、四川“有假难休”专项执法；浙江“千村示范、万村整治”到“千村未来、万村共富”接续迭代；“统筹近中远期问题”）。</span></div>
+        <div class="analysis-item"><span class="label">金句收束</span><span class="text">以“当前，我国经济发展环境出现许多新变化，但长期向好的支撑条件和基本趋势没有变。激发潜力，积蓄势能，定能汇聚起向前发展的更大推动力”作结（第22段）。</span></div>
+        <div class="analysis-item"><span class="label blue">写作技法</span><span class="text">全文“总—分三—总”，三分论点以“眼力（识势）—破壁（除梗阻）—耐心（涵养）”构成由认识到行动再到定力的递进；段内坚持“正面案例＋反面镜鉴＋总书记论述＋辩证辨析”交织，善用“不是……而是……”“既……也……”划清边界，适合迁移到“高质量发展／新质生产力／扩大内需”类写作。</span></div>
+    </div>
+
+    <!-- ③原文精读 -->
+    <div class="section-title">③ 原文精读</div>
+    <div class="legend">
+      <div class="legend-item"><span class="legend-color legend-box"></span>总论点色块</div>
+      <div class="legend-item"><span class="legend-color legend-sub"></span>分论点色块</div>
+      <div class="legend-item"><span class="legend-color gold"></span>金色=金句/名言</div>
+      <div class="legend-item"><span class="legend-color blue"></span>蓝色=规范表述/政策术语</div>
+      <div class="legend-item"><span class="legend-color green"></span>绿色=数据/事实论据</div>
+      <div class="legend-item"><span class="legend-color purple"></span>紫色=辩证关系/哲理</div>
+    </div>
+
+    <div class="article-body">
+      <p><span class="highlight-green">在具身智能训练场参观，一个细节令人印象颇深：机器人学习抓取商品，因快了零点几秒，手指抓空，只好重来。训练师说，完成一个简单动作，要经过成百上千次有效数据收集。</span></p>
+
+      <div class="thesis">【总论点】可见，<span class="highlight-gold">潜力不等于能力。兑现潜力，还要下一番“如琢如磨”的功夫。</span></div>
+
+      <p><span class="highlight-gold">“破除卡点堵点，把潜力变为势能”</span>，<span class="highlight-blue">中央经济工作会议</span>提出的这一要求，为我们做好工作提供深刻启示。</p>
+
+      <div class="sub-thesis">【分论点一】变潜力为势能，要有眼力。</div>
+
+      <p><span class="highlight-purple">潜力不是静态的优势，离不开动态的适配关系。</span>某种条件是否构成潜力，要看它同什么场景、需求、发展阶段相结合。</p>
+
+      <p>比如一些地方产业发展的<span class="highlight-blue">“无中生有”</span>。敏锐洞察<span class="highlight-green">高端水产的市场需求</span>，借力<span class="highlight-blue">水质调控和品种选育</span>，<span class="highlight-green">新疆让原有的冰雪融水、盐碱环境等优势得以彰显，荒滩终成“渔乡”</span>。</p>
+
+      <p>看准潜力，既要<span class="highlight-blue">打开眼界、更新思维</span>，也要<span class="highlight-blue">实事求是、因地制宜</span>。</p>
+
+      <p>例如，有的地方看到<span class="highlight-blue">绿色出行</span>的大趋势，却对本地<span class="highlight-green">补能基础设施短板</span>不够重视，即便推出新能源汽车相关补贴，<span class="highlight-green">财政资金撬动效应也难达预期</span>。<span class="highlight-purple">一叶障目，潜力就可能被错估。</span></p>
+
+      <div class="sub-thesis">【分论点二】变潜力为势能，贵在破壁。</div>
+
+      <p>技术要有应用场景，产品要有市场需求，单项优势要有配套支撑……<span class="highlight-purple">从条件到结果，正确的思想和工作方法至关重要。</span></p>
+
+      <p>比如，<span class="highlight-blue">抓主要矛盾</span>。制约潜力释放的因素复杂交织，牵住<span class="highlight-blue">“牛鼻子”</span>，往往事半功倍。</p>
+
+      <p>扩大消费，卡点在哪里？<span class="highlight-green">“能消费”在增收的获得感，“敢消费”在保障的安全感，“愿消费”在供给的精准度</span>……工作头绪多，既要学会<span class="highlight-blue">“弹钢琴”</span>，也要抓关键环节。</p>
+
+      <p>又如，坚持<span class="highlight-blue">系统观念</span>。让<span class="highlight-blue">要素顺畅流动、资源高效整合</span>，实现<span class="highlight-blue">优势叠加、良性循环</span>，才能<span class="highlight-gold">“势如破竹”</span>。</p>
+
+      <p><span class="highlight-green">上海全产业链完备，江苏封测产业发达，浙江以集成电路设计为主，安徽具备制造优势</span>……<span class="highlight-blue">“串珠成链”的长三角集成电路产业</span>，形成各有侧重的<span class="highlight-blue">跨区域协作格局</span>。协同效应迸发，产业闯出“新天地”。</p>
+
+      <p><span class="highlight-gold">不做“祈雨者”，勇当“挖井人”，以积极姿态作铺垫、除梗阻，才能迎来甘泉奔涌。</span></p>
+
+      <div class="sub-thesis">【分论点三】变潜力为势能，成于耐心。</div>
+
+      <p>不图一时热闹，而要经得起时间和实践检验。培育产业生态、积累市场信任、探索制度建设等，都需要坚持<span class="highlight-blue">长期主义</span>。</p>
+
+      <p>如何看待<span class="highlight-blue">扩大内需</span>？习近平总书记指出，<span class="highlight-gold">“不是权宜之计，而是战略之举”</span>。</p>
+
+      <p><span class="highlight-green">上海对进口首发消费品建立白名单，四川针对“有假难休”开展专项执法检查</span>……在<span class="highlight-blue">场景培育、环境优化</span>等方面下“慢功夫”、啃“硬骨头”，<span class="highlight-purple">注重涵养而不只是刺激</span>，就是在为内需的健康成长培土。</p>
+
+      <p>产业发展也同理。从<span class="highlight-green">“千村示范、万村整治”到“千村精品、万村美丽”再到“千村未来、万村共富”</span>，浙江坚持<span class="highlight-blue">一张蓝图绘到底</span>，让美丽环境持续转化为美丽经济、美好生活。</p>
+
+      <p><span class="highlight-gold">“统筹近中远期问题”</span>，<span class="highlight-purple">既盯眼下攻坚克难，也为长远夯基垒石</span>，一步一个脚印，<span class="highlight-gold">时间不会辜负实干家</span>。</p>
+
+      <p>当前，我国经济发展环境出现许多新变化，但<span class="highlight-blue">长期向好的支撑条件和基本趋势没有变</span>。激发潜力，积蓄势能，定能汇聚起向前发展的更大推动力。</p>
+
+      <p class="byline">（人民日报2026年12月24日 第04版 · 人民论坛）</p>
+    </div>
+
+    <!-- ④申论金句素材 -->
+    <div class="section-title">④ 申论金句素材</div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·总论点</span>
+      <p><b>潜力不等于能力。兑现潜力，还要下一番“如琢如磨”的功夫。</b>——写‘潜力转化／实干磨砺’的总起判断句，破立分明，适合作开头点题或分论点引出。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·政策要求</span>
+      <p><b>“破除卡点堵点，把潜力变为势能”。</b>——中央经济工作会议规范表述，写‘高质量发展／深化改革’的政策依据，适合作引论或对策总纲。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·辩证</span>
+      <p><b>潜力不是静态的优势，离不开动态的适配关系。</b>——写‘因地制宜／动态适配’的辩证判断句，分寸感强，适合作综合分析题的深层立意。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·镜鉴</span>
+      <p><b>一叶障目，潜力就可能被错估。</b>——写‘科学决策／实事求是’的警策短句，适合作反面论证后的收束。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·方法论</span>
+      <p><b>从条件到结果，正确的思想和工作方法至关重要。</b>——写‘方法论／系统观念’的规范论述，适合作过渡段。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·作风</span>
+      <p><b>不做“祈雨者”，勇当“挖井人”，以积极姿态作铺垫、除梗阻，才能迎来甘泉奔涌。</b>——写‘担当作为／主动破壁’的形象化金句，对举鲜明，适合作分论点收尾或结尾升华。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·总书记语</span>
+      <p><b>“不是权宜之计，而是战略之举”。</b>——写‘扩大内需／战略定力’的权威引语，凝练有力，适合作政策论证支撑。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·辩证</span>
+      <p><b>注重涵养而不只是刺激，就是在为内需的健康成长培土。</b>——写‘长期主义／扩大内需’的辩证表述，适合作对策段展开。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·战略</span>
+      <p><b>“统筹近中远期问题”，既盯眼下攻坚克难，也为长远夯基垒石，一步一个脚印。</b>——写‘当前与长远／正确政绩观’的规范表述，适合作对策收束。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·实干</span>
+      <p><b>时间不会辜负实干家。</b>——写‘久久为功／实干精神’的短金句，铿锵有力，适合作结尾点题。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·信心</span>
+      <p><b>我国经济发展环境出现许多新变化，但长期向好的支撑条件和基本趋势没有变。</b>——写‘坚定信心／辩证看待形势’的权威判断，适合作开头背景或结尾升华。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·收束</span>
+      <p><b>激发潜力，积蓄势能，定能汇聚起向前发展的更大推动力。</b>——写‘高质量发展／发展动能’的收束金句，适合作结尾回扣总论点。</p>
+    </div>
+
+    <!-- ⑤写作迁移应用 -->
+    <div class="section-title">⑤ 写作迁移应用</div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移一·结构</span>
+      <p>学“细节破题—政策立论—三层递进—信心收束”的论证链：先以机器人抓取失手引出“潜力不等于能力”，再借中央经济工作会议锚定“破除卡点堵点”，以“眼力—破壁—耐心”分层作答，末段回扣“长期向好”，适用于“潜力转化／高质量发展”类作文。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移二·分论点</span>
+      <p>套用“要有眼力—贵在破壁—成于耐心”三段式分论点，构成“识势（认识）—除障（行动）—蓄势（定力）”的递进链，句式凝练、均为规范判断句，可直接迁移到“新质生产力／扩大内需／区域协调”主题。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移三·辩证</span>
+      <p>学“不是静态优势，而是动态适配关系”“注重涵养而不只是刺激”的辨析笔法，既反对坐等条件，也反对急功近利，避免单向度立论，适合综合分析题与作文辩证段。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移四·论证</span>
+      <p>学“正例＋反例＋总书记论述＋分层拆解”的组合论证：新疆盐碱渔乡与忽视补能短板形成正反对照，扩大消费拆为“能／敢／愿”三维，长三角拆解产业链分工，使对策具体可感而不空泛。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移五·金句迁移</span>
+      <p>“潜力不等于能力，兑现潜力还要下一番‘如琢如磨’的功夫”可作开头点题；“不做‘祈雨者’，勇当‘挖井人’”可作对策段总起；“统筹近中远期问题，既盯眼下攻坚克难，也为长远夯基垒石”可作正确政绩观类分论点；“时间不会辜负实干家”可作结尾升华。</p>
+    </div>
+
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 归纳概括题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">给定资料介绍了「“把潜力变为势能”」的相关实践。请概括其在工作中的主要做法与成效。（要求：全面、准确、有条理，不超过250字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">一是变潜力为势能，要有眼力。<br>二是变潜力为势能，贵在破壁。<br>三是变潜力为势能，成于耐心。</span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 综合分析题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">给定资料中强调「可见，潜力不等于能力。兑现潜力，还要下一番“如琢如磨”的功夫。」。请谈谈你对这一观点的理解。（要求：观点明确，分析透彻，不超过300字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">一是变潜力为势能，要有眼力。<br>二是变潜力为势能，贵在破壁。<br>三是变潜力为势能，成于耐心。<br>综上，唯有统筹兼顾、系统施策，方能行稳致远。<br>可迁移金句：潜力不等于能力。兑现潜力，还要下一番“如琢如磨”的功夫</span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 对策建议题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">针对「“把潜力变为势能”」推进中的难点，请提出切实可行的解决措施。（要求：对策具体、条理清晰，不超过300字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">一是眼力识势——坚持动态适配、实事求是、因地制宜，在场景与需求中准确识别本地潜力。<br>二是破壁疏堵——抓主要矛盾、牵住“牛鼻子”，以系统观念促进要素流动和资源整合、形成优势叠加。<br>三是耐心涵养——坚持长期主义，在场景培育、环境优化、制度建设上下慢功夫，注重涵养而不只是刺激。<br>四是统筹近远——既盯眼下攻坚克难，也为长远夯基垒石，把发展潜力持续转化为发展势能。<br>通过系统施策、久久为功，推动各项工作落地见效。<br>可迁移金句：潜力不等于能力。兑现潜力，还要下一番“如琢如磨”的功夫</span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 公文写作题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">假如你是相关单位工作人员，请根据给定资料，撰写一份《关于“把潜力变为势能”的倡议书》（要求：格式规范、内容完整，不超过400字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text"><span style="display:block;text-align:center;font-weight:bold;font-size:1.1em;margin-bottom:14px;">关于“把潜力变为势能”的倡议书</span><span style="display:block;margin-bottom:8px;">各相关单位（或广大市民朋友）：</span><span style="display:block;text-indent:2em;margin-bottom:6px;">为扎实推进“把潜力变为势能”，现就有关事项告知如下：</span><span style="display:block;text-indent:2em;margin-bottom:6px;">一、变潜力为势能，要有眼力。</span><span style="display:block;text-indent:2em;margin-bottom:6px;">二、变潜力为势能，贵在破壁。</span><span style="display:block;text-indent:2em;margin-bottom:6px;">三、变潜力为势能，成于耐心。</span><span style="display:block;text-indent:2em;margin-bottom:6px;">请各单位高度重视、抓好落实，共同推动工作取得实效。</span><span style="display:block;text-align:right;margin-top:18px;">XX单位<br>2026年X月X日</span><span style="display:block;margin-top:14px;color:#5b6b7a;font-size:.92em;">可迁移金句：潜力不等于能力。兑现潜力，还要下一番“如琢如磨”的功夫</span></span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 大作文论证题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">请结合给定资料，以「“把潜力变为势能”」为主题，写一篇议论文。（要求：观点鲜明，论据充实，1000字左右）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">标题：“把潜力变为势能”<br><br>时代之问，呼唤破题之策。“把潜力变为势能”，是发展所需，也是民心所向。可从三个维度展开：变潜力为势能，要有眼力、变潜力为势能，贵在破壁、变潜力为势能，成于耐心。<br><br>分论点一：变潜力为势能，要有眼力。方向对了，路再远也能抵达。潜力不等于能力。兑现潜力，还要下一番“如琢如磨”的功夫。<br><br>分论点二：变潜力为势能，贵在破壁。方法对了，事再难也能办成。“破除卡点堵点，把潜力变为势能”。<br><br>分论点三：变潜力为势能，成于耐心。行百里者半九十。潜力不是静态的优势，离不开动态的适配关系。保持定力、持续用力，方能把蓝图变为现实。<br><br>行而不辍，未来可期。“把潜力变为势能”是一场接力跑，每一棒都要跑出好成绩。让我们干在实处、走在前列，交出无愧于时代的答卷。</span></div>
+      </div>
+
+    <div class="footer">📌 本文精读由人民日报评论原文整理，仅供申论备考积累使用 · 2026-12-27</div>
+  </div>
+</div>
+
+<script>
+(function(){
+  function bindFx(){
+    var btns = document.querySelectorAll('.fx-toggle');
+    for(var i=0;i<btns.length;i++){
+      var btn = btns[i];
+      if(btn.getAttribute('data-fxbound')) continue;
+      btn.setAttribute('data-fxbound','1');
+      btn.addEventListener('click', function(){
+        var ans = this.nextElementSibling;
+        if(ans && ans.className && ans.className.indexOf('fx-answer')>-1){
+          var on = ans.classList.toggle('show');
+          this.textContent = on ? '🙈 收起参考答案' : '👀 显示参考答案（先自己写一遍）';
+        }
+      });
+    }
+  }
+  if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', bindFx); }
+  else { bindFx(); }
+})();
+</script>
+
+</body>
+</html>
