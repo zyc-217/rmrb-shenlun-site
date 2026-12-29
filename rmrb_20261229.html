@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>人民日报评论精读 | 从“要我学”到“我要学”</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: #f5f6f7;
+    color: #333;
+    line-height: 1.8;
+    padding: 10px;
+  }
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    overflow: hidden;
+  }
+  .header {
+    background: linear-gradient(135deg, #c41e3a 0%, #8b0000 100%);
+    color: #fff;
+    padding: 20px 24px;
+    text-align: center;
+  }
+  .header .tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    margin-bottom: 10px;
+  }
+  .header h1 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    line-height: 1.45;
+  }
+  .header .meta {
+    font-size: 13px;
+    opacity: 0.9;
+    margin-top: 6px;
+  }
+  .content {
+    padding: 18px 22px;
+  }
+  .section-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #c41e3a;
+    margin: 18px 0 9px 0;
+    padding-left: 12px;
+    border-left: 4px solid #c41e3a;
+  }
+  .article-body {
+    font-size: 14.5px;
+    line-height: 1.78;
+    text-align: justify;
+  }
+  .article-body p {
+    margin-bottom: 9px;
+    text-indent: 2em;
+  }
+  /* 总论点 */
+  .thesis {
+    background: #fff5f5;
+    border: 1px solid #ffcdd2;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 11px 0;
+    font-weight: 700;
+    color: #8b0000;
+    text-indent: 0 !important;
+  }
+  /* 分论点 */
+  .sub-thesis {
+    background: #f0f7ff;
+    border-left: 4px solid #1976d2;
+    padding: 11px 15px;
+    margin: 11px 0;
+    font-weight: 700;
+    color: #0d47a1;
+    text-indent: 0 !important;
+  }
+  /* 亮点标注 */
+  .highlight-gold {
+    background: linear-gradient(transparent 60%, #ffe082 60%);
+    font-weight: 600;
+  }
+  .highlight-blue {
+    background: linear-gradient(transparent 60%, #90caf9 60%);
+    color: #1565c0;
+    font-weight: 600;
+  }
+  .highlight-green {
+    background: linear-gradient(transparent 60%, #a5d6a7 60%);
+    color: #2e7d32;
+    font-weight: 600;
+  }
+  .highlight-purple {
+    background: linear-gradient(transparent 60%, #ce93d8 60%);
+    color: #6a1b9a;
+    font-weight: 600;
+  }
+  /* 分析模块 */
+  .analysis-box {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 12px;
+  }
+  .analysis-box h3 {
+    font-size: 15px;
+    color: #333;
+    margin-bottom: 10px;
+  }
+  .analysis-item {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 8px;
+    align-items: flex-start;
+  }
+  .analysis-item .label {
+    background: #c41e3a;
+    color: #fff;
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+    margin-top: 3px;
+  }
+  .analysis-item .label.blue { background: #1976d2; }
+  .analysis-item .text {
+    flex: 1;
+    font-size: 13.5px;
+    color: #555;
+    line-height: 1.72;
+  }
+  /* 考点标签 */
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0;
+  }
+  .tag-item {
+    background: #e8f5e9;
+    color: #2e7d32;
+    font-size: 13px;
+    padding: 4px 12px;
+    border-radius: 16px;
+    border: 1px solid #a5d6a7;
+  }
+  /* 图例 */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 10px 0;
+    padding: 11px;
+    background: #fafafa;
+    border-radius: 8px;
+    font-size: 13px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .legend-color {
+    width: 24px;
+    height: 12px;
+    border-radius: 2px;
+  }
+  .gold { background: #ffe082; }
+  .blue { background: #90caf9; }
+  .green { background: #a5d6a7; }
+  .purple { background: #ce93d8; }
+  .legend-box { background: #fff5f5; border: 1px solid #ffcdd2; }
+  .legend-sub { background: #f0f7ff; border-left: 3px solid #1976d2; }
+  /* 素材卡片 */
+  .material-card {
+    background: #fff8e1;
+    border: 1px solid #ffcc80;
+    border-radius: 8px;
+    padding: 11px 15px;
+    margin: 8px 0;
+  }
+  .material-card .tag-shenlun {
+    display: inline-block;
+    background: #ff9800;
+    color: #fff;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+  .material-card p {
+    font-size: 14.5px;
+    color: #5d4037;
+    margin: 0;
+    text-indent: 0 !important;
+    line-height: 1.72;
+  }
+  /* 写作迁移 */
+  .migration-card {
+    background: #e3f2fd;
+    border-left: 4px solid #1976d2;
+    border-radius: 8px;
+    padding: 11px 15px;
+    margin: 8px 0;
+  }
+  .migration-card .tag-mig {
+    display: inline-block;
+    background: #1976d2;
+    color: #fff;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+  .migration-card p {
+    font-size: 13.5px;
+    color: #0d47a1;
+    margin: 0;
+    text-indent: 0 !important;
+    line-height: 1.72;
+  }
+  .footer {
+    text-align: center;
+    padding: 14px;
+    font-size: 12px;
+    color: #999;
+    border-top: 1px solid #eee;
+  }
+  .speaker { color: #8b0000; font-weight: 600; }
+  .byline { text-align: right; font-size: 13px; color: #888; text-indent: 0 !important; margin-top: 4px; }
+
+  /* 真题自测：答案隐藏 + 展开按钮 */
+  .fx-toggle{display:inline-block;margin:10px 0 4px;padding:7px 15px;background:#c41e3a;color:#fff;border:none;border-radius:9px;font-size:13px;cursor:pointer;}
+  .fx-toggle:hover{background:#a01830;}
+  .fx-answer{display:none;}
+  .fx-answer.show{display:block;}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="tag">📰 人民日报评论精读</div>
+    <h1>从“要我学”到“我要学”</h1>
+    <div class="meta">人民日报·评论员观察 | 大思政课·立德树人·守正创新·激发内生动力 | 2026年12月29日 | 第05版</div>
+    <div class="meta" style="margin-top:4px;">主题：思想政治教育／大思政课／立德树人／教育以人为本／激发内生动力／守正创新／内涵式发展／时代新人</div>
+  </div>
+
+  <div class="content">
+    <!-- ①申论考点标签 -->
+    <div class="section-title">① 申论考点标签</div>
+    <div class="tag-list">
+      <span class="tag-item">思想政治教育</span>
+      <span class="tag-item">大思政课</span>
+      <span class="tag-item">立德树人</span>
+      <span class="tag-item">教育强国</span>
+      <span class="tag-item">以人民为中心</span>
+      <span class="tag-item">调动积极性</span>
+      <span class="tag-item">内生动力</span>
+      <span class="tag-item">守正创新</span>
+      <span class="tag-item">内涵式发展</span>
+      <span class="tag-item">改革创新</span>
+      <span class="tag-item">因材施教</span>
+      <span class="tag-item">形式创新</span>
+      <span class="tag-item">问题导向</span>
+      <span class="tag-item">需求导向</span>
+      <span class="tag-item">获得感</span>
+      <span class="tag-item">主角意识</span>
+      <span class="tag-item">学生主体</span>
+      <span class="tag-item">教学相长</span>
+      <span class="tag-item">理论武装</span>
+      <span class="tag-item">理想信念</span>
+      <span class="tag-item">时代新人</span>
+      <span class="tag-item">堪当民族复兴重任</span>
+      <span class="tag-item">补足精神之钙</span>
+      <span class="tag-item">把稳思想之舵</span>
+      <span class="tag-item">讲深讲透讲活</span>
+      <span class="tag-item">青年工作</span>
+      <span class="tag-item">高校思想政治工作</span>
+      <span class="tag-item">教学相长</span>
+    </div>
+    <div class="analysis-box" style="margin-top:10px;">
+      <h3>🎯 高频命题角度提示</h3>
+        <div class="analysis-item"><span class="label">议论文</span><span class="text">适配“<b>思想政治教育／立德树人／守正创新／激发内生动力</b>”等主题；本文由“点名、收手机”的旧经验切入，以“大思政课”建设成效转向“从要我学到我要学”的发问，再以“形式之新—内容之实—角色之变”三层作答，末段以“把道理讲深、讲透、讲活”升华，是写“教育如何由外在约束转向内在自觉”的时评范本。</span></div>
+        <div class="analysis-item"><span class="label blue">综合分析题</span><span class="text">可谈对“从‘要我学’到‘我要学’”的理解——表层是课堂出勤率、抬头率与学习体验的改观，中层是以形式创新增强吸引力、以问题回应提升获得感、以角色转换激发主体意识，深层是坚持教育以人为本、守正创新推动思政课建设内涵式发展，本质是把思想引领建立在学生真心认同与主动求索之上，为培养堪当民族复兴重任的时代新人固本铸魂。</span></div>
+        <div class="analysis-item"><span class="label blue">归纳概括题</span><span class="text">可概括推动思政课由“要我学”转向“我要学”的做法与成效：一是创新教学形式，徐川的党课从入党申请书常见套路话谈起、结合亲身经历走心引导，阶梯大教室常常提前坐满，高校还创作“剧本杀”、制作小游戏，用对话代替说教；二是增强内容获得感，对外经济贸易大学形势与政策课堂剖析“逆全球化”、讲就业优先战略时专门分析本校学生就业特点，直面学业迷茫、情感烦恼、职业选择给予思想价值关怀；三是转变课堂角色，长江大学“信·荆楚”团队跋涉4万多公里寻访800余封红色书信，在遵义党校课堂还原夏明翰绝笔家书，学生由被动接受者变为主动求索者。</span></div>
+        <div class="analysis-item"><span class="label blue">对策题</span><span class="text"><b>形式创新——以形式之新塑造课程吸引力，用对话代替说教、用趣味驱散枯燥，让理论叩开心扉</b>／<b>内容解渴——聚焦学生成长困惑与现实关切，以数据和案例回应问题，在思想价值层面给予关怀</b>／<b>角色转换——适当把课堂交给学生，组织学生自己讲故事，在查史料、辨史实、悟道理中激发主角意识</b>／<b>固本铸魂——守正创新推动思政课建设内涵式发展，把道理讲深、讲透、讲活，培养理想信念坚定的时代新人</b>。</span></div>
+        <div class="analysis-item"><span class="label blue">公文写作</span><span class="text">（讲话稿／倡议书）可作“推动思政课守正创新、让信仰种子生根发芽”主题发言或工作倡议，号召教育工作者坚持以人为本、创新形式、回应关切、放手育人，引导学生从被动听课走向主动求索。</span></div>
+    </div>
+
+    <!-- ②文章结构拆解 -->
+    <div class="section-title">② 文章结构拆解</div>
+    <div class="analysis-box">
+      <h3>🧩 文章骨架（总—分三：形式之新塑吸引力／内容之实增获得感／角色之变激主动性—总）</h3>
+        <div class="analysis-item"><span class="label">旧况破题</span><span class="text">以高校辅导员交流切入，用“出勤率靠多点名，‘抬头率’靠收手机”等前辈传授的“无奈之举”，勾勒过去靠“管”维持课堂的困境，再以如今课程作业、课堂展示增多形成对照（第2—4段）。</span></div>
+        <div class="analysis-item"><span class="label blue">总论点与设问</span><span class="text">提要句统摄全篇：<b>面对成长中的问题，思政课不能坐而论道、视而不见，而应在思想价值层面给予关怀，让学生能以丰盈的内心从容面对种种不确定性</b>；继而以“一门课程的火热，折射一项事业的分量”点出“大思政课”建设成效，并抛出“怎样让学生从‘要我学’变成‘我要学’”的核心之问（第1、5—6段）。</span></div>
+        <div class="analysis-item"><span class="label blue">分论一</span><span class="text"><b>以形式之新塑造课程吸引力，增强新鲜感</b>（第7—10段：互联网“原住民”注意力稀缺、照本宣科难以赢得认可；徐川党课一座难求，从套路话、场面话谈起结合亲身经历引导，见“活人感”；创作“剧本杀”、制作小游戏，用对话代替说教，用趣味驱散枯燥）。</span></div>
+        <div class="analysis-item"><span class="label blue">分论二</span><span class="text"><b>一门“金课”，还要让学生有获得感，觉得“解渴”</b>（第11—13段：对外经济贸易大学形势与政策课堂剖析“逆全球化”、讲就业优先战略并分析本校学生就业特点；直面学业迷茫、情感烦恼、职业选择，在思想价值层面给予关怀）。</span></div>
+        <div class="analysis-item"><span class="label blue">分论三</span><span class="text"><b>以适当的方式把课堂交给学生，激发“主角”意识，有助于理论和思维真正活起来</b>（第14—17段：引习近平总书记“讲故事，不仅老师讲，而且要组织学生自己讲”；长江大学“信·荆楚”团队跋涉4万多公里、寻访800余封红色书信，在遵义党校课堂还原夏明翰绝笔家书；角色之变带来学习质效之变，学生成为道理的主动求索者）。</span></div>
+        <div class="analysis-item"><span class="label">政策升华与收束</span><span class="text">引习近平总书记对高校思想政治工作重要指示“守正创新推动思政课建设内涵式发展”“努力培养合格的社会主义建设者和接班人”，立足新一轮科技革命和产业变革与基本实现社会主义现代化关键时期，以“补足精神之钙、把稳思想之舵”“把道理讲深、讲透、讲活”收束全篇（第18—20段）。</span></div>
+        <div class="analysis-item"><span class="label blue">写作技法</span><span class="text">全文“困境对照—设问立论—三层递进—时代升华”，三分论点分别落在“形式吸引力—内容获得感—主体主动性”，构成由课堂表象到内容内核再到角色变革的递进；段内坚持“权威引语＋鲜活案例＋辩证对照”，如“道理不变，变的是讲述的姿态”“不再是被动接受者，而成为主动求索者”，适合迁移到“教育强国／改革创新／激发内生动力”类写作。</span></div>
+    </div>
+
+    <!-- ③原文精读 -->
+    <div class="section-title">③ 原文精读</div>
+    <div class="legend">
+      <div class="legend-item"><span class="legend-color legend-box"></span>总论点色块</div>
+      <div class="legend-item"><span class="legend-color legend-sub"></span>分论点色块</div>
+      <div class="legend-item"><span class="legend-color gold"></span>金色=金句/名言</div>
+      <div class="legend-item"><span class="legend-color blue"></span>蓝色=规范表述/政策术语</div>
+      <div class="legend-item"><span class="legend-color green"></span>绿色=数据/事实论据</div>
+      <div class="legend-item"><span class="legend-color purple"></span>紫色=辩证关系/哲理</div>
+    </div>
+
+    <div class="article-body">
+      <div class="thesis">【总论点】<span class="highlight-gold">面对成长中的问题，思政课不能坐而论道、视而不见，而应在思想价值层面给予关怀，让学生能以丰盈的内心从容面对种种不确定性。</span></div>
+
+      <p>又到学期末，与一位高校辅导员朋友交流，聊起思政课，他感触颇多。</p>
+
+      <p>出勤率靠多点名，“抬头率”靠收手机……刚工作时，前辈谈经验，免不了传授些<span class="highlight-blue">“无奈之举”</span>。</p>
+
+      <p><span class="highlight-purple">如今，越来越多的学校鼓励年轻教师</span><span class="highlight-blue">创新思路</span>，探索<span class="highlight-blue">学生喜闻乐见的教学形式</span>。同时，配套实践活动也丰富起来。不少同学反映，<span class="highlight-purple">靠“管”维持的课堂少了，令人眼前一亮的课程作业、课堂展示多了</span>，思政课变得有吸引力了。</p>
+
+      <p><span class="highlight-purple">一门课程的火热，折射一项事业的分量。</span>近年来，<span class="highlight-blue">“大思政课”建设</span>持续推进，思政课教学面貌一新，一度存在的<span class="highlight-blue">形式化、边缘化</span>等问题显著改善，<span class="highlight-blue">高校思想政治工作</span>不断加强，取得明显成效。</p>
+
+      <p><span class="highlight-gold">教育以人为本，思政教育需要调动人的积极性。</span>怎样让学生从“要我学”变成“我要学”？</p>
+
+      <div class="sub-thesis">【分论点一】以形式之新塑造课程吸引力，增强新鲜感。</div>
+
+      <p>新一代青年是互联网<span class="highlight-blue">“原住民”</span>，获取信息的渠道多元，同时也对<span class="highlight-purple">注意力资源的稀缺</span>有更深的体认。<span class="highlight-blue">照本宣科、单向灌输</span>，不可能赢得他们的认可。</p>
+
+      <p><span class="highlight-green">高校教师徐川的党课，阶梯大教室常常提前坐满，来晚的学生就站在走廊里听。</span>为何一座难求？从一次引起广泛共鸣的答学生问可见一斑——<span class="highlight-green">端正入党动机，不唱高调，而是从入党申请书里常见的套路话、场面话谈起，结合亲身经历走心引导</span>。<span class="highlight-gold">有“活人感”，学生自然乐于倾听。</span></p>
+
+      <p><span class="highlight-gold">道理不变，变的是讲述的姿态。</span>从创作<span class="highlight-green">“剧本杀”</span>到制作<span class="highlight-green">小游戏</span>，一些高校不乏有益尝试。<span class="highlight-gold">用对话代替说教，用趣味驱散枯燥，思想和理论才能叩开心扉。</span></p>
+
+      <div class="sub-thesis">【分论点二】一门“金课”，还要让学生有获得感，觉得“解渴”。</div>
+
+      <p><span class="highlight-green">对外经济贸易大学的形势与政策课堂</span>，聚焦的是学生对周遭世界和自我内心的困惑。剖析<span class="highlight-blue">“逆全球化”</span>，<span class="highlight-green">用数据和历史案例讲清关税工具的运用与影响</span>，引导学生理性看待。讲<span class="highlight-blue">就业优先战略</span>，就专门<span class="highlight-green">分析本校学生的就业特点</span>，帮助学生找准定位。</p>
+
+      <p>学业的迷茫、情感的烦恼、职业的选择……<span class="highlight-gold">面对成长中的问题，思政课不能坐而论道、视而不见，而应在思想价值层面给予关怀，让学生能以丰盈的内心从容面对种种不确定性。</span></p>
+
+      <div class="sub-thesis">【分论点三】以适当的方式把课堂交给学生，激发“主角”意识，有助于理论和思维真正活起来。</div>
+
+      <p>习近平总书记强调：<span class="highlight-gold">“讲故事，不仅老师讲，而且要组织学生自己讲。”</span></p>
+
+      <p><span class="highlight-green">长江大学有一个“信·荆楚”团队，学子跋涉4万多公里，寻访800余封红色书信。在贵州遵义的党校课堂上，团队成员一字一句还原夏明翰的绝笔家书，学员们为之动容。</span></p>
+
+      <p><span class="highlight-purple">角色之变，带来学习质效的变化。</span>台上虽然只有几分钟，台下则需下一番<span class="highlight-green">查史料、辨史实、悟道理</span>的慢功夫。<span class="highlight-purple">学生不再是知识的被动接受者，而成为道理的主动求索者；道理也不再是书本上的结论，而成为真心认同的信念。</span></p>
+
+      <p>前不久，习近平总书记对<span class="highlight-blue">高校思想政治工作</span>作出重要指示强调，<span class="highlight-gold">“守正创新推动思政课建设内涵式发展”“努力培养合格的社会主义建设者和接班人”</span>。</p>
+
+      <p>当前，<span class="highlight-blue">新一轮科技革命和产业变革</span>迅猛发展，<span class="highlight-blue">基本实现社会主义现代化</span>进入<span class="highlight-blue">夯实基础、全面发力</span>的关键时期。面对机遇与挑战，<span class="highlight-purple">所需不只是掌握知识技能的人才，更是理想信念坚定、堪当民族复兴重任的时代新人</span>。</p>
+
+      <p><span class="highlight-gold">越是重任在肩，就越要重视方向问题、动力问题，越要补足精神之钙、把稳思想之舵。</span>在这个意义上，高校思政课应展现更大作为。<span class="highlight-gold">把道理讲深、讲透、讲活，让学生愿意听、有所得、勤践行，就一定能让信仰的种子生根发芽，陪伴一批又一批栋梁之材茁壮成长。</span></p>
+
+      <p class="byline">（人民日报2026年12月29日 第05版 · 评论员观察）</p>
+    </div>
+
+    <!-- ④申论金句素材 -->
+    <div class="section-title">④ 申论金句素材</div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·总论点</span>
+      <p><b>面对成长中的问题，思政课不能坐而论道、视而不见，而应在思想价值层面给予关怀，让学生能以丰盈的内心从容面对种种不确定性。</b>——写‘教育关怀／思想引领’的总起判断句，破立分明，适合作开头点题或分论点引出。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·价值旨归</span>
+      <p><b>教育以人为本，思政教育需要调动人的积极性。</b>——写‘以人民为中心／激发内生动力’的规范判断，简练有力，适合作对策总纲或综合分析深层立意。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·辩证</span>
+      <p><b>一门课程的火热，折射一项事业的分量。</b>——以小见大的过渡金句，写‘以小切口折射大主题’的论证范式，适合作由案例升华为政策的桥段。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·教学创新</span>
+      <p><b>道理不变，变的是讲述的姿态。</b>——写‘守正创新／形式与内容’的凝练辩证句，对举鲜明，适合作分论点收尾。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·感染力</span>
+      <p><b>有“活人感”，学生自然乐于倾听。</b>——写‘贴近群众／改进文风话风’的鲜活短句，适合作案例点睛。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·方法</span>
+      <p><b>用对话代替说教，用趣味驱散枯燥，思想和理论才能叩开心扉。</b>——写‘宣传教育创新／教法改革’的形象化表述，适合作对策段展开。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·总书记语</span>
+      <p><b>“讲故事，不仅老师讲，而且要组织学生自己讲。”</b>——写‘学生主体／教学相长’的权威引语，适合作分论点破题或论据支撑。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·角色之变</span>
+      <p><b>学生不再是知识的被动接受者，而成为道理的主动求索者；道理也不再是书本上的结论，而成为真心认同的信念。</b>——写‘内生动力／知行合一’的双层对举句，适合作综合分析或结尾升华。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·总书记语</span>
+      <p><b>“守正创新推动思政课建设内涵式发展”“努力培养合格的社会主义建设者和接班人”。</b>——写‘立德树人／教育强国’的权威政策依据，适合作引论锚定高度。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·时代要求</span>
+      <p><b>所需不只是掌握知识技能的人才，更是理想信念坚定、堪当民族复兴重任的时代新人。</b>——写‘德才兼备／时代新人’的递进判断，适合作背景论证或结尾升华。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·精神锻造</span>
+      <p><b>越是重任在肩，就越要重视方向问题、动力问题，越要补足精神之钙、把稳思想之舵。</b>——写‘理想信念／政治引领’的排比式警句，气势充沛，适合作分论点或小标题。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·收束</span>
+      <p><b>把道理讲深、讲透、讲活，让学生愿意听、有所得、勤践行，就一定能让信仰的种子生根发芽，陪伴一批又一批栋梁之材茁壮成长。</b>——写‘思政课高质量发展’的收束金句，三层递进，适合作结尾回扣总论点。</p>
+    </div>
+
+    <!-- ⑤写作迁移应用 -->
+    <div class="section-title">⑤ 写作迁移应用</div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移一·结构</span>
+      <p>学“旧况对照—核心设问—三层作答—时代升华”的论证链：先以“点名收手机”的旧办法引出改革成效，再以“从要我学到我要学”设问统摄，按“形式吸引力—内容获得感—主体主动性”逐层展开，末段锚定时代新人，适用于‘教育改革／激发内生动力／转变作风’类作文。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移二·分论点</span>
+      <p>套用“以形式之新塑吸引力—以内容之实增获得感—以角色之变激主动性”三段式，构成“外在呈现—内在体验—主体自觉”的递进，均为规范判断句，可直接迁移到‘公共服务优化／政策宣传／基层治理动员’主题。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移三·辩证</span>
+      <p>学“道理不变，变的是讲述的姿态”“不再是被动接受者，而成为主动求索者”的辨析笔法，在变与不变、外力与内力之间找准分寸，避免单向度立论，适合综合分析题与作文辩证段。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移四·论证</span>
+      <p>学“权威引语＋鲜活案例＋细节数据”的组合论证：以总书记关于“讲故事”的论述立高度，以徐川党课一座难求、对外经贸大学回应就业关切、长江大学4万多公里寻访800余封红色书信做实支撑，使对策可感可信而不空泛。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移五·金句迁移</span>
+      <p>“教育以人为本，思政教育需要调动人的积极性”可作开头点题；“用对话代替说教，用趣味驱散枯燥”可作形式创新对策段总起；“补足精神之钙、把稳思想之舵”可作理想信念类分论点；“让信仰的种子生根发芽”可作结尾升华。</p>
+    </div>
+
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 归纳概括题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">给定资料介绍了「从“要我学”到“我要学”」的相关实践。请概括其在工作中的主要做法与成效。（要求：全面、准确、有条理，不超过250字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">一是以形式之新塑造课程吸引力，增强新鲜感。<br>二是一门“金课”，还要让学生有获得感，觉得“解渴”。<br>三是以适当的方式把课堂交给学生，激发“主角”意识，有助于理论和思维真正活起来。</span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 综合分析题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">给定资料中强调「面对成长中的问题，思政课不能坐而论道、视而不见，而应在思想价值层面给予关怀，让学生能以丰盈的内心从容面对种种不确定性。」。请谈谈你对这一观点的理解。（要求：观点明确，分析透彻，不超过300字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">一是以形式之新塑造课程吸引力，增强新鲜感。<br>二是一门“金课”，还要让学生有获得感，觉得“解渴”。<br>三是以适当的方式把课堂交给学生，激发“主角”意识，有助于理论和思维真正活起来。<br>综上，唯有统筹兼顾、系统施策，方能行稳致远。<br>可迁移金句：面对成长中的问题，思政课不能坐而论道、视而不见，而应在思想价值层面给予关怀，让学生能以丰盈的内心从容面对种种不确定性</span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 对策建议题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">针对「从“要我学”到“我要学”」推进中的难点，请提出切实可行的解决措施。（要求：对策具体、条理清晰，不超过300字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">一是形式创新——以形式之新塑造课程吸引力，用对话代替说教、用趣味驱散枯燥，让理论叩开心扉。<br>二是内容解渴——聚焦学生成长困惑与现实关切，以数据和案例回应问题，在思想价值层面给予关怀。<br>三是角色转换——适当把课堂交给学生，组织学生自己讲故事，在查史料、辨史实、悟道理中激发主角意识。<br>四是固本铸魂——守正创新推动思政课建设内涵式发展，把道理讲深、讲透、讲活，培养理想信念坚定的时代新人。<br>通过系统施策、久久为功，推动各项工作落地见效。<br>可迁移金句：面对成长中的问题，思政课不能坐而论道、视而不见，而应在思想价值层面给予关怀，让学生能以丰盈的内心从容面对种种不确定性</span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 公文写作题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">假如你是相关单位工作人员，请根据给定资料，撰写一份《关于从“要我学”到“我要学”的倡议书》（要求：格式规范、内容完整，不超过400字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text"><span style="display:block;text-align:center;font-weight:bold;font-size:1.1em;margin-bottom:14px;">关于从“要我学”到“我要学”的倡议书</span><span style="display:block;margin-bottom:8px;">各相关单位（或广大市民朋友）：</span><span style="display:block;text-indent:2em;margin-bottom:6px;">为扎实推进从“要我学”到“我要学”，现就有关事项告知如下：</span><span style="display:block;text-indent:2em;margin-bottom:6px;">一、以形式之新塑造课程吸引力，增强新鲜感。</span><span style="display:block;text-indent:2em;margin-bottom:6px;">二、一门“金课”，还要让学生有获得感，觉得“解渴”。</span><span style="display:block;text-indent:2em;margin-bottom:6px;">三、以适当的方式把课堂交给学生，激发“主角”意识，有助于理论和思维真正活起来。</span><span style="display:block;text-indent:2em;margin-bottom:6px;">请各单位高度重视、抓好落实，共同推动工作取得实效。</span><span style="display:block;text-align:right;margin-top:18px;">XX单位<br>2026年X月X日</span><span style="display:block;margin-top:14px;color:#5b6b7a;font-size:.92em;">可迁移金句：面对成长中的问题，思政课不能坐而论道、视而不见，而应在思想价值层面给予关怀，让学生能以丰盈的内心从容面对种种不确定性</span></span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 大作文论证题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">请结合给定资料，以「从“要我学”到“我要学”」为主题，写一篇议论文。（要求：观点鲜明，论据充实，1000字左右）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">标题：从“要我学”到“我要学”<br><br>时代之问，呼唤破题之策。从“要我学”到“我要学”，是发展所需，也是民心所向。可从三个维度展开：以形式之新塑造课程吸引力，增强新鲜感、一门“金课”，还要让学生有获得感，觉得“解渴”、以适当的方式把课堂交给学生，激发“主角”意识，有助于理论和思维真正活起来。<br><br>分论点一：以形式之新塑造课程吸引力，增强新鲜感。方向对了，路再远也能抵达。面对成长中的问题，思政课不能坐而论道、视而不见，而应在思想价值层面给予关怀，让学生能以丰盈的内心从容面对种种不确定性。<br><br>分论点二：一门“金课”，还要让学生有获得感，觉得“解渴”。方法对了，事再难也能办成。教育以人为本，思政教育需要调动人的积极性。<br><br>分论点三：以适当的方式把课堂交给学生，激发“主角”意识，有助于理论和思维真正活起来。行百里者半九十。一门课程的火热，折射一项事业的分量。保持定力、持续用力，方能把蓝图变为现实。<br><br>行而不辍，未来可期。从“要我学”到“我要学”是一场接力跑，每一棒都要跑出好成绩。让我们干在实处、走在前列，交出无愧于时代的答卷。</span></div>
+      </div>
+
+    <div class="footer">📌 本文精读由人民日报评论原文整理，仅供申论备考积累使用 · 2026-12-29</div>
+  </div>
+</div>
+
+<script>
+(function(){
+  function bindFx(){
+    var btns = document.querySelectorAll('.fx-toggle');
+    for(var i=0;i<btns.length;i++){
+      var btn = btns[i];
+      if(btn.getAttribute('data-fxbound')) continue;
+      btn.setAttribute('data-fxbound','1');
+      btn.addEventListener('click', function(){
+        var ans = this.nextElementSibling;
+        if(ans && ans.className && ans.className.indexOf('fx-answer')>-1){
+          var on = ans.classList.toggle('show');
+          this.textContent = on ? '🙈 收起参考答案' : '👀 显示参考答案（先自己写一遍）';
+        }
+      });
+    }
+  }
+  if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', bindFx); }
+  else { bindFx(); }
+})();
+</script>
+
+</body>
+</html>
