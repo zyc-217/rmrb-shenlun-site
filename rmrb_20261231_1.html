@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>人民日报评论精读 | 将宏阔气韵讲给世界听</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: #f5f6f7;
+    color: #333;
+    line-height: 1.8;
+    padding: 10px;
+  }
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    overflow: hidden;
+  }
+  .header {
+    background: linear-gradient(135deg, #c41e3a 0%, #8b0000 100%);
+    color: #fff;
+    padding: 20px 24px;
+    text-align: center;
+  }
+  .header .tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    margin-bottom: 10px;
+  }
+  .header h1 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    line-height: 1.45;
+  }
+  .header .meta {
+    font-size: 13px;
+    opacity: 0.9;
+    margin-top: 6px;
+  }
+  .content {
+    padding: 18px 22px;
+  }
+  .section-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #c41e3a;
+    margin: 18px 0 9px 0;
+    padding-left: 12px;
+    border-left: 4px solid #c41e3a;
+  }
+  .article-body {
+    font-size: 14.5px;
+    line-height: 1.78;
+    text-align: justify;
+  }
+  .article-body p {
+    margin-bottom: 9px;
+    text-indent: 2em;
+  }
+  /* 总论点 */
+  .thesis {
+    background: #fff5f5;
+    border: 1px solid #ffcdd2;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 11px 0;
+    font-weight: 700;
+    color: #8b0000;
+    text-indent: 0 !important;
+  }
+  /* 分论点 */
+  .sub-thesis {
+    background: #f0f7ff;
+    border-left: 4px solid #1976d2;
+    padding: 11px 15px;
+    margin: 11px 0;
+    font-weight: 700;
+    color: #0d47a1;
+    text-indent: 0 !important;
+  }
+  /* 亮点标注 */
+  .highlight-gold {
+    background: linear-gradient(transparent 60%, #ffe082 60%);
+    font-weight: 600;
+  }
+  .highlight-blue {
+    background: linear-gradient(transparent 60%, #90caf9 60%);
+    color: #1565c0;
+    font-weight: 600;
+  }
+  .highlight-green {
+    background: linear-gradient(transparent 60%, #a5d6a7 60%);
+    color: #2e7d32;
+    font-weight: 600;
+  }
+  .highlight-purple {
+    background: linear-gradient(transparent 60%, #ce93d8 60%);
+    color: #6a1b9a;
+    font-weight: 600;
+  }
+  /* 分析模块 */
+  .analysis-box {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 12px;
+  }
+  .analysis-box h3 {
+    font-size: 15px;
+    color: #333;
+    margin-bottom: 10px;
+  }
+  .analysis-item {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 8px;
+    align-items: flex-start;
+  }
+  .analysis-item .label {
+    background: #c41e3a;
+    color: #fff;
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+    margin-top: 3px;
+  }
+  .analysis-item .label.blue { background: #1976d2; }
+  .analysis-item .text {
+    flex: 1;
+    font-size: 13.5px;
+    color: #555;
+    line-height: 1.72;
+  }
+  /* 考点标签 */
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0;
+  }
+  .tag-item {
+    background: #e8f5e9;
+    color: #2e7d32;
+    font-size: 13px;
+    padding: 4px 12px;
+    border-radius: 16px;
+    border: 1px solid #a5d6a7;
+  }
+  /* 图例 */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 10px 0;
+    padding: 11px;
+    background: #fafafa;
+    border-radius: 8px;
+    font-size: 13px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .legend-color {
+    width: 24px;
+    height: 12px;
+    border-radius: 2px;
+  }
+  .gold { background: #ffe082; }
+  .blue { background: #90caf9; }
+  .green { background: #a5d6a7; }
+  .purple { background: #ce93d8; }
+  .legend-box { background: #fff5f5; border: 1px solid #ffcdd2; }
+  .legend-sub { background: #f0f7ff; border-left: 3px solid #1976d2; }
+  /* 素材卡片 */
+  .material-card {
+    background: #fff8e1;
+    border: 1px solid #ffcc80;
+    border-radius: 8px;
+    padding: 11px 15px;
+    margin: 8px 0;
+  }
+  .material-card .tag-shenlun {
+    display: inline-block;
+    background: #ff9800;
+    color: #fff;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+  .material-card p {
+    font-size: 14.5px;
+    color: #5d4037;
+    margin: 0;
+    text-indent: 0 !important;
+    line-height: 1.72;
+  }
+  /* 写作迁移 */
+  .migration-card {
+    background: #e3f2fd;
+    border-left: 4px solid #1976d2;
+    border-radius: 8px;
+    padding: 11px 15px;
+    margin: 8px 0;
+  }
+  .migration-card .tag-mig {
+    display: inline-block;
+    background: #1976d2;
+    color: #fff;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+  .migration-card p {
+    font-size: 13.5px;
+    color: #0d47a1;
+    margin: 0;
+    text-indent: 0 !important;
+    line-height: 1.72;
+  }
+  .footer {
+    text-align: center;
+    padding: 14px;
+    font-size: 12px;
+    color: #999;
+    border-top: 1px solid #eee;
+  }
+  .speaker { color: #8b0000; font-weight: 600; }
+  .byline { text-align: right; font-size: 13px; color: #888; text-indent: 0 !important; margin-top: 4px; }
+
+  /* 真题自测：答案隐藏 + 展开按钮 */
+  .fx-toggle{display:inline-block;margin:10px 0 4px;padding:7px 15px;background:#c41e3a;color:#fff;border:none;border-radius:9px;font-size:13px;cursor:pointer;}
+  .fx-toggle:hover{background:#a01830;}
+  .fx-answer{display:none;}
+  .fx-answer.show{display:block;}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="tag">📰 人民日报评论精读</div>
+    <h1>将宏阔气韵讲给世界听</h1>
+    <div class="meta">人民日报·人民时评 | 国际传播·文化自信·文明互鉴·产业协同 | 2026年12月31日 | 第05版</div>
+    <div class="meta" style="margin-top:4px;">主题：国际传播／文化自信／中国故事／情感共鸣／中式美学／新大众文艺／聚链成势／文明互鉴</div>
+  </div>
+
+  <div class="content">
+    <!-- ①申论考点标签 -->
+    <div class="section-title">① 申论考点标签</div>
+    <div class="tag-list">
+      <span class="tag-item">国际传播</span>
+      <span class="tag-item">文化自信</span>
+      <span class="tag-item">中国故事</span>
+      <span class="tag-item">文明互鉴</span>
+      <span class="tag-item">情感共鸣</span>
+      <span class="tag-item">中式美学</span>
+      <span class="tag-item">以美通心</span>
+      <span class="tag-item">新大众文艺</span>
+      <span class="tag-item">微短剧</span>
+      <span class="tag-item">文化出海</span>
+      <span class="tag-item">影视产业</span>
+      <span class="tag-item">产业链协同</span>
+      <span class="tag-item">IP转化</span>
+      <span class="tag-item">科技赋能</span>
+      <span class="tag-item">文旅融合</span>
+      <span class="tag-item">开放包容</span>
+      <span class="tag-item">人类命运共同体</span>
+      <span class="tag-item">和合思想</span>
+      <span class="tag-item">软实力</span>
+      <span class="tag-item">国家文化软实力</span>
+      <span class="tag-item">守正创新</span>
+      <span class="tag-item">造境而非造景</span>
+      <span class="tag-item">聚链成势</span>
+      <span class="tag-item">双向奔赴</span>
+      <span class="tag-item">民心相通</span>
+    </div>
+    <div class="analysis-box" style="margin-top:10px;">
+      <h3>🎯 高频命题角度提示</h3>
+        <div class="analysis-item"><span class="label">议论文</span><span class="text">适配“<b>国际传播／文化自信／文明互鉴／文化与产业协同</b>”等主题；本文由电影、剧集、短剧三组年度出海成绩单切入，以“从‘我’到‘我们’—从符号到意境—从‘一艺’到‘一起’”三重变化作答，末以“叙说大我、弘扬大美、凝聚合力”收束，是写“如何让中国故事真正走进世界人心”的时评范本。</span></div>
+        <div class="analysis-item"><span class="label blue">综合分析题</span><span class="text">可谈对“叙说‘大我’、弘扬‘大美’，凝聚更大合力，将一个气韵宏阔的中国讲给世界听”的理解——表层是影视、剧集、微短剧在海外屡创佳绩，中层是情感共通、美学意境、全链条协同三重转变，深层是不刻意迎合而立足自身烟火日常与精神气象，本质是以文化自信和开放姿态推动文明交流互鉴，让世界在共情与共美中读懂真实立体的中国。</span></div>
+        <div class="analysis-item"><span class="label blue">归纳概括题</span><span class="text">可概括中国故事“一见倾心”的三重变化与成效：一是从“我”到“我们”，以情动心，《欢迎来龙餐馆》把和平与餐桌上的朴素幸福观相连，《早春晴朗》让海外观众从职场日常看见超大型经济体的脉动与“现代化另一种可能”；二是从符号到意境，以美通心，历史剧《太平年》以“和合”思想触达70余个国家和地区，《给阿嬷的情书》以含蓄克制的“情义”打动人心；三是从“一艺”到“一起”，以合聚心，超3500万注册作者、超3300万网络文学作品构成转化富矿，虚拟拍摄、人工智能制作、云渲染降本增效，政策与平台畅通出海通道。</span></div>
+        <div class="analysis-item"><span class="label blue">对策题</span><span class="text"><b>以情动心——立足共通情感与共同关怀，从烟火日常中叙说“我”与“我们”的共鸣，无需刻意迎合</b>／<b>以美通心——摒弃“套用”思维，挖掘中式美学内核，变“造景”为“造境”，释放无言胜有言的力量</b>／<b>以合聚心——统筹创作源头、IP转化与技术赋能，推动文旅+、电影+、微短剧+延展新场域，聚链成势</b>／<b>凝聚合力——政策支撑与平台支持并举，畅通出海通道，让中国故事从孤帆远行走向众行致远</b>。</span></div>
+        <div class="analysis-item"><span class="label blue">公文写作</span><span class="text">（倡议书／讲话稿）可作“推动中国故事走向世界、以文化力量联结民心”主题倡议或交流发言，号召文艺工作者深耕情感、提炼美学、协同聚力，把气韵宏阔的中国讲给世界听。</span></div>
+    </div>
+
+    <!-- ②文章结构拆解 -->
+    <div class="section-title">② 文章结构拆解</div>
+    <div class="analysis-box">
+      <h3>🧩 文章骨架（总—分三：以情动心／以美通心／以合聚心—总）</h3>
+        <div class="analysis-item"><span class="label">现象铺陈</span><span class="text">以“一见倾心”之感领起，分列看电影（《欢迎来龙餐馆》入围第九十九届奥斯卡奖最佳国际影片短名单、《给阿嬷的情书》刷新多国华语片票房、多部新片缩短海外上映“时差”）、看剧集（进入海外流媒体非英语剧集周榜前十）、看短剧（“duanju”被海外百科网站收录）三组成绩单（第1—4段）。</span></div>
+        <div class="analysis-item"><span class="label blue">设问立论</span><span class="text">以“<b>‘一见倾心’的故事何以从偶然冒头变为琳琅满目？三重变化带来观察视角</b>”承上启下，确立总—分三结构（第5段）。</span></div>
+        <div class="analysis-item"><span class="label blue">分论一</span><span class="text"><b>从“我”到“我们”，以情动心。</b>（第6—8段：《欢迎来龙餐馆》将战争与和平的宏大命题包裹进小小餐桌，《早春晴朗》让海外观众从广告行业日常看见超大型经济体脉动；点出“情感共鸣不一定在于叙事相同，而在于情感共通、关怀共同”，中国既是“超级卖家”也是“超级买家”）。</span></div>
+        <div class="analysis-item"><span class="label blue">分论二</span><span class="text"><b>从符号到意境，以美通心。</b>（第9—11段：从功夫、熊猫、古装到更丰盈立体的显影，《太平年》的“和合”思想触达70余个国家和地区，《给阿嬷的情书》以“情义”力透纸背；提出摒弃“套用”思维、变“造景”为“造境”）。</span></div>
+        <div class="analysis-item"><span class="label blue">分论三</span><span class="text"><b>从“一艺”到“一起”，以合聚心。</b>（第12—14段：一部作品远行依靠整套体系运转，看源头创作土壤、看超3500万注册作者与超3300万网络文学作品的IP富矿、看虚拟拍摄与人工智能制作及云渲染降本、政策与平台畅通出海通道；以“孤帆远行—众行致远”作结）。</span></div>
+        <div class="analysis-item"><span class="label">升华收束</span><span class="text">由“方寸屏幕、光影流转，已不是影视的‘独角戏’”拓展到文旅+、电影+、微短剧+新场域，以“<b>叙说‘大我’、弘扬‘大美’，凝聚更大合力，将一个气韵宏阔的中国讲给世界听</b>”收束全篇（第15—16段）。</span></div>
+        <div class="analysis-item"><span class="label blue">写作技法</span><span class="text">全文“成绩单铺陈—设问引出三重变化—概念对举分层作答—系统升华”，三分论点采用“从X到Y＋以Z通心/聚心”的整齐句式，且每节内部均为“案例举证＋道理辨析＋方法提炼”，适合迁移到“文化交流／对外传播／产业协同／人文经济”类写作。</span></div>
+    </div>
+
+    <!-- ③原文精读 -->
+    <div class="section-title">③ 原文精读</div>
+    <div class="legend">
+      <div class="legend-item"><span class="legend-color legend-box"></span>总论点色块</div>
+      <div class="legend-item"><span class="legend-color legend-sub"></span>分论点色块</div>
+      <div class="legend-item"><span class="legend-color gold"></span>金色=金句/名言</div>
+      <div class="legend-item"><span class="legend-color blue"></span>蓝色=规范表述/政策术语</div>
+      <div class="legend-item"><span class="legend-color green"></span>绿色=数据/事实论据</div>
+      <div class="legend-item"><span class="legend-color purple"></span>紫色=辩证关系/哲理</div>
+    </div>
+
+    <div class="article-body">
+      <div class="thesis">【总论点】<span class="highlight-gold">叙说“大我”、弘扬“大美”，凝聚更大合力，将一个气韵宏阔的中国讲给世界听。</span></div>
+
+      <p><span class="highlight-purple">回味今年银幕荧屏上的中国故事，“一见倾心”之感逐渐漾开。</span></p>
+
+      <p>看电影，前不久，<span class="highlight-green">中国内地选送的《欢迎来龙餐馆》入围第九十九届奥斯卡奖最佳国际影片短名单，《给阿嬷的情书》刷新多个国家和地区的华语片票房成绩，《飞驰人生3》《功夫女足》《八仙！》等接力上新、缩短海外上映“时差”</span>；</p>
+
+      <p>看剧集，<span class="highlight-green">从古装剧“一枝独秀”到多元类型“次第花开”，中国大陆剧集进入海外流媒体非英语剧集周榜前十</span>；</p>
+
+      <p>看短剧，<span class="highlight-green">汉语拼音“duanju”被海外百科网站收录为专属词条，曾经的“电子榨菜”蜕变为全球共享的“视听美味”</span>……</p>
+
+      <p><span class="highlight-gold">“一见倾心”的故事何以从偶然冒头变为琳琅满目？三重变化带来观察视角。</span></p>
+
+      <div class="sub-thesis">【分论点一】从“我”到“我们”，以情动心。</div>
+
+      <p><span class="highlight-green">一句“好好吃饭”，抚慰多少心灵？《欢迎来龙餐馆》将战争与和平的宏大命题包裹进小小餐桌</span>，<span class="highlight-purple">中国人的朴素幸福观呼应了各国人民对和平的共同渴求</span>。<span class="highlight-green">剧集《早春晴朗》中，在广告行业打拼的主人公拆解一系列现实难题，海外观众从这种鲜活日常中看见一个超大型经济体的脉动，更看见“现代化另一种可能”的真实模样。</span></p>
+
+      <p><span class="highlight-gold">情感共鸣不一定在于叙事相同，而在于情感共通、关怀共同。</span>如今，中国是<span class="highlight-blue">“超级卖家”也是“超级买家”</span>，中国的<span class="highlight-blue">时代叙事</span>与世界发展脉搏<span class="highlight-purple">同频共振</span>，“我”的精彩蕴含“我们”的期盼。<span class="highlight-gold">无需刻意迎合，把握住“我”与“我们”的共鸣，中国故事就会更受世界喜爱。</span></p>
+
+      <div class="sub-thesis">【分论点二】从符号到意境，以美通心。</div>
+
+      <p>在世界眼中，什么是中国故事最鲜明的意象？答案，曾经可能是功夫、熊猫、古装，如今有了<span class="highlight-purple">更为丰盈而立体的显影</span>。<span class="highlight-green">历史剧《太平年》讲述吴越国纳土归宋、止戈为武，中华文化的“和合”思想触达70余个国家和地区观众心灵。《给阿嬷的情书》中，“情义”二字力透纸背，中国人含蓄克制的表达，将这种大爱抒发得淋漓尽致。</span><span class="highlight-gold">思想之美、文化之美，亦有无声胜有声的力量。</span></p>
+
+      <p>中式美学有着道不尽的意韵，从中提炼出丰富“表情”，就能让中国故事<span class="highlight-purple">跨越语言、连通民心</span>。摒弃<span class="highlight-blue">“套用”思维</span>，不仅展现传统营造、非遗技艺的奇观，还注重挖掘美学内核，<span class="highlight-gold">变“造景”为“造境”</span>，将会更好释放<span class="highlight-gold">“无言胜有言”</span>的力量。</p>
+
+      <div class="sub-thesis">【分论点三】从“一艺”到“一起”，以合聚心。</div>
+
+      <p>如今，谈论中国故事出海，不能只谈文艺。<span class="highlight-purple">一部作品能走多远，依靠的是一整套体系的高效运转。</span>看源头，发展蒸蒸日上，文艺创作的土壤更加肥沃；看<span class="highlight-blue">IP（知识产权）</span>，<span class="highlight-green">超3500万文学网站平台注册作者、超3300万网络文学作品总量</span>宛若涌潮，<span class="highlight-blue">新大众文艺</span>与传统文学汇成浩瀚海洋，共同构成有待转化的富矿；看助力，<span class="highlight-green">虚拟拍摄、AI（人工智能）制作、云渲染等技术运用</span>拉低成本，<span class="highlight-blue">政策支撑、平台支持</span>畅通出海通道……</p>
+
+      <p><span class="highlight-gold">中国故事出海从来不是孤帆远行，而是众行致远。</span><span class="highlight-gold">凝心聚力、聚链成势</span>，更多精彩的中国故事正走向更远的地方。</p>
+
+      <p><span class="highlight-purple">方寸屏幕、光影流转，已不是影视的“独角戏”。</span>当新现象、新业态成为理解中国的新窗口，当<span class="highlight-blue">文旅+、电影+、微短剧+</span>等延展出新场域，如何让更多中国故事能“一见倾心”？</p>
+
+      <p><span class="highlight-gold">叙说“大我”、弘扬“大美”，凝聚更大合力，将一个气韵宏阔的中国讲给世界听。</span></p>
+
+      <p class="byline">（人民日报2026年12月31日 第05版 · 人民时评）</p>
+    </div>
+
+    <!-- ④申论金句素材 -->
+    <div class="section-title">④ 申论金句素材</div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·总论点</span>
+      <p><b>叙说“大我”、弘扬“大美”，凝聚更大合力，将一个气韵宏阔的中国讲给世界听。</b>——写‘国际传播／文化自信’的收束判断句，三词递进，适合作开头点题或结尾升华。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·设问</span>
+      <p><b>“一见倾心”的故事何以从偶然冒头变为琳琅满目？三重变化带来观察视角。</b>——写‘现象观察—分层作答’的过渡句，适合作综合分析题的破题桥段。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·共情</span>
+      <p><b>情感共鸣不一定在于叙事相同，而在于情感共通、关怀共同。</b>——写‘文明互鉴／民心相通’的辩证金句，适合作分论点破题或对策总起。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·共鸣</span>
+      <p><b>无需刻意迎合，把握住“我”与“我们”的共鸣，中国故事就会更受世界喜爱。</b>——写‘文化自信／讲好中国故事’的规范判断，适合作分论点收尾。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·美学</span>
+      <p><b>思想之美、文化之美，亦有无声胜有声的力量。</b>——写‘中式美学／以美通心’的凝练短句，适合作案例点睛。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·造境</span>
+      <p><b>变“造景”为“造境”，将会更好释放“无言胜有言”的力量。</b>——写‘文化传承创新／摒弃表层化表达’的方法金句，适合作对策段总起。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·体系</span>
+      <p><b>一部作品能走多远，依靠的是一整套体系的高效运转。</b>——写‘产业协同／系统观念’的判断句，适合作由文艺拓展到产业体系的过渡。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·聚势</span>
+      <p><b>中国故事出海从来不是孤帆远行，而是众行致远。</b>——写‘协同发力／聚链成势’的对举句，适合作分论点收束。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·凝练</span>
+      <p><b>凝心聚力、聚链成势，更多精彩的中国故事正走向更远的地方。</b>——写‘文化产业出海’的行动化表述，适合作结尾回扣。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·格局</span>
+      <p><b>方寸屏幕、光影流转，已不是影视的“独角戏”。</b>——写‘文旅融合／新业态’的形象化过渡句，适合作升华段起笔。</p>
+    </div>
+
+    <!-- ⑤写作迁移应用 -->
+    <div class="section-title">⑤ 写作迁移应用</div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移一·结构</span>
+      <p>学“成绩单铺陈—设问引出三重变化—概念对举分层作答—系统升华”的论证链：先以电影、剧集、短剧三组实绩立住现象，再用“从X到Y＋以Z通心/聚心”逐层作答，末以“大我—大美—合力”收束，适用于‘国际传播／文化自信／产业协同’类作文。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移二·分论点</span>
+      <p>套用“以情动心—以美通心—以合聚心”三段式，分别落在情感共鸣、美学意蕴、体系支撑，由内容到形式再到机制层层递进，可直接迁移到‘讲好中国故事／公共服务／区域品牌建设’主题。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移三·辩证</span>
+      <p>学“情感共鸣不一定在于叙事相同，而在于情感共通、关怀共同”“变‘造景’为‘造境’”“孤帆远行—众行致远”的辨析笔法，在自我表达与受众感受、形式奇观与精神内核、单点突破与系统协同之间找准分寸，适合综合分析题。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移四·论证</span>
+      <p>学“具体作品＋数据规模＋机制拆解”的组合论证：以《欢迎来龙餐馆》《太平年》等作品细节承载观点，以70余个国家和地区、超3500万注册作者、超3300万网络文学作品做实支撑，再拆解源头、IP、技术、政策四环，论证扎实不空泛。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移五·金句迁移</span>
+      <p>“情感共鸣不一定在于叙事相同，而在于情感共通、关怀共同”可作国际传播类分论点总起；“变‘造景’为‘造境’”可作文化创新对策段总起；“中国故事出海从来不是孤帆远行，而是众行致远”可作协同类段落收束；“将一个气韵宏阔的中国讲给世界听”可作结尾升华。</p>
+    </div>
+
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 归纳概括题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">给定资料介绍了「将宏阔气韵讲给世界听」的相关实践。请概括其在工作中的主要做法与成效。（要求：全面、准确、有条理，不超过250字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">一是从“我”到“我们”，以情动心。<br>二是从符号到意境，以美通心。<br>三是从“一艺”到“一起”，以合聚心。</span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 综合分析题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">给定资料中强调「叙说“大我”、弘扬“大美”，凝聚更大合力，将一个气韵宏阔的中国讲给世界听。」。请谈谈你对这一观点的理解。（要求：观点明确，分析透彻，不超过300字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">一是从“我”到“我们”，以情动心。<br>二是从符号到意境，以美通心。<br>三是从“一艺”到“一起”，以合聚心。<br>综上，唯有统筹兼顾、系统施策，方能行稳致远。<br>可迁移金句：叙说“大我”、弘扬“大美”，凝聚更大合力，将一个气韵宏阔的中国讲给世界听</span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 公文写作题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">假如你是相关单位工作人员，请根据给定资料，撰写一份《关于将宏阔气韵讲给世界听的倡议书》（要求：格式规范、内容完整，不超过400字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text"><span style="display:block;text-align:center;font-weight:bold;font-size:1.1em;margin-bottom:14px;">关于将宏阔气韵讲给世界听的倡议书</span><span style="display:block;margin-bottom:8px;">各相关单位（或广大市民朋友）：</span><span style="display:block;text-indent:2em;margin-bottom:6px;">为扎实推进将宏阔气韵讲给世界听，现就有关事项告知如下：</span><span style="display:block;text-indent:2em;margin-bottom:6px;">一、从“我”到“我们”，以情动心。</span><span style="display:block;text-indent:2em;margin-bottom:6px;">二、从符号到意境，以美通心。</span><span style="display:block;text-indent:2em;margin-bottom:6px;">三、从“一艺”到“一起”，以合聚心。</span><span style="display:block;text-indent:2em;margin-bottom:6px;">请各单位高度重视、抓好落实，共同推动工作取得实效。</span><span style="display:block;text-align:right;margin-top:18px;">XX单位<br>2026年X月X日</span><span style="display:block;margin-top:14px;color:#5b6b7a;font-size:.92em;">可迁移金句：叙说“大我”、弘扬“大美”，凝聚更大合力，将一个气韵宏阔的中国讲给世界听</span></span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 大作文论证题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">请结合给定资料，以「将宏阔气韵讲给世界听」为主题，写一篇议论文。（要求：观点鲜明，论据充实，1000字左右）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">标题：将宏阔气韵讲给世界听<br><br>时代之问，呼唤破题之策。将宏阔气韵讲给世界听，是发展所需，也是民心所向。可从三个维度展开：从“我”到“我们”，以情动心、从符号到意境，以美通心、从“一艺”到“一起”，以合聚心。<br><br>分论点一：从“我”到“我们”，以情动心。方向对了，路再远也能抵达。叙说“大我”、弘扬“大美”，凝聚更大合力，将一个气韵宏阔的中国讲给世界听。<br><br>分论点二：从符号到意境，以美通心。方法对了，事再难也能办成。“一见倾心”的故事何以从偶然冒头变为琳琅满目？三重变化带来观察视角。<br><br>分论点三：从“一艺”到“一起”，以合聚心。行百里者半九十。情感共鸣不一定在于叙事相同，而在于情感共通、关怀共同。保持定力、持续用力，方能把蓝图变为现实。<br><br>行而不辍，未来可期。将宏阔气韵讲给世界听是一场接力跑，每一棒都要跑出好成绩。让我们干在实处、走在前列，交出无愧于时代的答卷。</span></div>
+      </div>
+
+    <div class="footer">📌 本文精读由人民日报评论原文整理，仅供申论备考积累使用 · 2026-12-31</div>
+  </div>
+</div>
+
+<script>
+(function(){
+  function bindFx(){
+    var btns = document.querySelectorAll('.fx-toggle');
+    for(var i=0;i<btns.length;i++){
+      var btn = btns[i];
+      if(btn.getAttribute('data-fxbound')) continue;
+      btn.setAttribute('data-fxbound','1');
+      btn.addEventListener('click', function(){
+        var ans = this.nextElementSibling;
+        if(ans && ans.className && ans.className.indexOf('fx-answer')>-1){
+          var on = ans.classList.toggle('show');
+          this.textContent = on ? '🙈 收起参考答案' : '👀 显示参考答案（先自己写一遍）';
+        }
+      });
+    }
+  }
+  if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', bindFx); }
+  else { bindFx(); }
+})();
+</script>
+
+</body>
+</html>
