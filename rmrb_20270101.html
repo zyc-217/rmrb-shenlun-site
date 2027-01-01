@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>人民日报评论精读 | 从红苹果到红树林</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: #f5f6f7;
+    color: #333;
+    line-height: 1.8;
+    padding: 10px;
+  }
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    overflow: hidden;
+  }
+  .header {
+    background: linear-gradient(135deg, #c41e3a 0%, #8b0000 100%);
+    color: #fff;
+    padding: 20px 24px;
+    text-align: center;
+  }
+  .header .tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    margin-bottom: 10px;
+  }
+  .header h1 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    line-height: 1.45;
+  }
+  .header .meta {
+    font-size: 13px;
+    opacity: 0.9;
+    margin-top: 6px;
+  }
+  .content {
+    padding: 18px 22px;
+  }
+  .section-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #c41e3a;
+    margin: 18px 0 9px 0;
+    padding-left: 12px;
+    border-left: 4px solid #c41e3a;
+  }
+  .article-body {
+    font-size: 14.5px;
+    line-height: 1.78;
+    text-align: justify;
+  }
+  .article-body p {
+    margin-bottom: 9px;
+    text-indent: 2em;
+  }
+  /* 总论点 */
+  .thesis {
+    background: #fff5f5;
+    border: 1px solid #ffcdd2;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 11px 0;
+    font-weight: 700;
+    color: #8b0000;
+    text-indent: 0 !important;
+  }
+  /* 分论点 */
+  .sub-thesis {
+    background: #f0f7ff;
+    border-left: 4px solid #1976d2;
+    padding: 11px 15px;
+    margin: 11px 0;
+    font-weight: 700;
+    color: #0d47a1;
+    text-indent: 0 !important;
+  }
+  /* 亮点标注 */
+  .highlight-gold {
+    background: linear-gradient(transparent 60%, #ffe082 60%);
+    font-weight: 600;
+  }
+  .highlight-blue {
+    background: linear-gradient(transparent 60%, #90caf9 60%);
+    color: #1565c0;
+    font-weight: 600;
+  }
+  .highlight-green {
+    background: linear-gradient(transparent 60%, #a5d6a7 60%);
+    color: #2e7d32;
+    font-weight: 600;
+  }
+  .highlight-purple {
+    background: linear-gradient(transparent 60%, #ce93d8 60%);
+    color: #6a1b9a;
+    font-weight: 600;
+  }
+  /* 分析模块 */
+  .analysis-box {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 12px;
+  }
+  .analysis-box h3 {
+    font-size: 15px;
+    color: #333;
+    margin-bottom: 10px;
+  }
+  .analysis-item {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 8px;
+    align-items: flex-start;
+  }
+  .analysis-item .label {
+    background: #c41e3a;
+    color: #fff;
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+    margin-top: 3px;
+  }
+  .analysis-item .label.blue { background: #1976d2; }
+  .analysis-item .text {
+    flex: 1;
+    font-size: 13.5px;
+    color: #555;
+    line-height: 1.72;
+  }
+  /* 考点标签 */
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0;
+  }
+  .tag-item {
+    background: #e8f5e9;
+    color: #2e7d32;
+    font-size: 13px;
+    padding: 4px 12px;
+    border-radius: 16px;
+    border: 1px solid #a5d6a7;
+  }
+  /* 图例 */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 10px 0;
+    padding: 11px;
+    background: #fafafa;
+    border-radius: 8px;
+    font-size: 13px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .legend-color {
+    width: 24px;
+    height: 12px;
+    border-radius: 2px;
+  }
+  .gold { background: #ffe082; }
+  .blue { background: #90caf9; }
+  .green { background: #a5d6a7; }
+  .purple { background: #ce93d8; }
+  .legend-box { background: #fff5f5; border: 1px solid #ffcdd2; }
+  .legend-sub { background: #f0f7ff; border-left: 3px solid #1976d2; }
+  /* 素材卡片 */
+  .material-card {
+    background: #fff8e1;
+    border: 1px solid #ffcc80;
+    border-radius: 8px;
+    padding: 11px 15px;
+    margin: 8px 0;
+  }
+  .material-card .tag-shenlun {
+    display: inline-block;
+    background: #ff9800;
+    color: #fff;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+  .material-card p {
+    font-size: 14.5px;
+    color: #5d4037;
+    margin: 0;
+    text-indent: 0 !important;
+    line-height: 1.72;
+  }
+  /* 写作迁移 */
+  .migration-card {
+    background: #e3f2fd;
+    border-left: 4px solid #1976d2;
+    border-radius: 8px;
+    padding: 11px 15px;
+    margin: 8px 0;
+  }
+  .migration-card .tag-mig {
+    display: inline-block;
+    background: #1976d2;
+    color: #fff;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+  .migration-card p {
+    font-size: 13.5px;
+    color: #0d47a1;
+    margin: 0;
+    text-indent: 0 !important;
+    line-height: 1.72;
+  }
+  .footer {
+    text-align: center;
+    padding: 14px;
+    font-size: 12px;
+    color: #999;
+    border-top: 1px solid #eee;
+  }
+  .speaker { color: #8b0000; font-weight: 600; }
+  .byline { text-align: right; font-size: 13px; color: #888; text-indent: 0 !important; margin-top: 4px; }
+
+  /* 真题自测：答案隐藏 + 展开按钮 */
+  .fx-toggle{display:inline-block;margin:10px 0 4px;padding:7px 15px;background:#c41e3a;color:#fff;border:none;border-radius:9px;font-size:13px;cursor:pointer;}
+  .fx-toggle:hover{background:#a01830;}
+  .fx-answer{display:none;}
+  .fx-answer.show{display:block;}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="tag">📰 人民日报评论精读</div>
+    <h1>从红苹果到红树林</h1>
+    <div class="meta">人民日报·评论员观察 | 生态文明·绿色发展·因地制宜·精神传承 | 2026年12月28日 | 第05版</div>
+    <div class="meta" style="margin-top:4px;">主题：生态文明／两山理论／绿富同兴／因地制宜／高质量发展／中国式现代化／延安精神／特区精神</div>
+  </div>
+
+  <div class="content">
+    <!-- ①申论考点标签 -->
+    <div class="section-title">① 申论考点标签</div>
+    <div class="tag-list">
+      <span class="tag-item">生态文明</span>
+      <span class="tag-item">绿色发展</span>
+      <span class="tag-item">绿水青山就是金山银山</span>
+      <span class="tag-item">两山理论</span>
+      <span class="tag-item">生态产品价值实现</span>
+      <span class="tag-item">绿富同兴</span>
+      <span class="tag-item">因地制宜</span>
+      <span class="tag-item">扬长补短</span>
+      <span class="tag-item">比较优势</span>
+      <span class="tag-item">高质量发展</span>
+      <span class="tag-item">从实际出发</span>
+      <span class="tag-item">实事求是</span>
+      <span class="tag-item">中国式现代化</span>
+      <span class="tag-item">延安精神</span>
+      <span class="tag-item">特区精神</span>
+      <span class="tag-item">红色血脉</span>
+      <span class="tag-item">精神传承</span>
+      <span class="tag-item">自力更生</span>
+      <span class="tag-item">艰苦奋斗</span>
+      <span class="tag-item">攻坚克难</span>
+      <span class="tag-item">统筹发展和安全</span>
+      <span class="tag-item">全面从严治党</span>
+      <span class="tag-item">系统观念</span>
+      <span class="tag-item">辩证思维</span>
+      <span class="tag-item">以人民为中心</span>
+      <span class="tag-item">实干精神</span>
+      <span class="tag-item">新的长征路</span>
+      <span class="tag-item">两大奇迹</span>
+    </div>
+    <div class="analysis-box" style="margin-top:10px;">
+      <h3>🎯 高频命题角度提示</h3>
+        <div class="analysis-item"><span class="label">议论文</span><span class="text">适配“<b>绿色发展／生态文明／因地制宜／精神传承／中国式现代化</b>”等主题；本文以延安红苹果与深圳红树林一北一南两幅生态画卷破题，用三个“从中更能体会”领起价值理念、方法论智慧、精神力量三层，末以“黄土坡上长出幸福果，小渔村变身现代化大都市”收束回扣，是写“绿水青山与高质量发展相统一”的时评范本。</span></div>
+        <div class="analysis-item"><span class="label blue">综合分析题</span><span class="text">可谈对“从红苹果到红树林，从一个又一个‘只有我们中国共产党人实现了’的奇迹中读懂中国式现代化”的理解——表层是延安苹果与深圳红树林的生态蝶变，中层是“绿水青山就是金山银山”的价值理念、因地制宜扬长补短的方法论、伟大精神一脉相承三重内涵，深层是坚持实事求是、从实际出发谋划事业和工作，本质是在党的领导下把生态优势、比较优势、精神力量转化为发展胜势。</span></div>
+        <div class="analysis-item"><span class="label blue">归纳概括题</span><span class="text">可概括“从红苹果到红树林”所呈现的发展经验：一是绿富同兴促转化，延安植被覆盖率从46%提升到87.6%、年入黄河泥沙量从2.58亿吨降到0.31亿吨，农民经营净收入超六成来自苹果产业，浙江丽水梯田农耕与湿地生态一体化运营、河北雄安白洋淀生态修复支撑新区绿色发展；二是因地制宜放大比较优势，延安做强苹果特色产业、深圳引领科技创新与产业创新深度融合、内蒙古乌兰察布依托气候绿电区位做强绿色算力、贵州毕节把高山刺梨转化为富民产业；三是赓续精神凝聚力量，从延安精神到特区精神，以“拓荒牛”精神和“三天一层楼”效率书写“春天的故事”，永葆“闯”的精神、“创”的劲头、“干”的作风。</span></div>
+        <div class="analysis-item"><span class="label blue">对策题</span><span class="text"><b>拓宽转化路径——坚持“绿水青山就是金山银山”，推动生态优势转化为发展优势，把生态价值稳定变现，实现绿富同兴、点绿成金</b>／<b>坚持因地制宜——从实际出发、按规律办事，在差异化发展中放大比较优势，走出适合本地区实际的高质量发展之路</b>／<b>赓续奋斗精神——传承延安精神与特区精神，践行自力更生、艰苦奋斗，永葆“闯”的精神、“创”的劲头、“干”的作风</b>／<b>统筹发展安全——面向百年变局，既登高望远又脚踏实地，把一个个“不可能”变为“一定能”，不断续写“两大奇迹”新篇章</b>。</span></div>
+        <div class="analysis-item"><span class="label blue">公文写作</span><span class="text">（倡议书／讲话稿）可作“践行两山理念、因地制宜走好绿色发展之路”主题倡议或交流发言，号召干部群众拓宽生态价值转化路径、立足禀赋精准施策、赓续艰苦奋斗精神，在新时代新征程上把绿色发展底色擦得更亮。</span></div>
+    </div>
+
+    <!-- ②文章结构拆解 -->
+    <div class="section-title">② 文章结构拆解</div>
+    <div class="analysis-box">
+      <h3>🧩 文章骨架（总—分三：价值理念／方法论智慧／精神力量—总）</h3>
+        <div class="analysis-item"><span class="label">画卷破题</span><span class="text">以冬季一北一南两幅生态画卷开篇：延安宝塔山下林木茂密、沟沟峁峁苹果树漫山遍野，深圳湾畔红树林如会呼吸的绿岛、候鸟成群盘桓，并以习近平总书记“这是最好的、最合适的产业，大有前途”“这是国宝啊，一定要保护好”两句感叹点出分量（第1—4段）。</span></div>
+        <div class="analysis-item"><span class="label blue">总论点</span><span class="text">由“从红苹果到红树林，从西北腹地到东南沿海，绿色发展底色更加鲜亮”引出价值、方法、精神三重体会，末以“黄土坡上长出幸福果，小渔村变身现代化大都市，我们把一个又一个‘只有我们中国共产党人实现了’的奇迹写在大地上”总括全篇（第5段、第16段）。</span></div>
+        <div class="analysis-item"><span class="label blue">分论一</span><span class="text"><b>以绿富同兴拓宽生态价值转化路径，让绿水青山成为金山银山。</b>（第5—7段：延安植被覆盖率46%→87.6%、年入黄河泥沙量2.58亿吨→0.31亿吨、农民经营净收入超六成来自苹果产业；浙江丽水梯田农耕湿地生态民俗文旅一体化运营、河北雄安白洋淀生态修复，“把生态优势转化为发展优势，使绿水青山产生巨大效益”）。</span></div>
+        <div class="analysis-item"><span class="label blue">分论二</span><span class="text"><b>坚持从实际出发、按规律办事，在差异化发展中放大比较优势。</b>（第8—11段：延安做大苹果特色产业、深圳在科技创新和产业创新深度融合上引领风气之先；内蒙古乌兰察布依托气候绿电区位做强绿色算力、贵州毕节依托高海拔多云雾把高山刺梨转化为富民产业；观发展全局，中国式现代化拓展发展中国家走向现代化的途径）。</span></div>
+        <div class="analysis-item"><span class="label blue">分论三</span><span class="text"><b>赓续一脉相承的伟大精神，以奋斗之姿把“不可能”变为“一定能”。</b>（第12—17段：从延安精神到特区精神，十八大后广东考察强调“鼓励大胆探索、勇于开拓”、二十大后延安宣示“赓续红色血脉、传承奋斗精神”；“延安作风”打败“西安作风”、“拓荒牛”与“三天一层楼”；走好新的长征路，永葆“闯”的精神、“创”的劲头、“干”的作风）。</span></div>
+        <div class="analysis-item"><span class="label blue">写作技法</span><span class="text">全文“南北画卷破题—三个‘从中更能体会’并列展开—精神升华与未来展望”，三个分论点分别回答“价值理念—方法论智慧—精神力量”，由物质到方法再到精神层层递进；段内坚持“具体案例＋对比数据＋总书记论述”互证，适合迁移到“生态文明／区域发展／文化传承／中国式现代化”类写作。</span></div>
+    </div>
+
+    <!-- ③原文精读 -->
+    <div class="section-title">③ 原文精读</div>
+    <div class="legend">
+      <div class="legend-item"><span class="legend-color legend-box"></span>总论点色块</div>
+      <div class="legend-item"><span class="legend-color legend-sub"></span>分论点色块</div>
+      <div class="legend-item"><span class="legend-color gold"></span>金色=金句/名言</div>
+      <div class="legend-item"><span class="legend-color blue"></span>蓝色=规范表述/政策术语</div>
+      <div class="legend-item"><span class="legend-color green"></span>绿色=数据/事实论据</div>
+      <div class="legend-item"><span class="legend-color purple"></span>紫色=辩证关系/哲理</div>
+    </div>
+
+    <div class="article-body">
+      <div class="thesis">【总论点】<span class="highlight-gold">黄土坡上长出幸福果，小渔村变身现代化大都市，我们把一个又一个“只有我们中国共产党人实现了”的奇迹写在大地上。</span></div>
+
+      <p><span class="highlight-purple">冬季，一北一南两幅生态画卷遥相呼应。</span></p>
+
+      <p><span class="highlight-green">陕西延安宝塔山下，林木茂密。风起林间，不再漫天黄沙。沟沟峁峁间，苹果树漫山遍野，在冬季养护中蓄积着来年的丰产。</span></p>
+
+      <p><span class="highlight-green">广东深圳湾畔，广东内伶仃岛—福田国家级自然保护区，红树林像一片会呼吸的绿岛，候鸟自在成群、盘桓觅食。</span></p>
+
+      <p><span class="highlight-gold">走进黄土地的苹果园，习近平总书记感叹，“这是最好的、最合适的产业，大有前途”；提起海上的红树林，习近平总书记强调，“这是国宝啊，一定要保护好”。</span></p>
+
+      <div class="sub-thesis">【分论点一】以绿富同兴拓宽生态价值转化路径，让绿水青山成为金山银山。</div>
+
+      <p>从红苹果到红树林，从西北腹地到东南沿海，<span class="highlight-blue">绿色发展</span>底色更加鲜亮，从中更能体会<span class="highlight-gold">“绿水青山就是金山银山”的价值理念</span>。</p>
+
+      <p><span class="highlight-green">延安是联合国粮农组织认定的苹果最佳适生区之一，为什么迈进新时代，红苹果才挑上现代产业的金扁担？植被覆盖率从46%提升到87.6%，年入黄河泥沙量从2.58亿吨降到0.31亿吨，“跑土、跑水、跑肥”变成“保土、保水、保肥”，苹果得以有“地”可种。绿富同兴、点绿成金，农民经营净收入超六成来自苹果产业，红苹果成了名副其实的致富果。</span></p>
+
+      <p><span class="highlight-gold">“要拓宽绿水青山转化金山银山的路径。”</span><span class="highlight-green">浙江丽水，梯田农耕、湿地生态、民俗文旅一体化运营，梯田生态价值稳定变现；河北雄安新区，白洋淀生态修复，生物多样性提升，湿地生态价值支撑新区绿色发展……</span><span class="highlight-gold">“把生态优势转化为发展优势，使绿水青山产生巨大效益”，这是思想引领，更是生动实践。</span></p>
+
+      <div class="sub-thesis">【分论点二】坚持从实际出发、按规律办事，在差异化发展中放大比较优势。</div>
+
+      <p>从红苹果到红树林，从内陆地区到改革开放前沿，<span class="highlight-purple">从实际出发、按规律办事，在差异化发展中放大比较优势</span>，从中更能体会<span class="highlight-blue">“因地制宜、扬长补短，走出适合本地区实际的高质量发展之路”</span>的方法论智慧。</p>
+
+      <p><span class="highlight-purple">从延安出发，中国革命找到了正确的道路；从深圳扬帆，中国特色社会主义开辟现代化新路。</span>今天，老区换新颜，延安把苹果特色产业持续做大做强；中国特色社会主义先行示范区勇立潮头，深圳在<span class="highlight-blue">科技创新和产业创新深度融合</span>上引领风气之先。<span class="highlight-purple">革命圣地的蝶变，改革窗口的探索</span>，都启示我们<span class="highlight-blue">“坚持实事求是、求真务实，从实际出发谋划事业和工作”</span>。</p>
+
+      <p><span class="highlight-green">看地方实践，内蒙古乌兰察布依托气候、绿电、区位等独特优势，持续做强绿色算力产业；贵州毕节依托高海拔、多云雾的气候土壤条件，把高山刺梨转化为富民产业。</span><span class="highlight-purple">因地制宜，发挥比较优势，就能找到适合自身的发展路径。</span></p>
+
+      <p><span class="highlight-green">观发展全局，</span><span class="highlight-blue">中国式现代化</span><span class="highlight-green">创造了人类文明新形态，走出了独特的现代化道路，拓展了发展中国家走向现代化的途径。</span></p>
+
+      <div class="sub-thesis">【分论点三】赓续一脉相承的伟大精神，以奋斗之姿把“不可能”变为“一定能”。</div>
+
+      <p>从红苹果到红树林，从延安精神到特区精神，<span class="highlight-blue">伟大精神一脉相承</span>，见证着一个马克思主义政党带领人民不断书写奋斗史诗，从中更能体会<span class="highlight-gold">“历史川流不息，精神代代相传”</span>的精神力量。</p>
+
+      <p><span class="highlight-purple">行动的足迹，呼应着历史的回响。</span><span class="highlight-green">党的十八大后，习近平总书记首次赴地方考察，在广东指出“鼓励大胆探索、勇于开拓”；党的二十大刚闭幕，习近平总书记来到延安，宣示“赓续红色血脉、传承奋斗精神”。</span></p>
+
+      <p><span class="highlight-green">在革命烽烟中，“吃小米饭，攻理论山”，用“延安作风”打败“西安作风”；在改革浪潮中，千千万万追梦者在深圳从零开始，以“拓荒牛”的精神和“三天一层楼”的效率，书写“春天的故事”。</span><span class="highlight-purple">百余年接续奋斗，从创业到再创业，优秀特质一以贯之、精神力量历久弥新。</span></p>
+
+      <p><span class="highlight-blue">走好新的长征路，应对百年变局加速演进，推动经济转型发展，更好统筹发展和安全，持之以恒推进全面从严治党……</span>践行<span class="highlight-blue">自力更生、艰苦奋斗</span>的创业精神，永葆<span class="highlight-blue">“闯”的精神、“创”的劲头、“干”的作风</span>，就能继续把一个个“不可能”变为“一定能”。</p>
+
+      <p><span class="highlight-gold">精神所在，就是力量所在。</span><span class="highlight-green">黄土坡上长出幸福果，小渔村变身现代化大都市，我们把一个又一个“只有我们中国共产党人实现了”的奇迹写在大地上。</span></p>
+
+      <p><span class="highlight-gold">面向未来，同心协力走好新的长征路，我们一定能够不断续写“两大奇迹”新篇章。</span></p>
+
+      <p class="byline">（人民日报2026年12月28日 第05版 · 评论员观察）</p>
+    </div>
+
+    <!-- ④申论金句素材 -->
+    <div class="section-title">④ 申论金句素材</div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·总论点</span>
+      <p><b>黄土坡上长出幸福果，小渔村变身现代化大都市，我们把一个又一个“只有我们中国共产党人实现了”的奇迹写在大地上。</b>——写‘绿色发展／中国式现代化’的总括判断，画面感强，适合作结尾升华或综合分析立意。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·价值理念</span>
+      <p><b>“绿水青山就是金山银山”。</b>——写‘生态文明／两山理论’的根本遵循，适合作分论点总起或对策依据。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·转化路径</span>
+      <p><b>“要拓宽绿水青山转化金山银山的路径。”</b><b>“把生态优势转化为发展优势，使绿水青山产生巨大效益”。</b>——写‘生态产品价值实现’的规范表述，适合作对策段开笔。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·方法论</span>
+      <p><b>“因地制宜、扬长补短，走出适合本地区实际的高质量发展之路”。</b>——写‘从实际出发／差异化发展’的方法论金句，适合作分论点标题或段首判断。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·实事求是</span>
+      <p><b>“坚持实事求是、求真务实，从实际出发谋划事业和工作”。</b>——写‘政绩观／调查研究’的规范判断，适合作干部作风类论证依据。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·历史精神</span>
+      <p><b>“历史川流不息，精神代代相传”。</b>——写‘精神传承／红色血脉’的凝练句，适合作精神维度分论点破题。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·奋斗作风</span>
+      <p><b>永葆“闯”的精神、“创”的劲头、“干”的作风，就能继续把一个个“不可能”变为“一定能”。</b>——写‘担当作为／攻坚克难’的排比警句，气势充沛，适合作结尾或对策收束。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·力量</span>
+      <p><b>精神所在，就是力量所在。</b>——写‘精神力量／奋进新征程’的短句，适合作精神段点睛。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·收束</span>
+      <p><b>面向未来，同心协力走好新的长征路，我们一定能够不断续写“两大奇迹”新篇章。</b>——写‘新征程／中国式现代化’的终篇句，适合作结尾回扣。</p>
+    </div>
+
+    <!-- ⑤写作迁移应用 -->
+    <div class="section-title">⑤ 写作迁移应用</div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移一·结构</span>
+      <p>学“一北一南画卷破题—三个‘从中更能体会’分层展开—精神升华与未来展望”的论证链：由延安苹果与深圳红树林切入，依次落到价值理念、方法论智慧、精神力量，适用于‘生态文明／区域发展／中国式现代化’类作文。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移二·分论点</span>
+      <p>套用“拓宽转化路径—坚持因地制宜—赓续奋斗精神”的递进式三段，分别回答生态价值怎么变、发展路径怎么选、精神动力从何来，均为规范判断句，可直接迁移到‘绿色发展／乡村振兴／老区振兴’主题。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移三·辩证</span>
+      <p>学“从红苹果到红树林，从西北腹地到东南沿海”“革命圣地的蝶变，改革窗口的探索”“百余年接续奋斗，从创业到再创业”的对举笔法，在生态与发展、差异与优势、历史与未来之间拿捏分寸，适合综合分析题辩证段。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移四·论证</span>
+      <p>学“前后对比数据＋跨区域案例＋总书记论述”的组合论证：植被覆盖率46%→87.6%、入黄泥沙2.58亿吨→0.31亿吨、经营净收入超六成构成硬支撑，丽水、雄安、乌兰察布、毕节串起多点印证，论证具体扎实。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移五·金句迁移</span>
+      <p>“把生态优势转化为发展优势，使绿水青山产生巨大效益”可作两山转化对策段总起；“因地制宜、扬长补短，走出适合本地区实际的高质量发展之路”可作区域发展分论点总起；“永葆‘闯’的精神、‘创’的劲头、‘干’的作风”可作结尾升华。</p>
+    </div>
+
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 综合分析题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">给定资料中强调「黄土坡上长出幸福果，小渔村变身现代化大都市，我们把一个又一个“只有我们中国共产党人实现了”的奇迹写在大地上。」。请谈谈你对这一观点的理解。（要求：观点明确，分析透彻，不超过300字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">一是以绿富同兴拓宽生态价值转化路径，让绿水青山成为金山银山。<br>二是坚持从实际出发、按规律办事，在差异化发展中放大比较优势。<br>三是赓续一脉相承的伟大精神，以奋斗之姿把“不可能”变为“一定能”。<br>综上，唯有统筹兼顾、系统施策，方能行稳致远。<br>可迁移金句：黄土坡上长出幸福果，小渔村变身现代化大都市，我们把一个又一个“只有我们中国共产党人实现了”的奇迹写在大地上</span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 对策建议题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">针对「从红苹果到红树林」推进中的难点，请提出切实可行的解决措施。（要求：对策具体、条理清晰，不超过300字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">一是拓宽转化路径——坚持“绿水青山就是金山银山”，推动生态优势转化为发展优势，把生态价值稳定变现，实现绿富同兴、点绿成金。<br>二是坚持因地制宜——从实际出发、按规律办事，在差异化发展中放大比较优势，走出适合本地区实际的高质量发展之路。<br>三是赓续奋斗精神——传承延安精神与特区精神，践行自力更生、艰苦奋斗，永葆“闯”的精神、“创”的劲头、“干”的作风。<br>四是统筹发展安全——面向百年变局，既登高望远又脚踏实地，把一个个“不可能”变为“一定能”，不断续写“两大奇迹”新篇章。<br>通过系统施策、久久为功，推动各项工作落地见效。<br>可迁移金句：黄土坡上长出幸福果，小渔村变身现代化大都市，我们把一个又一个“只有我们中国共产党人实现了”的奇迹写在大地上</span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 公文写作题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">假如你是相关单位工作人员，请根据给定资料，撰写一份《关于从红苹果到红树林的倡议书》（要求：格式规范、内容完整，不超过400字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text"><span style="display:block;text-align:center;font-weight:bold;font-size:1.1em;margin-bottom:14px;">关于从红苹果到红树林的倡议书</span><span style="display:block;margin-bottom:8px;">各相关单位（或广大市民朋友）：</span><span style="display:block;text-indent:2em;margin-bottom:6px;">为扎实推进从红苹果到红树林，现就有关事项告知如下：</span><span style="display:block;text-indent:2em;margin-bottom:6px;">一、以绿富同兴拓宽生态价值转化路径，让绿水青山成为金山银山。</span><span style="display:block;text-indent:2em;margin-bottom:6px;">二、坚持从实际出发、按规律办事，在差异化发展中放大比较优势。</span><span style="display:block;text-indent:2em;margin-bottom:6px;">三、赓续一脉相承的伟大精神，以奋斗之姿把“不可能”变为“一定能”。</span><span style="display:block;text-indent:2em;margin-bottom:6px;">请各单位高度重视、抓好落实，共同推动工作取得实效。</span><span style="display:block;text-align:right;margin-top:18px;">XX单位<br>2026年X月X日</span><span style="display:block;margin-top:14px;color:#5b6b7a;font-size:.92em;">可迁移金句：黄土坡上长出幸福果，小渔村变身现代化大都市，我们把一个又一个“只有我们中国共产党人实现了”的奇迹写在大地上</span></span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 大作文论证题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">请结合给定资料，以「从红苹果到红树林」为主题，写一篇议论文。（要求：观点鲜明，论据充实，1000字左右）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">标题：从红苹果到红树林<br><br>时代之问，呼唤破题之策。从红苹果到红树林，是发展所需，也是民心所向。可从三个维度展开：以绿富同兴拓宽生态价值转化路径，让绿水青山成为金山银山、坚持从实际出发、按规律办事，在差异化发展中放大比较优势、赓续一脉相承的伟大精神，以奋斗之姿把“不可能”变为“一定能”。<br><br>分论点一：以绿富同兴拓宽生态价值转化路径，让绿水青山成为金山银山。方向对了，路再远也能抵达。黄土坡上长出幸福果，小渔村变身现代化大都市，我们把一个又一个“只有我们中国共产党人实现了”的奇迹写在大地上。<br><br>分论点二：坚持从实际出发、按规律办事，在差异化发展中放大比较优势。方法对了，事再难也能办成。“绿水青山就是金山银山”。<br><br>分论点三：赓续一脉相承的伟大精神，以奋斗之姿把“不可能”变为“一定能”。行百里者半九十。“要拓宽绿水青山转化金山银山的路径。”“把生态优势转化为发展优势，使绿水青山产生巨大效益”。保持定力、持续用力，方能把蓝图变为现实。<br><br>行而不辍，未来可期。从红苹果到红树林是一场接力跑，每一棒都要跑出好成绩。让我们干在实处、走在前列，交出无愧于时代的答卷。</span></div>
+      </div>
+
+    <div class="footer">📌 本文精读由人民日报评论原文整理，仅供申论备考积累使用 · 2027-01-01</div>
+  </div>
+</div>
+
+<script>
+(function(){
+  function bindFx(){
+    var btns = document.querySelectorAll('.fx-toggle');
+    for(var i=0;i<btns.length;i++){
+      var btn = btns[i];
+      if(btn.getAttribute('data-fxbound')) continue;
+      btn.setAttribute('data-fxbound','1');
+      btn.addEventListener('click', function(){
+        var ans = this.nextElementSibling;
+        if(ans && ans.className && ans.className.indexOf('fx-answer')>-1){
+          var on = ans.classList.toggle('show');
+          this.textContent = on ? '🙈 收起参考答案' : '👀 显示参考答案（先自己写一遍）';
+        }
+      });
+    }
+  }
+  if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', bindFx); }
+  else { bindFx(); }
+})();
+</script>
+
+</body>
+</html>
