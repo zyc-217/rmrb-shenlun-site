@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>人民日报评论精读 | 在开放共享中强信心</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: #f5f6f7;
+    color: #333;
+    line-height: 1.8;
+    padding: 10px;
+  }
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    overflow: hidden;
+  }
+  .header {
+    background: linear-gradient(135deg, #c41e3a 0%, #8b0000 100%);
+    color: #fff;
+    padding: 20px 24px;
+    text-align: center;
+  }
+  .header .tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    margin-bottom: 10px;
+  }
+  .header h1 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    line-height: 1.45;
+  }
+  .header .meta {
+    font-size: 13px;
+    opacity: 0.9;
+    margin-top: 6px;
+  }
+  .content {
+    padding: 18px 22px;
+  }
+  .section-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #c41e3a;
+    margin: 18px 0 9px 0;
+    padding-left: 12px;
+    border-left: 4px solid #c41e3a;
+  }
+  .article-body {
+    font-size: 14.5px;
+    line-height: 1.78;
+    text-align: justify;
+  }
+  .article-body p {
+    margin-bottom: 9px;
+    text-indent: 2em;
+  }
+  /* 总论点 */
+  .thesis {
+    background: #fff5f5;
+    border: 1px solid #ffcdd2;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 11px 0;
+    font-weight: 700;
+    color: #8b0000;
+    text-indent: 0 !important;
+  }
+  /* 分论点 */
+  .sub-thesis {
+    background: #f0f7ff;
+    border-left: 4px solid #1976d2;
+    padding: 11px 15px;
+    margin: 11px 0;
+    font-weight: 700;
+    color: #0d47a1;
+    text-indent: 0 !important;
+  }
+  /* 亮点标注 */
+  .highlight-gold {
+    background: linear-gradient(transparent 60%, #ffe082 60%);
+    font-weight: 600;
+  }
+  .highlight-blue {
+    background: linear-gradient(transparent 60%, #90caf9 60%);
+    color: #1565c0;
+    font-weight: 600;
+  }
+  .highlight-green {
+    background: linear-gradient(transparent 60%, #a5d6a7 60%);
+    color: #2e7d32;
+    font-weight: 600;
+  }
+  .highlight-purple {
+    background: linear-gradient(transparent 60%, #ce93d8 60%);
+    color: #6a1b9a;
+    font-weight: 600;
+  }
+  /* 分析模块 */
+  .analysis-box {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 12px;
+  }
+  .analysis-box h3 {
+    font-size: 15px;
+    color: #333;
+    margin-bottom: 10px;
+  }
+  .analysis-item {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 8px;
+    align-items: flex-start;
+  }
+  .analysis-item .label {
+    background: #c41e3a;
+    color: #fff;
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+    margin-top: 3px;
+  }
+  .analysis-item .label.blue { background: #1976d2; }
+  .analysis-item .text {
+    flex: 1;
+    font-size: 13.5px;
+    color: #555;
+    line-height: 1.72;
+  }
+  /* 考点标签 */
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0;
+  }
+  .tag-item {
+    background: #e8f5e9;
+    color: #2e7d32;
+    font-size: 13px;
+    padding: 4px 12px;
+    border-radius: 16px;
+    border: 1px solid #a5d6a7;
+  }
+  /* 图例 */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 10px 0;
+    padding: 11px;
+    background: #fafafa;
+    border-radius: 8px;
+    font-size: 13px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .legend-color {
+    width: 24px;
+    height: 12px;
+    border-radius: 2px;
+  }
+  .gold { background: #ffe082; }
+  .blue { background: #90caf9; }
+  .green { background: #a5d6a7; }
+  .purple { background: #ce93d8; }
+  .legend-box { background: #fff5f5; border: 1px solid #ffcdd2; }
+  .legend-sub { background: #f0f7ff; border-left: 3px solid #1976d2; }
+  /* 素材卡片 */
+  .material-card {
+    background: #fff8e1;
+    border: 1px solid #ffcc80;
+    border-radius: 8px;
+    padding: 11px 15px;
+    margin: 8px 0;
+  }
+  .material-card .tag-shenlun {
+    display: inline-block;
+    background: #ff9800;
+    color: #fff;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+  .material-card p {
+    font-size: 14.5px;
+    color: #5d4037;
+    margin: 0;
+    text-indent: 0 !important;
+    line-height: 1.72;
+  }
+  /* 写作迁移 */
+  .migration-card {
+    background: #e3f2fd;
+    border-left: 4px solid #1976d2;
+    border-radius: 8px;
+    padding: 11px 15px;
+    margin: 8px 0;
+  }
+  .migration-card .tag-mig {
+    display: inline-block;
+    background: #1976d2;
+    color: #fff;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+  .migration-card p {
+    font-size: 13.5px;
+    color: #0d47a1;
+    margin: 0;
+    text-indent: 0 !important;
+    line-height: 1.72;
+  }
+  .footer {
+    text-align: center;
+    padding: 14px;
+    font-size: 12px;
+    color: #999;
+    border-top: 1px solid #eee;
+  }
+  .speaker { color: #8b0000; font-weight: 600; }
+  .byline { text-align: right; font-size: 13px; color: #888; text-indent: 0 !important; margin-top: 4px; }
+
+  /* 真题自测：答案隐藏 + 展开按钮 */
+  .fx-toggle{display:inline-block;margin:10px 0 4px;padding:7px 15px;background:#c41e3a;color:#fff;border:none;border-radius:9px;font-size:13px;cursor:pointer;}
+  .fx-toggle:hover{background:#a01830;}
+  .fx-answer{display:none;}
+  .fx-answer.show{display:block;}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="tag">📰 人民日报评论精读</div>
+    <h1>在开放共享中强信心</h1>
+    <div class="meta">人民日报·人民时评 | 高水平对外开放·开放共享·系统观念·确定性 | 2026年12月30日 | 第05版</div>
+    <div class="meta" style="margin-top:4px;">主题：高水平对外开放／海南自贸港／互利共赢／区域协同／利益共享／制度创新／全国统一大市场</div>
+  </div>
+
+  <div class="content">
+    <!-- ①申论考点标签 -->
+    <div class="section-title">① 申论考点标签</div>
+    <div class="tag-list">
+      <span class="tag-item">高水平对外开放</span>
+      <span class="tag-item">开放共享</span>
+      <span class="tag-item">互利共赢</span>
+      <span class="tag-item">海南自由贸易港</span>
+      <span class="tag-item">封关运作</span>
+      <span class="tag-item">西部陆海新通道</span>
+      <span class="tag-item">平陆运河</span>
+      <span class="tag-item">江海联运</span>
+      <span class="tag-item">港产融合</span>
+      <span class="tag-item">区域合作共同体</span>
+      <span class="tag-item">系统观念</span>
+      <span class="tag-item">统筹协调</span>
+      <span class="tag-item">利益共享机制</span>
+      <span class="tag-item">普惠共赢</span>
+      <span class="tag-item">全国统一大市场</span>
+      <span class="tag-item">共享的市场</span>
+      <span class="tag-item">制度创新</span>
+      <span class="tag-item">零关税</span>
+      <span class="tag-item">特许准入</span>
+      <span class="tag-item">真实世界数据试点</span>
+      <span class="tag-item">营商环境</span>
+      <span class="tag-item">经营主体信心</span>
+      <span class="tag-item">确定性</span>
+      <span class="tag-item">以人民为中心</span>
+      <span class="tag-item">以天下之利为利</span>
+      <span class="tag-item">美美与共</span>
+      <span class="tag-item">新发展为世界提供新机遇</span>
+      <span class="tag-item">自主开放</span>
+      <span class="tag-item">合作共赢</span>
+      <span class="tag-item">高质量发展</span>
+      <span class="tag-item">中国式现代化</span>
+    </div>
+    <div class="analysis-box" style="margin-top:10px;">
+      <h3>🎯 高频命题角度提示</h3>
+        <div class="analysis-item"><span class="label">议论文</span><span class="text">适配“<b>高水平对外开放／开放共享／系统观念／信心与确定性</b>”等主题；本文以“海南自贸港建设和平陆运河有啥关系”设问破题，用“开放不是‘独角戏’，而是互利共赢的‘大合唱’”立论，依次以产业协同、系统统筹、口碑制度三层展开，末以“变乱交织世界中难能可贵的信心和确定性”收束，是写“开放合作与共享发展”的时评范本。</span></div>
+        <div class="analysis-item"><span class="label blue">综合分析题</span><span class="text">可谈对“开放不是‘独角戏’，而是互利共赢的‘大合唱’”的理解——表层是平陆运河通航后海南与广西携手打造江海联运、港产融合的区域合作共同体，中层是“总部—制造—出海”产业链协作、发布会走出海南岛共享红利与制度创新吸引企业投下“信心票”，深层是坚持系统观念、完善利益共享机制、以人民之心为心以天下之利为利，本质是以高水平自主开放塑造合作共赢新格局，为变乱交织的世界注入确定性。</span></div>
+        <div class="analysis-item"><span class="label blue">归纳概括题</span><span class="text">可概括海南自贸港推进开放共享的做法成效：一是深化区域协同与产业联动，平陆运河通航后“南宁—洋浦”江海直达最快2天，儋州、南宁、钦州签署协议打造区域合作共同体，海口广东海南先进制造业合作产业园累计引进企业1069家、落地项目65个，形成“总部—制造—出海”产业链；二是强化系统观念与红利共享，“高标准建设海南自由贸易港”新闻发布会多次赴重庆、长春、西安等地，完善利益共享机制，以普惠共赢拓展开放合作空间；三是以制度创新厚植开放口碑，截至2026年11月30日新增企业、新增外资企业同比分别增长46.4%、22.3%，“零关税”综合享惠货值386.4亿元、同比增长34.2%，洋浦Omterra燃机总装基地厂房封顶，博鳌乐城特许准入与真实世界数据试点加快前沿医疗方案惠及群众。</span></div>
+        <div class="analysis-item"><span class="label blue">对策题</span><span class="text"><b>深化区域产业协同——立足“平陆运河+西部陆海新通道+海南自贸港”政策红利，推动江海联运、港产融合，构建“总部—制造—出海”跨区域产业链</b>／<b>强化系统统筹协调——不搞单兵突进，完善利益共享机制，让其他地区的产业、科技、市场、人才优势共同参与自贸港建设</b>／<b>以制度创新增信——持续完善开放政策制度体系，推进特许准入、真实世界数据试点等制度创新，吸引经营主体用真金白银投下“信心票”</b>／<b>厚植共享底色——既当好“超级卖家”也当好“超级买家”，建好全国统一大市场、打造共享的市场，以普惠共赢拓展合作空间</b>。</span></div>
+        <div class="analysis-item"><span class="label blue">公文写作</span><span class="text">（倡议书／工作建议）可作“深化开放共享、以合作共赢坚定发展信心”主题交流发言或工作建议，号召各地强化系统观念、完善利益共享机制、优化开放制度供给，共同把共享的市场转化为难能可贵的信心和确定性。</span></div>
+    </div>
+
+    <!-- ②文章结构拆解 -->
+    <div class="section-title">② 文章结构拆解</div>
+    <div class="analysis-box">
+      <h3>🧩 文章骨架（总—分三：产业协同／系统统筹／口碑制度—总）</h3>
+        <div class="analysis-item"><span class="label">设问破题</span><span class="text">以“海南自贸港建设和平陆运河有啥关系”发问，给出平陆运河通航后“南宁—洋浦”江海直达最快仅需2天、儋州南宁钦州三地签约共建区域合作共同体的现实作答，并以“河奔向海、海拥抱河”引出开放不是“独角戏”而是“大合唱”（第1—3段）。</span></div>
+        <div class="analysis-item"><span class="label">成绩印证与价值立论</span><span class="text">以截至2026年11月30日新增企业增长46.4%、新增外资企业增长22.3%、“零关税”享惠货值386.4亿元等数据证明“封关不是‘封岛’”；从进博会、广交会、服贸会“会展矩阵”与“入世”25年服务贸易增长13倍多，点出“中国发展追求的从来不是独善其身，而是美美与共”；援引习近平总书记关于高标准建设海南自由贸易港的重要论述，指出自贸港建设能对全国产生带动辐射效应（第4—6段）。</span></div>
+        <div class="analysis-item"><span class="label blue">分论一</span><span class="text"><b>以产业协同共享开放红利，让各地同心同向、携手发力。</b>（第7—8段：一个产业园——广东海南先进制造业合作产业园累计引进企业1069家、落地项目65个，“总部—制造—出海”产业链顺畅运转；一场发布会——多次走出海南岛来到重庆、长春、西安，其他地区产业、科技、市场、人才优势同样不可或缺）。</span></div>
+        <div class="analysis-item"><span class="label blue">分论二</span><span class="text"><b>强化系统观念与统筹协调，以普惠共赢拓展开放合作空间。</b>（第9段：“不谋全局者，不足谋一域”，高水平对外开放是系统工程，不能单兵突进，越向纵深推进越要强化系统观念、统筹协调，完善利益共享机制）。</span></div>
+        <div class="analysis-item"><span class="label blue">分论三</span><span class="text"><b>以制度创新厚植开放口碑，让经营主体与各国人民共享发展成果。</b>（第10—15段：“衡量开放发展水平，口碑是一把重要标尺”；洋浦Omterra项目封顶、企业投下“信心票”，博鳌乐城特许准入与真实世界数据试点；“以人民之心为心、以天下之利为利，二者内在统一”）。</span></div>
+        <div class="analysis-item"><span class="label blue">政策收束</span><span class="text">援引中央经济工作会议“推进百年变局下高水平对外开放”部署，强调扩大高水平自主开放、塑造自主推动安全韧性合作共赢的对外开放新格局；以擦亮开放名片、当好“超级卖家”也当好“超级买家”、建好全国统一大市场收束，点明转化为“变乱交织世界中难能可贵的信心和确定性”（第16—17段）。</span></div>
+        <div class="analysis-item"><span class="label blue">写作技法</span><span class="text">全文“设问破题—数据印证—总书记论述定向—‘一个产业园／一场发布会’具象展开—系统观念升华—口碑制度佐证—中央部署收束”，三个分论点分别回答红利如何共建、全局如何统筹、信心从何而来，由具体到一般再到价值，适合迁移到“开放合作／区域协同／营商环境／共享发展”类写作。</span></div>
+    </div>
+
+    <!-- ③原文精读 -->
+    <div class="section-title">③ 原文精读</div>
+    <div class="legend">
+      <div class="legend-item"><span class="legend-color legend-box"></span>总论点色块</div>
+      <div class="legend-item"><span class="legend-color legend-sub"></span>分论点色块</div>
+      <div class="legend-item"><span class="legend-color gold"></span>金色=金句/名言</div>
+      <div class="legend-item"><span class="legend-color blue"></span>蓝色=规范表述/政策术语</div>
+      <div class="legend-item"><span class="legend-color green"></span>绿色=数据/事实论据</div>
+      <div class="legend-item"><span class="legend-color purple"></span>紫色=辩证关系/哲理</div>
+    </div>
+
+    <div class="article-body">
+      <div class="thesis">【总论点】<span class="highlight-gold">开放不是“独角戏”，而是互利共赢的“大合唱”。</span><span class="highlight-blue">持续擦亮开放名片、厚植共享底色</span>，<span class="highlight-gold">在开放共享中强信心</span>，<span class="highlight-purple">把共享的市场转化为变乱交织世界中难能可贵的信心和确定性。</span></div>
+
+      <p><span class="highlight-purple">海南自贸港建设和平陆运河有啥关系？</span></p>
+
+      <p><span class="highlight-green">平陆运河通航后，“南宁—洋浦”江海直达航线货轮到达海南洋浦最快仅需2天。</span>前不久，海南儋州、广西南宁、广西钦州签署协议，立足<span class="highlight-blue">“平陆运河+西部陆海新通道+海南自贸港”政策红利</span>，<span class="highlight-green">携手打造江海联运、港产融合的区域合作共同体。</span></p>
+
+      <p><span class="highlight-purple">河奔向海、海拥抱河</span>，<span class="highlight-gold">生动写照开放不是“独角戏”，而是互利共赢的“大合唱”。</span></p>
+
+      <p><span class="highlight-green">截至2026年11月30日，新增企业、新增外资企业同比分别增长46.4%、22.3%，“零关税”综合享惠货值为386.4亿元、同比增长34.2%……</span>在全球性挑战层出不穷的背景下，<span class="highlight-blue">海南自贸港封关运作</span>以来交出亮眼成绩单，有力证明<span class="highlight-gold">“封关不是‘封岛’”</span>，传递出<span class="highlight-gold">“中国开放的大门只会越开越大”</span>的鲜明信号。</p>
+
+      <p>建设海南自由贸易港，是<span class="highlight-blue">高水平对外开放</span>的重要举措，也是<span class="highlight-blue">以中国新发展为世界提供新机遇</span>的生动实践。从海南自贸港建设为跨国企业带来实打实的红利，到<span class="highlight-green">进博会、广交会、服贸会等形成“会展矩阵”</span>，再到<span class="highlight-green">“入世”25年我国服务贸易增长13倍多</span>，<span class="highlight-gold">中国发展追求的从来不是独善其身，而是美美与共。</span></p>
+
+      <p><span class="highlight-gold">习近平总书记指出：“高标准建设海南自由贸易港，主要目的是促进海南高质量发展，助力全国构建新发展格局。”</span><span class="highlight-purple">自贸港建设不是一地一岛之事，也不只是海南的发展机遇，能对全国各地发展产生带动作用和辐射效应。</span></p>
+
+      <div class="sub-thesis">【分论点一】以产业协同共享开放红利，让各地同心同向、携手发力。</div>
+
+      <p>一个产业园，展现同心同向、携手发力。<span class="highlight-green">位于海口的广东海南先进制造业合作产业园自2024年1月揭牌以来，累计引进企业1069家、落地项目65个。</span><span class="highlight-purple">研发、品牌、市场渠道扎根广东，加工制造、政策供给、出海平台落在海南</span>，一条<span class="highlight-blue">“总部—制造—出海”的产业链</span>顺畅运转。从湾区到海南，跨越海峡的协作结出丰硕果实。</p>
+
+      <p>一场发布会，照见共谋发展、共享机遇。<span class="highlight-green">“高标准建设海南自由贸易港”新闻发布会多次走出海南岛，来到重庆、长春、西安等地</span>，<span class="highlight-purple">目的并非简单的招商推介。</span><span class="highlight-blue">自贸港建设红利共享</span>，<span class="highlight-purple">其他地区的产业、科技、市场、人才优势，同样是自贸港建设不可或缺的支撑。</span></p>
+
+      <div class="sub-thesis">【分论点二】强化系统观念与统筹协调，以普惠共赢拓展开放合作空间。</div>
+
+      <p><span class="highlight-gold">不谋全局者，不足谋一域。</span><span class="highlight-blue">高水平对外开放是一个涉及面广、影响力大的系统工程</span>，<span class="highlight-purple">不能只靠某个领域、某个地方、某个方向单兵突进，而需各个领域、各级各方共同参与、协同共进。</span>开放越是向纵深推进，越要<span class="highlight-blue">强化系统观念、统筹协调</span>，越要<span class="highlight-blue">完善利益共享机制</span>，<span class="highlight-blue">以普惠共赢拓展开放合作空间</span>。</p>
+
+      <div class="sub-thesis">【分论点三】以制度创新厚植开放口碑，让经营主体与各国人民共享发展成果。</div>
+
+      <p><span class="highlight-gold">衡量开放发展水平，口碑是一把重要标尺。</span></p>
+
+      <p><span class="highlight-green">在洋浦，Omterra（原西门子能源）的燃机总装基地及服务中心项目钢结构厂房已经封顶。</span><span class="highlight-blue">持续完善的开放政策制度体系</span>，吸引越来越多海内外企业<span class="highlight-gold">用真金白银为自贸港投下“信心票”。</span></p>
+
+      <p><span class="highlight-green">在博鳌乐城国际医疗旅游先行区</span>，<span class="highlight-blue">特许准入与真实世界数据试点等制度创新红利</span>让许多前沿医疗方案更快惠及千家万户。</p>
+
+      <p><span class="highlight-gold">以人民之心为心、以天下之利为利，二者内在统一。</span><span class="highlight-purple">让更多国家、民众、经营主体共享开放发展成果，正是推动高水平对外开放向更高标准、更高层次迈进的题中应有之义。</span></p>
+
+      <p><span class="highlight-blue">中央经济工作会议</span>围绕<span class="highlight-blue">“推进百年变局下高水平对外开放”</span>作出重大部署，强调<span class="highlight-blue">“要高举开放合作旗帜，扩大高水平自主开放，努力塑造自主推动、安全韧性、合作共赢的对外开放新格局”</span>，充分彰显了坚定不移推进高水平对外开放的决心和定力。</p>
+
+      <p><span class="highlight-purple">持续擦亮开放名片、厚植共享底色</span>，<span class="highlight-blue">扎实推进海南自贸港建设，优化自贸试验区布局范围</span>，<span class="highlight-blue">既当好“超级卖家”也当好“超级买家”</span>，<span class="highlight-blue">下大气力建好全国统一大市场、打造共享的市场</span>，所有这些，<span class="highlight-gold">都将转化为变乱交织世界中难能可贵的信心和确定性。</span></p>
+
+      <p class="byline">（人民日报2026年12月30日 第05版 · 人民时评）</p>
+    </div>
+
+    <!-- ④申论金句素材 -->
+    <div class="section-title">④ 申论金句素材</div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·总论点</span>
+      <p><b>开放不是“独角戏”，而是互利共赢的“大合唱”。</b>——写‘高水平对外开放／合作共赢’的总括判断，适合作开头点题或综合分析立意。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·开放立场</span>
+      <p><b>“封关不是‘封岛’”、“中国开放的大门只会越开越大”。</b>——写‘扩大开放／坚定信心’的鲜明表态，适合作政策依据。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·价值追求</span>
+      <p><b>中国发展追求的从来不是独善其身，而是美美与共。</b>——写‘人类命运共同体／共享发展’的价值判断，适合作分论点总起或结尾升华。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·全局观</span>
+      <p><b>不谋全局者，不足谋一域。</b>——写‘系统观念／统筹协调’的经典古语，适合作段首总起。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·机制路径</span>
+      <p><b>开放越是向纵深推进，越要强化系统观念、统筹协调，越要完善利益共享机制，以普惠共赢拓展开放合作空间。</b>——写‘利益共享／区域协同’的规范表述，适合作对策段依据。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·口碑标尺</span>
+      <p><b>衡量开放发展水平，口碑是一把重要标尺。</b>——写‘营商环境／经营主体获得感’的凝练句，适合作分论点标题。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·信心表达</span>
+      <p><b>持续完善的开放政策制度体系，吸引越来越多海内外企业用真金白银为自贸港投下“信心票”。</b>——写‘制度型开放／稳定预期’的形象表达，适合作论证句。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·价值统一</span>
+      <p><b>以人民之心为心、以天下之利为利，二者内在统一。</b>——写‘以人民为中心／互利共赢’的哲理句，适合作升华段破题。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·收束</span>
+      <p><b>既当好“超级卖家”也当好“超级买家”，下大气力建好全国统一大市场、打造共享的市场，所有这些，都将转化为变乱交织世界中难能可贵的信心和确定性。</b>——写‘开放共享／确定性’的终篇句，适合作结尾回扣。</p>
+    </div>
+
+    <!-- ⑤写作迁移应用 -->
+    <div class="section-title">⑤ 写作迁移应用</div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移一·结构</span>
+      <p>学“设问破题—数据印证—总书记论述定向—‘一个产业园／一场发布会’具象展开—系统观念升华—口碑制度佐证—中央部署收束”的论证链，适用于‘开放合作／区域协同／共享发展／优化营商环境’类作文。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移二·分论点</span>
+      <p>套用“产业协同共享红利—系统统筹拓展空间—制度创新厚植口碑”的递进三段，分别回答红利怎么共建、全局怎么统筹、信心从何而来，均为规范判断句，可直接迁移到‘高水平开放／统一大市场／高质量发展’主题。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移三·辩证</span>
+      <p>学“不是‘独角戏’而是‘大合唱’”“不是一地一岛之事”“不是独善其身，而是美美与共”“既当好‘超级卖家’也当好‘超级买家’”的对照笔法，在局部与全局、自身与他人、引进来与走出去之间拿捏分寸，适合综合分析题辩证段。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移四·论证</span>
+      <p>学“硬数据＋微案例＋权威部署”的组合论证：46.4%、22.3%、386.4亿元、1069家、65个、13倍多构成硬支撑，产业园与发布会、洋浦与博鳌乐城串起多点印证，总书记论述与中央经济工作会议部署定向定调。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移五·金句迁移</span>
+      <p>“开放不是‘独角戏’，而是互利共赢的‘大合唱’”可作开头点题；“不谋全局者，不足谋一域”可作系统统筹段总起；“以人民之心为心、以天下之利为利，二者内在统一”可作结尾升华。</p>
+    </div>
+
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 归纳概括题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">给定资料介绍了「在开放共享中强信心」的相关实践。请概括其在工作中的主要做法与成效。（要求：全面、准确、有条理，不超过250字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">一是以产业协同共享开放红利，让各地同心同向、携手发力。<br>二是强化系统观念与统筹协调，以普惠共赢拓展开放合作空间。<br>三是以制度创新厚植开放口碑，让经营主体与各国人民共享发展成果。</span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 综合分析题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">给定资料中强调「开放不是“独角戏”，而是互利共赢的“大合唱”。持续擦亮开放名片、厚植共享底色，在开放共享中强信心，把共享的市场转化为变乱交织世界中难能可贵的信心和确定性。」。请谈谈你对这一观点的理解。（要求：观点明确，分析透彻，不超过300字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">一是以产业协同共享开放红利，让各地同心同向、携手发力。<br>二是强化系统观念与统筹协调，以普惠共赢拓展开放合作空间。<br>三是以制度创新厚植开放口碑，让经营主体与各国人民共享发展成果。<br>综上，唯有统筹兼顾、系统施策，方能行稳致远。<br>可迁移金句：开放不是“独角戏”，而是互利共赢的“大合唱”</span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 对策建议题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">针对「在开放共享中强信心」推进中的难点，请提出切实可行的解决措施。（要求：对策具体、条理清晰，不超过300字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">一是深化区域产业协同——立足“平陆运河+西部陆海新通道+海南自贸港”政策红利，推动江海联运、港产融合，构建“总部—制造—出海”跨区域产业链。<br>二是强化系统统筹协调——不搞单兵突进，完善利益共享机制，让其他地区的产业、科技、市场、人才优势共同参与自贸港建设。<br>三是以制度创新增信——持续完善开放政策制度体系，推进特许准入、真实世界数据试点等制度创新，吸引经营主体用真金白银投下“信心票”。<br>四是厚植共享底色——既当好“超级卖家”也当好“超级买家”，建好全国统一大市场、打造共享的市场，以普惠共赢拓展合作空间。<br>通过系统施策、久久为功，推动各项工作落地见效。<br>可迁移金句：开放不是“独角戏”，而是互利共赢的“大合唱”</span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 大作文论证题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">请结合给定资料，以「在开放共享中强信心」为主题，写一篇议论文。（要求：观点鲜明，论据充实，1000字左右）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">标题：在开放共享中强信心<br><br>时代之问，呼唤破题之策。在开放共享中强信心，是发展所需，也是民心所向。可从三个维度展开：以产业协同共享开放红利，让各地同心同向、携手发力、强化系统观念与统筹协调，以普惠共赢拓展开放合作空间、以制度创新厚植开放口碑，让经营主体与各国人民共享发展成果。<br><br>分论点一：以产业协同共享开放红利，让各地同心同向、携手发力。方向对了，路再远也能抵达。开放不是“独角戏”，而是互利共赢的“大合唱”。<br><br>分论点二：强化系统观念与统筹协调，以普惠共赢拓展开放合作空间。方法对了，事再难也能办成。“封关不是‘封岛’”、“中国开放的大门只会越开越大”。<br><br>分论点三：以制度创新厚植开放口碑，让经营主体与各国人民共享发展成果。行百里者半九十。中国发展追求的从来不是独善其身，而是美美与共。保持定力、持续用力，方能把蓝图变为现实。<br><br>行而不辍，未来可期。在开放共享中强信心是一场接力跑，每一棒都要跑出好成绩。让我们干在实处、走在前列，交出无愧于时代的答卷。</span></div>
+      </div>
+
+    <div class="footer">📌 本文精读由人民日报评论原文整理，仅供申论备考积累使用 · 2027-01-02</div>
+  </div>
+</div>
+
+<script>
+(function(){
+  function bindFx(){
+    var btns = document.querySelectorAll('.fx-toggle');
+    for(var i=0;i<btns.length;i++){
+      var btn = btns[i];
+      if(btn.getAttribute('data-fxbound')) continue;
+      btn.setAttribute('data-fxbound','1');
+      btn.addEventListener('click', function(){
+        var ans = this.nextElementSibling;
+        if(ans && ans.className && ans.className.indexOf('fx-answer')>-1){
+          var on = ans.classList.toggle('show');
+          this.textContent = on ? '🙈 收起参考答案' : '👀 显示参考答案（先自己写一遍）';
+        }
+      });
+    }
+  }
+  if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', bindFx); }
+  else { bindFx(); }
+})();
+</script>
+
+</body>
+</html>

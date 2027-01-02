@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>人民日报评论精读 | “最严禁令”面前，何以不慌张</title>
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: #f5f6f7;
+    color: #333;
+    line-height: 1.8;
+    padding: 10px;
+  }
+  .container {
+    max-width: 800px;
+    margin: 0 auto;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.08);
+    overflow: hidden;
+  }
+  .header {
+    background: linear-gradient(135deg, #c41e3a 0%, #8b0000 100%);
+    color: #fff;
+    padding: 20px 24px;
+    text-align: center;
+  }
+  .header .tag {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    padding: 4px 14px;
+    border-radius: 20px;
+    font-size: 13px;
+    margin-bottom: 10px;
+  }
+  .header h1 {
+    font-size: 22px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    line-height: 1.45;
+  }
+  .header .meta {
+    font-size: 13px;
+    opacity: 0.9;
+    margin-top: 6px;
+  }
+  .content {
+    padding: 18px 22px;
+  }
+  .section-title {
+    font-size: 17px;
+    font-weight: 700;
+    color: #c41e3a;
+    margin: 18px 0 9px 0;
+    padding-left: 12px;
+    border-left: 4px solid #c41e3a;
+  }
+  .article-body {
+    font-size: 14.5px;
+    line-height: 1.78;
+    text-align: justify;
+  }
+  .article-body p {
+    margin-bottom: 9px;
+    text-indent: 2em;
+  }
+  /* 总论点 */
+  .thesis {
+    background: #fff5f5;
+    border: 1px solid #ffcdd2;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 11px 0;
+    font-weight: 700;
+    color: #8b0000;
+    text-indent: 0 !important;
+  }
+  /* 分论点 */
+  .sub-thesis {
+    background: #f0f7ff;
+    border-left: 4px solid #1976d2;
+    padding: 11px 15px;
+    margin: 11px 0;
+    font-weight: 700;
+    color: #0d47a1;
+    text-indent: 0 !important;
+  }
+  /* 亮点标注 */
+  .highlight-gold {
+    background: linear-gradient(transparent 60%, #ffe082 60%);
+    font-weight: 600;
+  }
+  .highlight-blue {
+    background: linear-gradient(transparent 60%, #90caf9 60%);
+    color: #1565c0;
+    font-weight: 600;
+  }
+  .highlight-green {
+    background: linear-gradient(transparent 60%, #a5d6a7 60%);
+    color: #2e7d32;
+    font-weight: 600;
+  }
+  .highlight-purple {
+    background: linear-gradient(transparent 60%, #ce93d8 60%);
+    color: #6a1b9a;
+    font-weight: 600;
+  }
+  /* 分析模块 */
+  .analysis-box {
+    background: #f8f9fa;
+    border-radius: 10px;
+    padding: 15px;
+    margin-top: 12px;
+  }
+  .analysis-box h3 {
+    font-size: 15px;
+    color: #333;
+    margin-bottom: 10px;
+  }
+  .analysis-item {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 8px;
+    align-items: flex-start;
+  }
+  .analysis-item .label {
+    background: #c41e3a;
+    color: #fff;
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    white-space: nowrap;
+    margin-top: 3px;
+  }
+  .analysis-item .label.blue { background: #1976d2; }
+  .analysis-item .text {
+    flex: 1;
+    font-size: 13.5px;
+    color: #555;
+    line-height: 1.72;
+  }
+  /* 考点标签 */
+  .tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin: 10px 0;
+  }
+  .tag-item {
+    background: #e8f5e9;
+    color: #2e7d32;
+    font-size: 13px;
+    padding: 4px 12px;
+    border-radius: 16px;
+    border: 1px solid #a5d6a7;
+  }
+  /* 图例 */
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin: 10px 0;
+    padding: 11px;
+    background: #fafafa;
+    border-radius: 8px;
+    font-size: 13px;
+  }
+  .legend-item {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .legend-color {
+    width: 24px;
+    height: 12px;
+    border-radius: 2px;
+  }
+  .gold { background: #ffe082; }
+  .blue { background: #90caf9; }
+  .green { background: #a5d6a7; }
+  .purple { background: #ce93d8; }
+  .legend-box { background: #fff5f5; border: 1px solid #ffcdd2; }
+  .legend-sub { background: #f0f7ff; border-left: 3px solid #1976d2; }
+  /* 素材卡片 */
+  .material-card {
+    background: #fff8e1;
+    border: 1px solid #ffcc80;
+    border-radius: 8px;
+    padding: 11px 15px;
+    margin: 8px 0;
+  }
+  .material-card .tag-shenlun {
+    display: inline-block;
+    background: #ff9800;
+    color: #fff;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+  .material-card p {
+    font-size: 14.5px;
+    color: #5d4037;
+    margin: 0;
+    text-indent: 0 !important;
+    line-height: 1.72;
+  }
+  /* 写作迁移 */
+  .migration-card {
+    background: #e3f2fd;
+    border-left: 4px solid #1976d2;
+    border-radius: 8px;
+    padding: 11px 15px;
+    margin: 8px 0;
+  }
+  .migration-card .tag-mig {
+    display: inline-block;
+    background: #1976d2;
+    color: #fff;
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 6px;
+  }
+  .migration-card p {
+    font-size: 13.5px;
+    color: #0d47a1;
+    margin: 0;
+    text-indent: 0 !important;
+    line-height: 1.72;
+  }
+  .footer {
+    text-align: center;
+    padding: 14px;
+    font-size: 12px;
+    color: #999;
+    border-top: 1px solid #eee;
+  }
+  .speaker { color: #8b0000; font-weight: 600; }
+  .byline { text-align: right; font-size: 13px; color: #888; text-indent: 0 !important; margin-top: 4px; }
+
+  /* 真题自测：答案隐藏 + 展开按钮 */
+  .fx-toggle{display:inline-block;margin:10px 0 4px;padding:7px 15px;background:#c41e3a;color:#fff;border:none;border-radius:9px;font-size:13px;cursor:pointer;}
+  .fx-toggle:hover{background:#a01830;}
+  .fx-answer{display:none;}
+  .fx-answer.show{display:block;}
+</style>
+</head>
+<body>
+<div class="container">
+  <div class="header">
+    <div class="tag">📰 人民日报评论精读</div>
+    <h1>“最严禁令”面前，何以不慌张</h1>
+    <div class="meta">人民日报·评论员观察 | 统筹发展和安全·自立自强·辩证思维·长期主义 | 2026年12月30日 | 第05版</div>
+    <div class="meta" style="margin-top:4px;">主题：统筹发展和安全／科技自立自强／办好自己的事／化危为机／战略定力／长期主义／高质量发展</div>
+  </div>
+
+  <div class="content">
+    <!-- ①申论考点标签 -->
+    <div class="section-title">① 申论考点标签</div>
+    <div class="tag-list">
+      <span class="tag-item">统筹发展和安全</span>
+      <span class="tag-item">自立自强</span>
+      <span class="tag-item">科技自立自强</span>
+      <span class="tag-item">攻克关键核心技术</span>
+      <span class="tag-item">外部不确定性</span>
+      <span class="tag-item">办好自己的事</span>
+      <span class="tag-item">练好内功</span>
+      <span class="tag-item">韧性</span>
+      <span class="tag-item">辩证思维</span>
+      <span class="tag-item">化危为机</span>
+      <span class="tag-item">福祸相依</span>
+      <span class="tag-item">底线思维</span>
+      <span class="tag-item">战略定力</span>
+      <span class="tag-item">历史耐心</span>
+      <span class="tag-item">长期主义</span>
+      <span class="tag-item">积小胜为大胜</span>
+      <span class="tag-item">系统观念</span>
+      <span class="tag-item">统筹近中远期</span>
+      <span class="tag-item">高质量发展</span>
+      <span class="tag-item">新质生产力</span>
+      <span class="tag-item">自主创新</span>
+      <span class="tag-item">备胎思维</span>
+      <span class="tag-item">中华民族精神</span>
+      <span class="tag-item">坚韧乐观</span>
+      <span class="tag-item">向里用力</span>
+      <span class="tag-item">登高望远</span>
+      <span class="tag-item">脚踏实地</span>
+      <span class="tag-item">百年变局</span>
+      <span class="tag-item">中国式现代化</span>
+      <span class="tag-item">实干精神</span>
+    </div>
+    <div class="analysis-box" style="margin-top:10px;">
+      <h3>🎯 高频命题角度提示</h3>
+        <div class="analysis-item"><span class="label">议论文</span><span class="text">适配“<b>统筹发展和安全／科技自立自强／辩证思维／长期主义</b>”等主题；本文以“最严禁令”下的从容讨论破题，由“向里用力”的民族韧性切入，依次展开化危为机的辩证、积小胜为大胜的历史定力、贯通近中远期办好自己的事，末以“那些遏制、打压显得何其短视，注定徒劳”收束，是写“以自身确定性应对外部不确定性”的评论范本。</span></div>
+        <div class="analysis-item"><span class="label blue">综合分析题</span><span class="text">可谈对“外部环境充满不确定性，而唯一的确定性就是壮大自身”的理解——表层是面对芯片出口管制的理性从容，中层是遇事“向里用力”、把受限清单当攻关清单的转化智慧，深层是植根厚重历史的耐心定力与一体贯通年度计划、五年规划、长期战略的制度安排，本质是坚持办好自己的事、以练好内功应对风险挑战，在统筹发展和安全中牢牢把握发展主动权。</span></div>
+        <div class="analysis-item"><span class="label blue">归纳概括题</span><span class="text">可概括中国面对外部封锁打压所展现的韧性来源与应对做法：一是立足完整产业体系夯实底气，以全球最完整工业体系抵御“脱钩断链”风险，以全球最大可再生能源体系和最完整清洁能源产业链应对国际能源市场波动，靠藏粮于地、藏粮于技端牢饭碗；二是坚持辩证转化把压力变动力，华为海思基于极限生存假设打造“备胎”，国产新能源汽车奋起于技术落后困局，中国北斗源于卫星导航长期被动，把受限清单当作攻关清单、把封锁线当作起跑线；三是保持历史耐心与战略定力，看长远、谋大势、积小胜为大胜，一体贯通落实年度计划、五年规划和长期战略，既登高望远又脚踏实地。</span></div>
+        <div class="analysis-item"><span class="label blue">对策题</span><span class="text"><b>练好内功壮大自身——集中精力办好自己的事，以全球最完整工业体系和清洁能源、粮食安全支撑，把发展的确定性写在自身实力上</b>／<b>辩证转化化危为机——既知“福祸相依”又不一味死扛硬顶，把受限清单当作攻关清单、把封锁线当作起跑线，在压力中催生创新成果</b>／<b>厚植韧性涵养定力——以厚重历史滋养的战略耐心看长远、谋大势，一步一子、积小胜为大胜，不纠结一时得失与局部胜负</b>／<b>统筹近中远期——一体贯通落实年度计划、五年规划和长期战略，既登高望远又脚踏实地，扎扎实实朝既定目标挺进</b>。</span></div>
+        <div class="analysis-item"><span class="label blue">公文写作</span><span class="text">（讲话稿／倡议书）可作“坚定信心、练好内功，以自身确定性应对外部不确定性”主题交流发言或倡议，号召干部群众坚定辩证转化、自立自强、久久为功，集中精力办好自己的事。</span></div>
+    </div>
+
+    <!-- ②文章结构拆解 -->
+    <div class="section-title">② 文章结构拆解</div>
+    <div class="analysis-box">
+      <h3>🧩 文章骨架（总—分三：辩证转化／历史定力／近中远期统筹—总）</h3>
+        <div class="analysis-item"><span class="label">设问破题</span><span class="text">由近期美国国会通过芯片出口管制法案、号称“史上最严芯片禁令”切入，对比美国国内争议与中国互联网上理性客观的讨论，点出“面对封锁打压，从普通民众到各行各业，已有身经百战的从容”（第1—3段）。</span></div>
+        <div class="analysis-item"><span class="label">历史回望与精神立论</span><span class="text">以江苏制造业企业把2018年列为“品牌建设元年”“核心技术攻关启动年”的采访见闻，引出“当年以为是迈不过的坎，如今看却是向上攀的梯”；由“什么时候没有困难？一个一个过，年年过、年年好”与“向里用力”，阐释中华民族生生不息的精神密码，再以三大体系支撑作实证（第4—7段）。</span></div>
+        <div class="analysis-item"><span class="label blue">总论点</span><span class="text">提出<b>外部环境充满不确定性，而唯一的确定性就是壮大自身</b>，援引习近平总书记“集中精力办好自己的事，做更好的自己”，要求练好内功、以不变应万变（第8段）。</span></div>
+        <div class="analysis-item"><span class="label blue">分论一</span><span class="text"><b>懂辩证、知进退、善转化，在化危为机中淬炼真正的韧性。</b>（第9—11段：坚韧不等于一味死扛硬顶；华为海思“备胎”、国产新能源汽车、中国北斗三组案例；“把受限清单当作攻关清单、把封锁线当作起跑线、把危机视作转机”）。</span></div>
+        <div class="analysis-item"><span class="label blue">分论二</span><span class="text"><b>以长远眼光看大势、积小胜，在历史耐心与战略定力中行稳致远。</b>（第12—13段：基辛格以国际象棋与围棋辨析中西思维，中国人一步一子、徐徐图之；厚重历史滋养文化品格，“再大风浪，也不过是时间长河中的一朵浪花”）。</span></div>
+        <div class="analysis-item"><span class="label blue">分论三</span><span class="text"><b>贯通近中远期、办好自己的事，以登高望远与脚踏实地的确定性应对外部不确定性。</b>（第14段：中央经济工作会议“统筹近中远期问题”“一体贯通落实年度计划、五年规划和长期战略”，末句收束“那些遏制、打压显得何其短视，注定徒劳”）。</span></div>
+        <div class="analysis-item"><span class="label blue">写作技法</span><span class="text">全文“热点事件破题—企业故事印证—精神内核阐释—辩证转化—历史定力—战略规划收束”，由现象到精神再到方法论与制度安排层层深入；“把受限清单当作攻关清单、把封锁线当作起跑线、把危机视作转机”构成排比对举，适合迁移到“风险挑战／自主创新／长期主义／统筹发展和安全”类写作。</span></div>
+    </div>
+
+    <!-- ③原文精读 -->
+    <div class="section-title">③ 原文精读</div>
+    <div class="legend">
+      <div class="legend-item"><span class="legend-color legend-box"></span>总论点色块</div>
+      <div class="legend-item"><span class="legend-color legend-sub"></span>分论点色块</div>
+      <div class="legend-item"><span class="legend-color gold"></span>金色=金句/名言</div>
+      <div class="legend-item"><span class="legend-color blue"></span>蓝色=规范表述/政策术语</div>
+      <div class="legend-item"><span class="legend-color green"></span>绿色=数据/事实论据</div>
+      <div class="legend-item"><span class="legend-color purple"></span>紫色=辩证关系/哲理</div>
+    </div>
+
+    <div class="article-body">
+      <div class="thesis">【总论点】<span class="highlight-gold">外部环境充满不确定性，而唯一的确定性就是壮大自身。</span><span class="highlight-blue">习近平总书记强调“集中精力办好自己的事，做更好的自己”</span>，<span class="highlight-purple">就是要求我们练好内功，以不变应万变。</span></div>
+
+      <p><span class="highlight-purple">外部环境充满不确定性，而唯一的确定性就是壮大自身</span></p>
+
+      <p><span class="highlight-blue">近期，美国国会通过芯片出口管制法案，号称“史上最严芯片禁令”</span>，旨在“堵死中国获取尖端芯片之路”。<span class="highlight-green">该法案在美国国内引发争议。而耐人寻味的是，在中国互联网上，各方讨论、分析却颇为理性客观，甚至有观点预测：这或将成为中国攻克高端芯片的新起点。</span></p>
+
+      <p><span class="highlight-purple">面对封锁打压，从普通民众到各行各业，已有身经百战的从容。</span></p>
+
+      <p>不由想起，之前笔者到<span class="highlight-green">江苏一些制造业企业</span>采访。听他们介绍发展历程，有个共同点：<span class="highlight-green">都把中美贸易摩擦一度升级的2018年列为“品牌建设元年”“核心技术攻关启动年”</span>。企业负责人感慨，<span class="highlight-gold">当年以为是迈不过的坎，如今看却是向上攀的梯</span>，庆幸没有放弃。</p>
+
+      <p>中国人的坚韧、乐观，在这一刻具象化了。<span class="highlight-gold">“什么时候没有困难？一个一个过，年年过、年年好”</span>，<span class="highlight-purple">这股打不垮、压不弯，甚至置之死地而后生的劲头，蕴含中华民族生生不息的精神密码。</span></p>
+
+      <p><span class="highlight-purple">松柏之韧，不在外表，而在充满生命力的内里。</span>有学者曾概括中国人具有<span class="highlight-blue">“向里用力”</span>的特点。<span class="highlight-purple">遇事不沉湎于情绪、不怨天尤人、不转嫁矛盾，而是立刻想办法、找出路，通过提升自己来化解难题，这是中国人的处世之道。</span></p>
+
+      <p>面对<span class="highlight-blue">“脱钩断链”</span>风险，<span class="highlight-green">我们以全球最完整工业体系来抵御</span>；面对国际能源市场波动，<span class="highlight-green">我们以全球最大可再生能源体系和最完整清洁能源产业链添底气</span>；面对全球粮食安全变局，<span class="highlight-green">我们靠</span><span class="highlight-blue">藏粮于地、藏粮于技</span><span class="highlight-green">端牢饭碗</span>。</p>
+
+      <p><span class="highlight-purple">外部环境充满不确定性，而唯一的确定性就是壮大自身。</span><span class="highlight-gold">习近平总书记强调“集中精力办好自己的事，做更好的自己”</span>，<span class="highlight-purple">就是要求我们练好内功，以不变应万变。</span></p>
+
+      <div class="sub-thesis">【分论点一】懂辩证、知进退、善转化，在化危为机中淬炼真正的韧性。</div>
+
+      <p><span class="highlight-purple">当然，坚韧不等于一味死扛硬顶。</span><span class="highlight-blue">懂辩证、知进退、善转化</span>，<span class="highlight-gold">既知“福祸相依”，又能“化危为机”</span>，才能淬炼出真正的韧性。</p>
+
+      <p><span class="highlight-green">主攻芯片的华为海思，曾是基于极限生存假设打造的“备胎”；全球领先的国产新能源汽车，奋起于国产油车各项技术长期落后的困局；覆盖全球的中国北斗，源于卫星导航受制于人的长期被动。</span></p>
+
+      <p><span class="highlight-purple">纵观中国今天的创新成果，很多都是从危难、挫折、教训中生长出来的。</span>一个后发国家、一个致力于赶超的国家，<span class="highlight-gold">把受限清单当作攻关清单、把封锁线当作起跑线、把危机视作转机</span>，<span class="highlight-purple">始终保持韧性与活力，才能后来居上、闯出新天地。</span></p>
+
+      <div class="sub-thesis">【分论点二】以长远眼光看大势、积小胜，在历史耐心与战略定力中行稳致远。</div>
+
+      <p><span class="highlight-green">美国前国务卿基辛格曾以棋为喻、辨析中西思维差异</span>：西方人下国际象棋，讲求一招决胜，速战速决；中国人下围棋，<span class="highlight-purple">一步一子、徐徐图之，积小胜为大胜</span>。棋路如此，心性亦然。<span class="highlight-purple">中国人向来不纠结一时得失、局部胜负，而是更愿意看长远、谋大势，因此往往表现出惊人的耐心、坚韧与定力。</span></p>
+
+      <p><span class="highlight-purple">这种文化品格不是与生俱来的，而是厚重历史滋养出来的。</span><span class="highlight-green">在中国，孩童也能背诵贯穿千年历史的朝代歌；茶余饭后，品评历史人物、论说是非成败，更是经久不衰的话题。</span><span class="highlight-purple">当历史感融入一个民族的日常，当我们手握超长的时间标尺，再去丈量眼前困难挑战，便会发觉，</span><span class="highlight-gold">再大风浪，也不过是时间长河中的一朵浪花。</span></p>
+
+      <div class="sub-thesis">【分论点三】贯通近中远期、办好自己的事，以登高望远与脚踏实地的确定性应对外部不确定性。</div>
+
+      <p><span class="highlight-blue">中央经济工作会议</span>就<span class="highlight-blue">“统筹近中远期问题”</span>作出重要部署，强调<span class="highlight-blue">“要一体贯通落实年度计划、五年规划和长期战略”</span>。党团结带领人民，正以宏阔的历史视野，<span class="highlight-purple">既登高望远，也脚踏实地</span>，扎扎实实朝着我们既定的目标挺进。<span class="highlight-gold">在这样的坚定与坚韧面前，那些遏制、打压显得何其短视，注定徒劳。</span></p>
+
+      <p class="byline">（人民日报2026年12月30日 第05版 · 评论员观察）</p>
+    </div>
+
+    <!-- ④申论金句素材 -->
+    <div class="section-title">④ 申论金句素材</div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·总论点</span>
+      <p><b>外部环境充满不确定性，而唯一的确定性就是壮大自身。</b>——写‘统筹发展和安全／办好自己的事’的总括判断，适合作开头点题或综合分析立意。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·精神密码</span>
+      <p><b>“什么时候没有困难？一个一个过，年年过、年年好”</b>——写‘攻坚克难／坚韧乐观’的群众口语金句，质朴有力，适合作精神维度论证引用。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·处世之道</span>
+      <p><b>遇事不沉湎于情绪、不怨天尤人、不转嫁矛盾，而是立刻想办法、找出路，通过提升自己来化解难题。</b>——写‘向里用力／主动作为’的规范表述，适合作对策段依据。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·根本遵循</span>
+      <p><b>习近平总书记强调“集中精力办好自己的事，做更好的自己”。</b>——写‘练好内功／以不变应万变’的权威论述，适合作分论点总起。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·辩证转化</span>
+      <p><b>既知“福祸相依”，又能“化危为机”，才能淬炼出真正的韧性。</b>——写‘辩证思维／危与机转化’的凝练句，适合作辩证段破题。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·排比对举</span>
+      <p><b>把受限清单当作攻关清单、把封锁线当作起跑线、把危机视作转机。</b>——写‘化压力为动力／自主创新’的排比警句，气势充沛，适合作对策收束或结尾升华。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·历史视野</span>
+      <p><b>再大风浪，也不过是时间长河中的一朵浪花。</b>——写‘历史耐心／战略定力’的形象表达，适合作结尾升华。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·定力</span>
+      <p><b>一步一子、徐徐图之，积小胜为大胜。</b>——写‘久久为功／长期主义’的棋喻金句，适合作分论点标题或段首判断。</p>
+    </div>
+    <div class="material-card">
+      <span class="tag-shenlun">金句·收束</span>
+      <p><b>在这样的坚定与坚韧面前，那些遏制、打压显得何其短视，注定徒劳。</b>——写‘坚定信心／中国之治’的终篇句，适合作结尾回扣。</p>
+    </div>
+
+    <!-- ⑤写作迁移应用 -->
+    <div class="section-title">⑤ 写作迁移应用</div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移一·结构</span>
+      <p>学“热点事件破题—企业故事印证—精神内核阐释—辩证转化—历史定力—战略规划收束”的论证链：由芯片禁令下的从容讨论切入，逐层落到内功、转化、定力、统筹，适用于‘统筹发展和安全／自立自强／风险应对’类作文。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移二·分论点</span>
+      <p>套用“辩证转化淬炼韧性—历史耐心涵养定力—贯通近中远期办好自己的事”的递进三段，分别回答压力怎么化、心性怎么守、行动怎么落，均为规范判断句，可直接迁移到‘高质量发展／科技攻关／干部作为’主题。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移三·辩证</span>
+      <p>学“坚韧不等于一味死扛硬顶”“不纠结一时得失、局部胜负，而是更愿意看长远、谋大势”“既登高望远，也脚踏实地”的分寸感，在韧性与变通、当下与长远之间拿捏平衡，适合综合分析题辩证段。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移四·论证</span>
+      <p>学“三组产业底气＋三组创新案例＋棋喻对比”的组合论证：完整工业体系、可再生能源体系、粮食安全作实力支撑，华为海思、国产新能源汽车、北斗作转化印证，国际象棋与围棋作文化阐释，论证层层扎实。</p>
+    </div>
+    <div class="migration-card">
+      <span class="tag-mig">迁移五·金句迁移</span>
+      <p>“外部环境充满不确定性，而唯一的确定性就是壮大自身”可作开头点题；“把受限清单当作攻关清单、把封锁线当作起跑线、把危机视作转机”可作对策段排比；“一步一子、徐徐图之，积小胜为大胜”可作结尾升华。</p>
+    </div>
+
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 综合分析题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">给定资料中强调「外部环境充满不确定性，而唯一的确定性就是壮大自身。习近平总书记强调“集中精力办好自己的事，做更好的自己”，就是要求我们练好内功，以不变应万变。」。请谈谈你对这一观点的理解。（要求：观点明确，分析透彻，不超过300字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">一是懂辩证、知进退、善转化，在化危为机中淬炼真正的韧性。<br>二是以长远眼光看大势、积小胜，在历史耐心与战略定力中行稳致远。<br>三是贯通近中远期、办好自己的事，以登高望远与脚踏实地的确定性应对外部不确定性。<br>综上，唯有统筹兼顾、系统施策，方能行稳致远。<br>可迁移金句：外部环境充满不确定性，而唯一的确定性就是壮大自身</span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 对策建议题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">针对「“最严禁令”面前，何以不慌张」推进中的难点，请提出切实可行的解决措施。（要求：对策具体、条理清晰，不超过300字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">一是练好内功壮大自身——集中精力办好自己的事，以全球最完整工业体系和清洁能源、粮食安全支撑，把发展的确定性写在自身实力上。<br>二是辩证转化化危为机——既知“福祸相依”又不一味死扛硬顶，把受限清单当作攻关清单、把封锁线当作起跑线，在压力中催生创新成果。<br>三是厚植韧性涵养定力——以厚重历史滋养的战略耐心看长远、谋大势，一步一子、积小胜为大胜，不纠结一时得失与局部胜负。<br>四是统筹近中远期——一体贯通落实年度计划、五年规划和长期战略，既登高望远又脚踏实地，扎扎实实朝既定目标挺进。<br>通过系统施策、久久为功，推动各项工作落地见效。<br>可迁移金句：外部环境充满不确定性，而唯一的确定性就是壮大自身</span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 公文写作题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">假如你是相关单位工作人员，请根据给定资料，撰写一份《关于“最严禁令”面前，何以不慌张的倡议书》（要求：格式规范、内容完整，不超过400字）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text"><span style="display:block;text-align:center;font-weight:bold;font-size:1.1em;margin-bottom:14px;">关于“最严禁令”面前，何以不慌张的倡议书</span><span style="display:block;margin-bottom:8px;">各相关单位（或广大市民朋友）：</span><span style="display:block;text-indent:2em;margin-bottom:6px;">为扎实推进“最严禁令”面前，何以不慌张，现就有关事项告知如下：</span><span style="display:block;text-indent:2em;margin-bottom:6px;">一、懂辩证、知进退、善转化，在化危为机中淬炼真正的韧性。</span><span style="display:block;text-indent:2em;margin-bottom:6px;">二、以长远眼光看大势、积小胜，在历史耐心与战略定力中行稳致远。</span><span style="display:block;text-indent:2em;margin-bottom:6px;">三、贯通近中远期、办好自己的事，以登高望远与脚踏实地的确定性应对外部不确定性。</span><span style="display:block;text-indent:2em;margin-bottom:6px;">请各单位高度重视、抓好落实，共同推动工作取得实效。</span><span style="display:block;text-align:right;margin-top:18px;">XX单位<br>2026年X月X日</span><span style="display:block;margin-top:14px;color:#5b6b7a;font-size:.92em;">可迁移金句：外部环境充满不确定性，而唯一的确定性就是壮大自身</span></span></div>
+      </div>
+      <div class="analysis-box" style="margin-top:14px;">
+        <h3>📝 大作文论证题 · 真题自测</h3>
+        <div class="analysis-item"><span class="label">题干</span><span class="text">请结合给定资料，以「“最严禁令”面前，何以不慌张」为主题，写一篇议论文。（要求：观点鲜明，论据充实，1000字左右）</span></div>
+        <button class="fx-toggle" type="button">👀 显示参考答案（先自己写一遍）</button>
+        <div class="analysis-item fx-answer"><span class="label blue">参考答案</span><span class="text">标题：“最严禁令”面前，何以不慌张<br><br>时代之问，呼唤破题之策。“最严禁令”面前，何以不慌张，是发展所需，也是民心所向。可从三个维度展开：懂辩证、知进退、善转化，在化危为机中淬炼真正的韧性、以长远眼光看大势、积小胜，在历史耐心与战略定力中行稳致远、贯通近中远期、办好自己的事，以登高望远与脚踏实地的确定性应对外部不确定性。<br><br>分论点一：懂辩证、知进退、善转化，在化危为机中淬炼真正的韧性。方向对了，路再远也能抵达。外部环境充满不确定性，而唯一的确定性就是壮大自身。<br><br>分论点二：以长远眼光看大势、积小胜，在历史耐心与战略定力中行稳致远。方法对了，事再难也能办成。“什么时候没有困难？一个一个过，年年过、年年好”。<br><br>分论点三：贯通近中远期、办好自己的事，以登高望远与脚踏实地的确定性应对外部不确定性。行百里者半九十。遇事不沉湎于情绪、不怨天尤人、不转嫁矛盾，而是立刻想办法、找出路，通过提升自己来化解难题。保持定力、持续用力，方能把蓝图变为现实。<br><br>行而不辍，未来可期。“最严禁令”面前，何以不慌张是一场接力跑，每一棒都要跑出好成绩。让我们干在实处、走在前列，交出无愧于时代的答卷。</span></div>
+      </div>
+
+    <div class="footer">📌 本文精读由人民日报评论原文整理，仅供申论备考积累使用 · 2027-01-02</div>
+  </div>
+</div>
+
+<script>
+(function(){
+  function bindFx(){
+    var btns = document.querySelectorAll('.fx-toggle');
+    for(var i=0;i<btns.length;i++){
+      var btn = btns[i];
+      if(btn.getAttribute('data-fxbound')) continue;
+      btn.setAttribute('data-fxbound','1');
+      btn.addEventListener('click', function(){
+        var ans = this.nextElementSibling;
+        if(ans && ans.className && ans.className.indexOf('fx-answer')>-1){
+          var on = ans.classList.toggle('show');
+          this.textContent = on ? '🙈 收起参考答案' : '👀 显示参考答案（先自己写一遍）';
+        }
+      });
+    }
+  }
+  if(document.readyState === 'loading'){ document.addEventListener('DOMContentLoaded', bindFx); }
+  else { bindFx(); }
+})();
+</script>
+
+</body>
+</html>
